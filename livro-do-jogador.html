@@ -642,7 +642,7 @@
   <h5>Passo 7 · Contas</h5>
   <table>
     <tr><th>Valor</th><th>Fórmula</th></tr>
-    <tr><td>Postura</td><td>10 + Vigor</td></tr>
+    <tr><td>Postura</td><td>10 + Vigor + (<strong>Dado de Postura da Classe × nível</strong>)</td></tr>
     <tr><td>Defesa</td><td>10 + Vontade + equipamento <em>(número fixo)</em></td></tr>
     <tr><td>Esquiva</td><td>10 + Destreza + equipamento <em>(número fixo)</em></td></tr>
     <tr><td>Iniciativa</td><td>d20 + Intuição</td></tr>
@@ -703,16 +703,204 @@
   <p class="lead">A coisa mais importante deste livro: <strong>Postura não é vida.</strong></p>
 
   <h4>Postura</h4>
-  <p><strong>Postura = 10 + Vigor.</strong> Ela mede quanto você consegue continuar lutando:
-  ar no pulmão, guarda erguida, foco, arranhões que não importam. Perder Postura é ser empurrado,
-  aparado, cansado. Não é sangrar.</p>
+  <p><strong>Postura = 10 + Vigor + (Dado de Postura da sua Classe × o seu nível).</strong>
+  Ela mede quanto você consegue continuar lutando: ar no pulmão, guarda erguida, foco, arranhões
+  que não importam. Perder Postura é ser empurrado, aparado, cansado. Não é sangrar.</p>
 
   <p>Por isso num treino ninguém morre, e numa briga de taverna ninguém morre.</p>
+
+  <table class="free">
+    <tr><th>Dado de Postura</th><th>Classes</th><th>O que significa</th></tr>
+    <tr><td><strong>6</strong></td><td>Elementarista, Ilusionista, Rúnico, Alquimista</td>
+        <td>Quem resolve a luta antes de a luta chegar perto. Dois golpes sérios e você cai</td></tr>
+    <tr><td><strong>8</strong></td><td>Duelista, Mercenário, Domador, Ladino</td>
+        <td>Quem entra e sai. Três golpes</td></tr>
+    <tr><td><strong>10</strong></td><td>Guardião, Inquisidor</td>
+        <td>Quem fica na frente para os outros não ficarem. Quatro golpes, às vezes cinco</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Por que a Postura cresce e o resto não</span>
+    <p>Defesa e Esquiva continuam fixas a vida inteira, e é de propósito: um mestre nunca fica
+    impossível de acertar. O que cresce é <strong>quanto tempo você aguenta em pé</strong>.
+    Um veterano não é mais difícil de atingir que um recruta, ele só demora muito mais para cair,
+    e é por isso que veterano nenhum se sente invulnerável em Ashkaroth.</p>
+  </div>
+
+  <p>Exemplo de leitura, sem rolagem nenhuma: um Guardião de nível 8 com Vigor 4 tem
+  <strong>10 + 4 + 80 = 94 de Postura</strong>. Um Elementarista de nível 8 com Vigor 0 tem
+  <strong>10 + 0 + 48 = 58</strong>. Os dois caem para a mesma criatura, só que em tempos
+  diferentes.</p>
 
   <h4>Iniciativa e Distância</h4>
   <p>No começo do combate todos rolam <strong>d20 + Intuição</strong>.</p>
   <p><strong>Distância base: 3 metros por turno, ou 6 quadrados</strong> (cada quadrado
   equivale a meio metro). Terreno ruim e certos equipamentos reduzem esse número.</p>
+
+  <h4>Pontos de Ação</h4>
+  <p>O seu turno não é "mover e agir". É um punhado de <strong>Pontos de Ação</strong>, e você
+  decide onde gasta cada um.</p>
+
+  <table class="free">
+    <tr><th>Nível</th><th>PA por turno</th></tr>
+    <tr><td>1 a 6</td><td><strong>3</strong></td></tr>
+    <tr><td>7 a 13</td><td><strong>4</strong></td></tr>
+    <tr><td>14 a 20</td><td><strong>5</strong></td></tr>
+    <tr><td>21 em diante</td><td><strong>6</strong></td></tr>
+  </table>
+
+  <p><strong>Criaturas usam a Ameaça no lugar do nível</strong>, na mesma tabela.</p>
+
+  <h5>Deslocamento</h5>
+  <p><strong>1 PA move você até 1 metro</strong>, ou seja, 2 quadrados. Andar meio metro custa
+  o PA inteiro do mesmo jeito, então não existe economia em andar pouco. Efeitos que reduzem o
+  deslocamento pela metade fazem 1 PA valer <strong>meio metro</strong>.</p>
+
+  <table class="free">
+    <tr><th>Ação</th><th>PA</th></tr>
+    <tr><td>Deslocar-se 1 metro</td><td>1</td></tr>
+    <tr><td>Atacar</td><td><strong>o custo da arma</strong>, de 1 a 3</td></tr>
+    <tr><td>Lançar magia, sendo <strong>Mago</strong></td>
+        <td><strong>2</strong> na maioria, e até <strong>6</strong> nas grandes. Cada magia diz
+        o seu custo</td></tr>
+    <tr><td>Lançar magia, sendo <strong>Cavaleiro</strong></td><td><strong>1</strong></td></tr>
+    <tr><td>Lançar um truque</td><td>1. <strong>Cavaleiro não tem truque</strong></td></tr>
+    <tr><td>Beber poção, sacar, trocar de arma, recarregar besta, trocar de foco</td><td>1</td></tr>
+    <tr><td>Levantar do chão</td><td>1</td></tr>
+    <tr><td>Agarrar, Empurrar, Derrubar, Ajudar</td><td>1</td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">Sobra vira 1, e só 1</span>
+    <p>Terminou o turno com PA sobrando? Você leva <strong>exatamente 1 PA</strong> para o
+    próximo turno, tenha sobrado um ou quatro. Não existe poupança: é isso que impede uma
+    criatura de nível 20 de guardar dois turnos e cair no grupo com oito pontos de uma vez.</p>
+    <p>Esse 1 PA guardado é o que paga as suas <strong>reações</strong>. Quem gastou tudo não
+    reage a nada.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">O que isso faz com a mesa</span>
+    <p>Movimento ficou caro de propósito. No nível 1, com 3 PA, você atravessa 3 metros
+    <strong>ou</strong> anda 1 metro e dá um golpe de espada. Posição passa a ser um recurso, e
+    não um detalhe: quem escolheu bem onde estava no turno passado é quem consegue agir neste.</p>
+  </div>
+
+  <h4>Manobras</h4>
+  <p>Todas custam <strong>1 PA</strong> e são resolvidas com <strong>d20 + a Essência que a
+  manobra pede</strong> contra uma CD que depende do alvo.</p>
+
+  <table class="free">
+    <tr><th>Manobra</th><th>CD</th><th>Efeito</th></tr>
+    <tr><td><strong>Agarrar</strong></td><td>18 + <strong>Intuição</strong> do alvo</td>
+        <td>O alvo fica <strong>PRESO</strong>, e <strong>você também</strong>. Enquanto durar,
+        nenhum dos dois se desloca. É a manobra mais cara do jogo em consequência</td></tr>
+    <tr><td><strong>Empurrar</strong></td><td>18 + <strong>Força</strong> do alvo</td>
+        <td>Empurra o alvo 1 metro para longe. Perto de um precipício, isso resolve encontros</td></tr>
+    <tr><td><strong>Derrubar</strong></td><td>18 + <strong>Destreza</strong> do alvo</td>
+        <td>O alvo fica <strong>CAÍDO</strong></td></tr>
+    <tr><td><strong>Ajudar</strong></td><td>12 − <strong>Vontade</strong> do alvo</td>
+        <td>Um aliado a até 1 metro rola a próxima jogada com <strong>Favor</strong>. Gente de
+        vontade forte é mais fácil de reerguer</td></tr>
+  </table>
+
+  <p>CD 18 é alta de propósito. Agarrar, empurrar e derrubar não são o que você faz por padrão,
+  são o que você faz quando o normal não vai resolver.</p>
+
+  <h4>Reações</h4>
+  <p>Fora do seu turno você pode reagir, e reagir gasta o <strong>1 PA guardado</strong>.</p>
+
+  <table class="free">
+    <tr><th>Reação</th><th>Custo</th><th>Quando</th></tr>
+    <tr><td><strong>Ataque de Oportunidade</strong><br>
+        <em>exige a habilidade OPORTUNISTA</em></td><td>1 PA guardado</td>
+        <td>Um inimigo <strong>te dá as costas e passa por você</strong>. Você reage com um
+        <strong>golpe simples ou um truque</strong>. Sem OPORTUNISTA, ele passa e você olha</td></tr>
+    <tr><td><strong>Interpor</strong> (escudo redondo)</td><td>1 PA guardado</td>
+        <td>Um ataque atinge um aliado adjacente. Ele passa a ser rolado com Fardo</td></tr>
+    <tr><td><strong>Plantar</strong> (pavês)</td><td>1 PA</td>
+        <td>Cobertura total contra armas de Distância até você se mover</td></tr>
+  </table>
+
+  <h4>A sequência de um ataque</h4>
+  <p>Toda troca de golpes deste jogo passa por estes seis passos, sempre na mesma ordem.
+  Se algo na mesa não couber num deles, provavelmente não é regra.</p>
+
+  <table class="free">
+    <tr><th>Passo</th><th>O que acontece</th></tr>
+    <tr><td>1 · Pagar</td><td>O atacante gasta o <strong>PA</strong>: o custo da arma, de 1 a 3;
+        2 para magia de Mago, 1 para magia de Cavaleiro, 1 para truque</td></tr>
+    <tr><td>2 · Declarar</td><td>Arma, alvo e, no caso da espada, <strong>cortante ou
+        perfurante</strong>. Depois de declarado não muda</td></tr>
+    <tr><td>3 · O alvo escolhe</td><td>O defensor diz <strong>Defesa ou Esquiva</strong> naquele
+        instante. Criaturas: quem escolhe é o mestre. Etiquetas
+        <strong>ESMAGADOR</strong> e <strong>ENVOLVENTE</strong> tiram a escolha</td></tr>
+    <tr><td>4 · Rolar</td><td>Um d20, mais o que a tabela abaixo permite. Nada além dela</td></tr>
+    <tr><td>5 · Comparar</td><td>Contra o número fixo que o defensor escolheu. Alcançar já é
+        acertar</td></tr>
+    <tr><td>6 · Resolver</td><td>Dano, depois Ferimento, depois condição. Nessa ordem</td></tr>
+  </table>
+
+  <h4>O que entra na rolagem de ataque</h4>
+  <table class="free">
+    <tr><th>Entra</th><th>Valor</th></tr>
+    <tr><td>d20</td><td>o dado</td></tr>
+    <tr><td><strong>Essência da arma</strong></td>
+        <td>Destreza para adaga e lança, Força para espada e martelo, a média das duas para
+        arco e besta</td></tr>
+    <tr><td><strong>Perícia de combate</strong></td>
+        <td><strong>Luta</strong> corpo a corpo, <strong>Pontaria</strong> à distância.
+        Leigo +0, Treinado +2, Veterano +4, Mestre +6</td></tr>
+    <tr><td>Aptidão de classe</td><td>+1, na categoria da sua classe</td></tr>
+    <tr><td>Habilidade, magia ou item</td><td>o que estiver escrito neles</td></tr>
+    <tr><td><strong>Favor ou Fardo</strong></td>
+        <td>2d20 pegando o melhor ou o pior. <strong>Nunca se acumula</strong>, e um cancela
+        o outro</td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">A lista é fechada</span>
+    <p>Se não está na tabela acima, <strong>não soma no ataque</strong>. É essa regra que
+    mantém o sistema simples quando você inventar equipamento novo, magia nova ou classe nova:
+    toda coisa nova precisa dizer em qual daquelas seis linhas ela cabe. Se não couber em
+    nenhuma, ela mexe no <strong>dano</strong>, numa <strong>condição</strong> ou em
+    <strong>Favor e Fardo</strong>, e não no número do ataque.</p>
+  </div>
+
+  <h4>Os resultados</h4>
+  <table class="free">
+    <tr><th>Resultado</th><th>Quando</th><th>O que acontece</th></tr>
+    <tr><td><strong>Fracasso</strong></td><td>perde por 10 ou mais, ou <strong>1 natural</strong></td>
+        <td>Erra <strong>e</strong> o mestre cobra alguma coisa: a arma escapa, você fica
+        exposto, você acerta o aliado atrás do alvo</td></tr>
+    <tr><td>Falha</td><td>perde por qualquer margem</td><td>Erra. Só isso</td></tr>
+    <tr><td>Acerto</td><td>alcança ou supera</td><td>Dano</td></tr>
+    <tr><td><strong>Crítico</strong></td><td>supera por 10 ou mais</td>
+        <td>Dano <strong>e Ferimento Leve</strong></td></tr>
+    <tr><td><strong>Crítico natural</strong></td><td><strong>20 natural</strong></td>
+        <td>Dano <strong>e Ferimento Grave</strong></td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">O Crítico não dobra dano</span>
+    <p>Ele causa <strong>Ferimento</strong>, e num sistema onde ferimento é permanente, isso
+    vale muito mais que o dobro de dano. Um Crítico bem colocado tira o braço que segurava o
+    machado, e nenhum número dobrado faz isso.</p>
+  </div>
+
+  <h4>O que entra no dano</h4>
+  <table class="free">
+    <tr><th>Entra</th><th>Valor</th></tr>
+    <tr><td>Dado da arma</td><td>1d4 adaga, 1d8 espada e arco, 1d10 lança e besta, 1d12 martelo</td></tr>
+    <tr><td><strong>Essência da arma</strong></td><td>a mesma que entrou no ataque</td></tr>
+    <tr><td>Aptidão de classe</td><td>+1</td></tr>
+    <tr><td>Habilidade de classe</td><td>o que estiver escrito nela</td></tr>
+    <tr><td>Foco, para magos</td><td>+2 do cajado</td></tr>
+  </table>
+
+  <p><strong>A perícia não entra no dano.</strong> Ser Mestre em Luta faz você
+  <em>acertar</em> muito mais, e não bater mais forte. Quem bate forte é quem tem Força, ou
+  quem tem uma habilidade de classe que diz isso.</p>
 
   <h4>Defesa e Esquiva: dois números fixos</h4>
   <p>Você <strong>não rola para se defender</strong>. Sua ficha tem dois valores prontos:</p>
@@ -738,7 +926,7 @@
 
   <table class="free">
     <tr><th>Etiqueta</th><th>Efeito</th><th>Exemplos</th></tr>
-    <tr><td>ESMAGADOR</td><td>ignora sua <strong>Defesa</strong>. Massa, peso, investida.
+    <tr><td>ESMAGADOR<br><em>QUEBRA-DEFESA nas armas</em></td><td>ignora sua <strong>Defesa</strong>. Massa, peso, investida.
         Não se segura uma avalanche</td>
         <td>Ogro, Troll, Ghorlakh, Khar'Maug em investida, Kraken, Hidra, o malho de guerra de um Akani</td></tr>
     <tr><td>ENVOLVENTE</td><td>ignora sua <strong>Esquiva</strong>. Área, som, névoa, fogo, teia.
@@ -749,44 +937,108 @@
   <p>Testes de <strong>Erudição</strong>, <strong>Percepção</strong> ou <strong>Rastreio</strong>
   revelam a etiqueta antes de você escolher errado. Um bestiário na mochila vale mais que ouro.</p>
 
-  <h4>Pegar desprevenido</h4>
+  <h4>Condições</h4>
+  <p>Este é o vocabulário inteiro. Toda arma, magia, habilidade ou criatura que fizer alguma
+  coisa com você vai usar uma destas palavras, e nenhuma outra.</p>
+
+  <p><strong>Condição não é automática.</strong> Cada habilidade que aplica uma delas diz a
+  <strong>chance de ocorrer</strong>, e é isso que impede o jogo de virar uma corrente de
+  paralisias.</p>
+
   <table class="free">
-    <tr><th>Situação</th><th>Efeito</th></tr>
-    <tr><td>Você surpreende alguém</td>
-        <td>seu <strong>primeiro ataque tem Favor</strong>, com 2d20 pegando o melhor</td></tr>
-    <tr><td>Você é surpreendido</td>
-        <td>o ataque contra você é rolado com <strong>Favor</strong>, e você
-        <strong>não escolhe</strong>: vale o menor entre sua Defesa e sua Esquiva</td></tr>
+    <tr><th>Condição</th><th>Efeito</th><th>Duração</th></tr>
+    <tr><td><strong>ATORDOADO</strong></td>
+        <td>Perde <strong>todos os bônus de dano</strong>, ficando só com os dados da arma, e
+        <strong>todos os bônus de defesa</strong>: Defesa e Esquiva viram <strong>10</strong></td>
+        <td>1 turno</td></tr>
+    <tr><td><strong>PRESO</strong></td>
+        <td>Imobilizado. Não se desloca de jeito nenhum</td><td>3 turnos</td></tr>
+    <tr><td><strong>CAÍDO</strong></td>
+        <td>Ataques contra ele são rolados com <strong>Favor</strong>. <strong>Não pode atacar
+        por 1 turno</strong>, e fica imobilizado</td>
+        <td>Até gastar <strong>1 PA</strong> para levantar</td></tr>
+    <tr><td><strong>DESPREVENIDO</strong></td>
+        <td>Ataques contra ele são rolados com <strong>Favor</strong>, e ele
+        <strong>perde 1 turno</strong></td><td>1 turno</td></tr>
+    <tr><td><strong>CEGO</strong></td>
+        <td>Os ataques dele passam a exigir <strong>+5 na CD</strong>: ele precisa vencer o
+        número do alvo <strong>mais 5</strong></td><td>conforme a causa</td></tr>
+    <tr><td><strong>SANGRANDO</strong></td>
+        <td><strong>1d4 por turno</strong> para cada acúmulo. Ferimento Leve, Grave e Aleijamento
+        empilham. <strong>Máximo de 3</strong>, ou seja, 3d4 por turno</td>
+        <td>Até fechar o Ferimento</td></tr>
+    <tr><td><strong>QUEIMANDO</strong></td>
+        <td><strong>1d6 por turno</strong></td><td>1 turno, salvo se a habilidade disser outra coisa</td></tr>
+    <tr><td><strong>CONGELANDO</strong></td>
+        <td><strong>Metade do deslocamento</strong>, ou seja, 1 PA passa a mover meio metro.
+        E <strong>não consegue causar Crítico</strong></td><td>conforme a causa</td></tr>
+    <tr><td><strong>MUDO</strong></td>
+        <td>Bloqueia <strong>habilidades mágicas na área</strong>. Ninguém conjura ali dentro</td>
+        <td>2 turnos</td></tr>
+    <tr><td><strong>ENSANDECIDO</strong></td>
+        <td>Os ataques dele acertam <strong>o personagem mais próximo</strong>, se estiver ao
+        alcance. Não escolhe alvo</td><td>1 turno</td></tr>
+    <tr><td><strong>CONFUSO</strong></td>
+        <td><strong>Cancela 1 turno</strong> do afetado</td><td>1 turno</td></tr>
+    <tr><td><strong>SURDO</strong></td>
+        <td>Aumenta a <strong>área de flanqueio</strong> contra ele
+        <span class="tag prov">flanqueio a definir</span></td><td>conforme a causa</td></tr>
+    <tr><td><strong>INCAPACITADO</strong></td>
+        <td><strong>Nenhuma ação, nenhuma reação, nenhum deslocamento.</strong> É o estado de
+        quem chegou a 0 de Postura</td><td>Ver abaixo</td></tr>
   </table>
-  <p>É por isso que Furtividade vale o tempo que se gasta com ela.</p>
 
-  <h4 style="color:var(--red)">Quebra de Postura</h4>
-  <p>Quando sua Postura chega a <strong>0</strong>, você sofre uma <strong>Quebra de Postura</strong>:
-  cai de joelhos, larga a guarda, não consegue mais atacar nem conjurar. Sua
-  <strong>Distância cai pela metade</strong>, então quem andava 3 metros passa a se arrastar
-  1,5 metro, ou 3 quadrados.</p>
+  <div class="box">
+    <span class="lbl">Surpreender e ser surpreendido</span>
+    <p>Quem <strong>surpreende</strong> ataca com Favor no primeiro golpe. Quem
+    <strong>é surpreendido</strong> fica <strong>DESPREVENIDO</strong>, o que é a mesma coisa
+    vista do outro lado, e ainda perde o turno. É por isso que Furtividade vale o tempo que se
+    gasta com ela, e por isso que uma criatura <strong>CAÇADOR</strong> nunca fica
+    DESPREVENIDA.</p>
+  </div>
 
-  <p>Num treino ou duelo de honra, acabou, você perdeu. Em combate real, começa a
-  <strong>Agonia</strong>.</p>
+  <h4 style="color:var(--red)">Quebra de Postura, e a morte</h4>
+  <p>Quando a Postura chega a <strong>0</strong>, o corpo acabou. O personagem fica
+  <strong>INCAPACITADO</strong>: sem ação, sem reação, sem deslocamento. Num treino ou num duelo
+  de honra, acabou e você perdeu. Em combate real, começa a contagem.</p>
 
   <div class="box warn">
-    <span class="lbl">A Última Vontade</span>
-    <p>Depois da Quebra de Postura não é mais o corpo que te segura,
-    <strong>é a vontade</strong>.</p>
-    <p>Sua defesa passa a ser um único número, a <strong>Vontade</strong>, que começa em
-    <strong>10 + Vontade</strong> e <strong>cai 1 a cada turno seu</strong>.</p>
+    <span class="lbl">Ficar vivo</span>
+    <p>No início de cada turno seu, estando INCAPACITADO, role <strong>d20 + Vontade</strong>
+    contra uma CD que <strong>começa em 5 menos a sua Vontade</strong> e
+    <strong>sobe 1 a cada turno</strong>.</p>
     <ul>
-      <li>Todo ataque contra você é rolado contra esse número.</li>
-      <li><strong>Superar a Vontade</strong> causa <strong>Aleijamento</strong>.</li>
-      <li><strong>Superar por mais de 10</strong>, ou tirar <strong>20 natural</strong>,
-      significa <strong>morte</strong>.</li>
-      <li>Se a <strong>Vontade chegar a 0</strong>, você morre, mesmo que ninguém mais encoste
-      em você.</li>
+      <li><strong>Passou:</strong> continua vivo, continua INCAPACITADO.</li>
+      <li><strong>Falhou:</strong> morreu.</li>
+      <li><strong>1 natural</strong> é sempre falha.</li>
     </ul>
-    <p>Um aliado pode interromper a Agonia com <strong>Medicina CD 15</strong>, gastando o turno
-    dele. Você continua Vencido e ferido, mas para de morrer.</p>
-    <p>Vontade é a Essência de Azk-harûl, o deus do peso: ela governa a sua Defesa e também o
-    tempo que você ainda tem.</p>
+    <p>Um aliado encerra a contagem gastando o turno dele num teste de
+    <strong>Medicina CD 15</strong>. Você continua caído e ferido, mas para de morrer.</p>
+  </div>
+
+  <p>A conta é cruel de um jeito simples: <strong>Vontade é literalmente o tempo que você ainda
+  tem</strong>. Não é figura de linguagem, é a tabela abaixo.</p>
+
+  <table class="free">
+    <tr><th>Vontade</th><th>1 turno</th><th>3 turnos</th><th>5 turnos</th><th>8 turnos</th><th>12 turnos</th></tr>
+    <tr><td>0</td><td>80%</td><td>42%</td><td>16%</td><td>2%</td><td>—</td></tr>
+    <tr><td>+1</td><td>90%</td><td>61%</td><td>32%</td><td>7%</td><td>—</td></tr>
+    <tr><td>+2</td><td>95%</td><td>81%</td><td>55%</td><td>19%</td><td>1%</td></tr>
+    <tr><td>+3</td><td>95%</td><td>86%</td><td>73%</td><td>37%</td><td>6%</td></tr>
+    <tr><td>+4</td><td>95%</td><td>86%</td><td>77%</td><td>56%</td><td>15%</td></tr>
+    <tr><td>+5</td><td>95%</td><td>86%</td><td>77%</td><td>66%</td><td>30%</td></tr>
+  </table>
+
+  <p>Chance de <strong>ainda estar vivo</strong> depois daquele número de turnos, sem socorro.
+  Um personagem de Vontade 0 tem cerca de três turnos antes de a coisa ficar séria. Um de
+  Vontade +5 tem quase o dobro disso. Vontade é a Essência de Azk-harûl, o deus do peso, e ela
+  governa a sua Defesa e a sua sobrevida pelo mesmo motivo.</p>
+
+  <div class="box note">
+    <span class="lbl">Criaturas INCAPACITADAS não rolam nada</span>
+    <p>Quando uma criatura chega a 0 de Postura, <strong>quem decide são os jogadores</strong>:
+    executar, manter viva ou mutilar uma parte à escolha e deixar viva. Sem teste, sem contagem,
+    sem sorte. A crueldade e a misericórdia são declaradas em voz alta, e é assim que deve ser.</p>
   </div>
 </section>
 
@@ -1004,47 +1256,117 @@
 <!-- 17 -->
 <section id="c17">
   <h3 class="ch">Capítulo 17</h3>
-  <h2 class="t">Equipamento <span class="tag prov">provisório</span></h2>
+  <h2 class="t">Equipamento</h2>
 
-  <h4>Armas</h4>
+  <h4>As oito armas</h4>
   <table>
-    <tr><th>Arma</th><th>Dano</th><th>Tipo</th><th>Nota</th></tr>
-    <tr><td>Adaga</td><td class="dmg">1d4</td><td>perfurante</td><td>escondível</td></tr>
-    <tr><td>Clava ou maça</td><td class="dmg">1d6</td><td>contundente</td><td></td></tr>
-    <tr><td>Espada curta</td><td class="dmg">1d6</td><td>cortante ou perfurante</td><td>você escolhe ao acertar</td></tr>
-    <tr><td>Espada longa</td><td class="dmg">1d8</td><td>cortante ou perfurante</td><td>você escolhe ao acertar</td></tr>
-    <tr><td>Machado</td><td class="dmg">1d8</td><td>cortante</td><td></td></tr>
-    <tr><td>Lança</td><td class="dmg">1d8</td><td>perfurante</td><td>alcance</td></tr>
-    <tr><td>Arco</td><td class="dmg">1d8</td><td>perfurante</td><td>Pontaria</td></tr>
-    <tr><td>Machado grande</td><td class="dmg">1d10</td><td>cortante</td><td>duas mãos</td></tr>
-    <tr><td>Malho de guerra</td><td class="dmg">1d10</td><td>contundente</td><td>duas mãos</td></tr>
-    <tr><td>Besta</td><td class="dmg">1d10</td><td>perfurante</td><td>recarga</td></tr>
+    <tr><th>Arma</th><th>Cat.</th><th>PA</th><th>Dano</th><th>Essência</th><th>Propriedade</th></tr>
+    <tr><td>Adaga</td><td>Curta</td><td><strong>1</strong></td><td class="dmg">1d4</td>
+        <td>Destreza</td>
+        <td><strong>Oculta.</strong> Passa numa revista casual. <strong>Máximo 2 ataques por
+        turno</strong>, e só empunhando duas adagas. O dado <strong>dobra</strong> contra alvo
+        DESPREVENIDO, PRESO ou CAÍDO</td></tr>
+    <tr><td>Espada curta</td><td>Curta</td><td><strong>1</strong></td><td class="dmg">1d6</td>
+        <td>Destreza</td><td>Cortante. <strong>Máximo 1 ataque por turno</strong></td></tr>
+    <tr><td>Espada</td><td>Média</td><td>2</td><td class="dmg">1d8</td><td>Força</td>
+        <td><strong>Versátil.</strong> Você declara <strong>cortante ou perfurante</strong> a
+        cada ataque, e escolhe o tipo de Ferimento</td></tr>
+    <tr><td>Porrete</td><td>Média</td><td>2</td><td class="dmg">1d8</td><td>Força</td>
+        <td>Contundente. O Crítico causa <strong>Ferimento Leve comum</strong>, sem quebrar
+        osso. É o martelo de quem quer o alvo vivo</td></tr>
+    <tr><td>Lança</td><td>Grande</td><td>3</td><td class="dmg">1d10</td><td>Destreza</td>
+        <td>Perfurante. <strong>Alcance:</strong> ataca a 3 metros. Duas mãos</td></tr>
+    <tr><td>Martelo</td><td>Grande</td><td>3</td><td class="dmg">1d12</td><td>Força</td>
+        <td>Contundente. <strong>QUEBRA-DEFESA.</strong> O Crítico causa
+        <strong>QUEBRA-OSSO</strong>. Duas mãos, e −2 na sua Esquiva</td></tr>
+    <tr><td>Arco</td><td>Distância</td><td>3</td><td class="dmg">1d8</td>
+        <td>média de For e Des</td>
+        <td>Perfurante. <strong>Mira:</strong> 1 PA sem atirar dá <strong>Favor</strong> no
+        próximo tiro. Alcance <strong>15 m</strong></td></tr>
+    <tr><td>Besta</td><td>Distância</td><td>3</td><td class="dmg">1d10</td>
+        <td>média de For e Des</td>
+        <td>Perfurante. <strong>Perfura:</strong> um Ferimento perfurante dela
+        <strong>sobe um grau</strong>. <strong>Recarga 1 PA.</strong> Alcance
+        <strong>10 m</strong></td></tr>
   </table>
-  <p>Dano total é o <strong>dado da arma mais a sua Força</strong>.</p>
 
-  <h4>Proteções: Defesa ao custo de Esquiva</h4>
-  <p>Armadura <strong>não reduz dano</strong>. Ela melhora a sua Defesa e piora a sua Esquiva,
-  e a escolha da peça é a escolha do tipo de lutador que você é.</p>
-  <table>
-    <tr><th>Equipamento</th><th>Defesa</th><th>Esquiva</th></tr>
-    <tr><td>Remendos de couro</td><td class="pos">+1</td><td class="neg">−1</td></tr>
-    <tr><td>Cota de malha</td><td class="pos">+2</td><td class="neg">−2</td></tr>
-    <tr><td>Armadura de placas</td><td class="pos">+3</td><td class="neg">−4</td></tr>
-    <tr><td>Escudo</td><td class="pos">+2</td><td>0</td></tr>
-  </table>
-  <p>Quem veste placas praticamente abandonou a esquiva, e é por isso que um inimigo
-  <strong>Esmagador</strong> é o pesadelo particular dele.</p>
+  <p><strong>Dano = dado da arma + a Essência da coluna.</strong> A média de Força e Destreza é
+  arredondada para cima. Armas de <strong>Distância</strong> rolam com <strong>Fardo</strong> se
+  houver inimigo adjacente, salvo aptidão.</p>
 
-  <h4>Trajes leves: Esquiva ao custo de Defesa</h4>
+  <div class="box warn">
+    <span class="lbl">QUEBRA-DEFESA e QUEBRA-OSSO</span>
+    <p><strong>QUEBRA-DEFESA:</strong> o ataque ignora a <strong>Defesa</strong> do alvo. Só a
+    Esquiva conta. Não se apara um malho de guerra.</p>
+    <p><strong>QUEBRA-OSSO:</strong> um Ferimento Leve que, além do normal,
+    <strong>quebra o osso atingido</strong>. Um braço com o osso partido não segura arma, e o
+    tratamento é longo mesmo depois de a luta acabar.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">Duas adagas contra uma espada</span>
+    <p>Duas adagas custam 2 PA e dão dois ataques: cerca de <strong>13 de dano</strong> com
+    Destreza +4. Uma espada custa os mesmos 2 PA e dá <strong>8,5</strong>. A adaga dupla está
+    na frente, e paga por isso não podendo usar escudo, tendo o menor alcance do jogo e o menor
+    dado de Crítico.</p>
+    <p>Se na mesa isso pesar demais, a correção de uma linha é fazer o
+    <strong>segundo ataque não somar a Essência</strong>, o que leva o par para 9 de dano e
+    empata com a espada. <span class="tag prov">a decidir depois de jogar</span></p>
+  </div>
+
+  <h4>Armaduras</h4>
+  <p>Armadura <strong>não reduz dano</strong>. Ela muda o número que o inimigo precisa vencer, e
+  muda <strong>o tipo de ferimento</strong> que você leva quando ele vence.</p>
   <table>
-    <tr><th>Equipamento</th><th>Defesa</th><th>Esquiva</th></tr>
-    <tr><td>Traje de duelista</td><td class="neg">−1</td><td class="pos">+1</td></tr>
-    <tr><td>Capa curta e cinto de lâminas</td><td class="neg">−1</td><td class="pos">+2</td></tr>
-    <tr><td>Botas de sola macia</td><td>0</td><td class="pos">+1</td></tr>
+    <tr><th>Armadura</th><th>Defesa</th><th>Esquiva</th><th>Mover</th><th>Ferimentos</th></tr>
+    <tr><td>Nenhuma</td><td>+0</td><td>0</td><td>—</td><td>—</td></tr>
+    <tr><td>Remendos de couro</td><td class="pos">+1</td><td class="neg">−1</td><td>—</td>
+        <td>—</td></tr>
+    <tr><td>Roupa acolchoada</td><td class="pos">+1</td><td>0</td>
+        <td class="neg">+1 PA</td><td>contundente desce um grau</td></tr>
+    <tr><td>Couro batido</td><td class="pos">+2</td><td class="neg">−1</td>
+        <td class="neg">+1 PA</td><td>contundente desce um grau</td></tr>
+    <tr><td>Cota de malha</td><td class="pos">+3</td><td class="neg">−2</td>
+        <td class="neg">+1 PA</td><td>cortante desce um grau</td></tr>
+    <tr><td>Armadura de placas</td><td class="pos">+4</td><td class="neg">−4</td>
+        <td class="neg">+2 PA</td>
+        <td>cortante e perfurante descem um grau,
+        <strong>contundente sobe um grau</strong></td></tr>
   </table>
-  <p>O duelista Nord de capa e sola macia é vento, e vira pó diante de uma Banshee
-  <strong>Envolvente</strong>. Cada escolha de equipamento fecha uma porta.</p>
+
+  <div class="box warn">
+    <span class="lbl">A placa e o martelo</span>
+    <p>A armadura de placas é quase intransponível para lâmina e ponta, e é
+    <strong>pior que nada</strong> contra um martelo: o contundente sobe de grau, o osso quebra
+    por baixo do aço, e o QUEBRA-DEFESA ignora justamente o número que a placa te deu. Ainda por
+    cima, mover com placas custa <strong>+2 PA</strong>, então o cavaleiro pesado tem
+    literalmente menos turno que todo mundo. Foi assim na história real e é assim aqui.</p>
+  </div>
+
+  <h4>Escudos</h4>
+  <p><strong>Qualquer personagem com arma Curta ou Média pode equipar escudo</strong>, e não
+  existe aptidão para escudo: ele funciona igual para todos.</p>
+  <table>
+    <tr><th>Escudo</th><th>Defesa</th><th>Esquiva</th><th>Manobra</th></tr>
+    <tr><td>Broquel</td><td class="pos">+1</td><td>0</td>
+        <td>Deixa a outra mão livre para <strong>arma Curta ou varinha</strong></td></tr>
+    <tr><td>Escudo redondo</td><td class="pos">+2</td><td class="neg">−1</td>
+        <td><strong>Interpor</strong> por 1 PA guardado: um ataque contra um aliado adjacente
+        passa a ser rolado com Fardo</td></tr>
+    <tr><td>Pavês</td><td class="pos">+3</td><td class="neg">−2</td>
+        <td><strong>Plantar</strong> por 1 PA: cobertura total contra Distância até você se
+        mover. Mover custa <strong>+1 PA</strong></td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Esquiva não se compra</span>
+    <p>Nenhum equipamento aumenta a sua Esquiva. Ela vem da <strong>Destreza</strong> e só sobe
+    por <strong>poção</strong>, o que faz do Alquimista a única fonte de agilidade emprestada
+    de Ashkaroth. Equipamento só tira. É por isso que a decisão de vestir alguma coisa é sempre
+    uma troca, e nunca uma melhoria.</p>
+  </div>
 </section>
+
 
 <!-- 18 -->
 <section id="c18">
@@ -1064,7 +1386,7 @@ ESSÊNCIAS   (menos cinco a mais cinco, 0 = pessoa normal)
    Carisma ____    Vontade ____
 
 COMBATE
-   Postura   ____ / ____     (10 + Vigor)
+   Postura   ____ / ____     (10 + Vigor + Dado de Postura x nivel)
    DEFESA    ____            (10 + Vontade + equipamento)
    ESQUIVA   ____            (10 + Destreza + equipamento)
    Iniciativa d20 + ____     (Intuição)
@@ -1128,7 +1450,7 @@ O PERSONAGEM
 
     <h5>Números da ficha</h5>
     <table>
-      <tr><td>Postura</td><td>10 + Vigor</td><td>Iniciativa</td><td>d20 + Intuição</td></tr>
+      <tr><td>Postura</td><td>10 + Vigor + (Dado × nível)</td><td>Iniciativa</td><td>d20 + Intuição</td></tr>
       <tr><td>Defesa</td><td>10 + Vontade + equip.</td><td>Dano</td><td>arma + Força</td></tr>
       <tr><td>Esquiva</td><td>10 + Destreza + equip.</td><td>Mana</td><td>2 × nível</td></tr>
       <tr><td>Distância</td><td>3 m, 6 quadrados</td><td>Espaços</td><td>igual ao seu Ciclo</td></tr>
@@ -1160,7 +1482,7 @@ O PERSONAGEM
   </div>
 
   <footer>
-    <p><strong>Sistema Trama</strong> · Livro do Jogador · versão 0.8, documento de trabalho.
+    <p><strong>Sistema Trama</strong> · Livro do Jogador · versão 1.1, documento de trabalho.
     Os valores marcados como provisórios ainda vão mudar. As Classes, as escolas de magia,
     as técnicas de Cavaleiro, as fórmulas alquímicas, a magia divina, as runas, a trilha da
     Mácula e a economia do mundo estão nos livros seguintes.</p>
