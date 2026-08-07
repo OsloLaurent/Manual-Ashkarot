@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Trama · Livro de Classes · Ashkaroth</title>
+<style>
+  :root{
+    --bg:#f4efe4; --panel:#fbf8f1; --ink:#2b2521; --soft:#6d6055;
+    --line:#ddd2c0; --red:#8c2f2f; --gold:#a07521; --deep:#3d2f26; --blue:#3a5a72;
+    --mob:#f6ecd4; --mobline:#c9ab6a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif; font-size:17px; line-height:1.6}
+  .wrap{display:flex; max-width:1280px; margin:0 auto}
+  nav{width:250px; flex:0 0 250px; padding:28px 16px 60px; border-right:1px solid var(--line);
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+    font-family:system-ui,-apple-system,sans-serif; font-size:13px; background:var(--panel)}
+  nav .brand{font-family:Georgia,serif; font-size:19px; color:var(--deep); line-height:1.25}
+  nav .brand em{display:block; font-size:12px; color:var(--soft); font-style:normal;
+    letter-spacing:.14em; text-transform:uppercase; margin-top:6px}
+  nav a{display:block; padding:4px 8px; color:var(--soft); text-decoration:none; border-radius:4px}
+  nav a:hover{background:#efe7d7; color:var(--ink)}
+  nav .navsep{margin:16px 0 5px; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); padding-left:8px}
+  main{flex:1 1 auto; padding:0 44px 120px; min-width:0}
+  header.cover{padding:66px 0 40px; border-bottom:2px solid var(--deep); margin-bottom:40px}
+  header.cover .kicker{font-family:system-ui,sans-serif; font-size:12px; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--red)}
+  header.cover h1{font-size:50px; line-height:1.05; margin:14px 0 6px; color:var(--deep)}
+  header.cover h2{font-size:21px; font-weight:400; color:var(--soft); margin:0 0 20px; font-style:italic}
+  header.cover p{max-width:60ch; color:var(--soft)}
+  section{margin:0 0 54px; scroll-margin-top:20px}
+  h3.ch{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--red);
+    font-family:system-ui,sans-serif; margin:0 0 4px}
+  h2.t{font-size:32px; margin:0 0 16px; color:var(--deep); line-height:1.15;
+    border-bottom:1px solid var(--line); padding-bottom:11px}
+  h4{font-size:20px; color:var(--deep); margin:28px 0 8px}
+  h5{font-size:15px; color:var(--red); margin:20px 0 6px; font-family:system-ui,sans-serif}
+  p{margin:0 0 13px; max-width:70ch}
+  ul{max-width:70ch; padding-left:22px} li{margin:4px 0}
+  strong{color:var(--deep)}
+  table{border-collapse:collapse; width:100%; margin:14px 0 20px; font-size:15px}
+  th{text-align:left; background:var(--deep); color:#f4efe4; padding:8px 10px;
+    font-family:system-ui,sans-serif; font-size:11.5px; letter-spacing:.08em;
+    text-transform:uppercase; font-weight:600}
+  td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:nth-child(even) td{background:#efe8d9}
+  td:first-child{font-weight:600; color:var(--deep)}
+  .box{background:var(--panel); border-left:4px solid var(--gold); padding:14px 18px;
+    margin:18px 0; border-radius:0 5px 5px 0; max-width:72ch}
+  .box.warn{border-left-color:var(--red)} .box.note{border-left-color:var(--blue)}
+  .box .lbl{font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); display:block; margin-bottom:6px; font-weight:600}
+  .box.warn .lbl{color:var(--red)} .box.note .lbl{color:var(--blue)}
+  .box p:last-child{margin-bottom:0}
+  .lead{font-size:19px; color:var(--deep); max-width:64ch}
+
+  /* ===== FICHA DE CLASSE ===== */
+  .cls{background:var(--mob); border:1px solid var(--mobline); border-radius:5px;
+    margin:26px 0 34px; overflow:hidden}
+  .cls-head{padding:14px 20px 11px; border-bottom:2px solid var(--red); background:#f9f1dc}
+  .cls-head h4{margin:0; font-size:27px; color:var(--red); font-variant:small-caps;
+    letter-spacing:.02em}
+  .cls-head .sub{margin:2px 0 0; font-style:italic; color:var(--soft); font-size:14.5px;
+    max-width:none}
+  .cls-core{display:flex; flex-wrap:wrap; gap:5px 22px; padding:10px 20px;
+    border-bottom:1px solid var(--mobline); font-size:14px; background:#f3e8cf}
+  .cls-core b{color:var(--deep)}
+  .cls-body{padding:4px 20px 18px}
+  .cls-body p{font-size:15.5px; max-width:74ch}
+  .hab{margin:16px 0 0; padding:0 0 0 62px; position:relative; min-height:44px}
+  .hab .nv{position:absolute; left:0; top:1px; width:48px; text-align:center;
+    font-family:system-ui,sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    color:#f4efe4; background:var(--deep); border-radius:3px; padding:3px 0; font-weight:700}
+  .hab .nv em{display:block; font-size:16px; font-style:normal; line-height:1.1; margin-top:1px}
+  .hab h5{margin:0 0 3px; font-size:17px; color:var(--deep); font-family:Georgia,serif;
+    font-variant:small-caps; letter-spacing:.02em}
+  .hab p{margin:0 0 8px; font-size:15px; max-width:74ch}
+  .cls-note{margin:14px 20px 0; padding:11px 15px; background:#f0e2e2;
+    border-left:3px solid var(--red); font-size:14.5px}
+  .cls-note b{color:var(--red); font-family:system-ui,sans-serif; font-size:11px;
+    letter-spacing:.12em; text-transform:uppercase; display:block; margin-bottom:3px}
+  .tag{display:inline-block; font-family:system-ui,sans-serif; font-size:10.5px;
+    letter-spacing:.1em; text-transform:uppercase; padding:2px 7px; border-radius:3px;
+    background:var(--deep); color:#f4efe4; vertical-align:middle; margin-left:4px}
+  .tag.prov{background:var(--gold)}
+  .etq{display:inline-block; font-family:system-ui,sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.12em; padding:2px 7px; border-radius:3px; color:#fff; margin:0 2px}
+  .etq.esm{background:#7a3a1f} .etq.env{background:#4a3a6a}
+  .etq{background:#6d6055}
+  footer{border-top:1px solid var(--line); padding:24px 0 0; color:var(--soft); font-size:14px}
+  @media (max-width:900px){
+    .wrap{flex-direction:column}
+    nav{width:100%; flex:auto; height:auto; position:static; border-right:0; border-bottom:1px solid var(--line)}
+    main{padding:0 18px 80px} header.cover h1{font-size:34px}
+    .hab{padding-left:0} .hab .nv{position:static; display:inline-block; width:auto; padding:2px 8px; margin-bottom:4px}
+    .hab .nv em{display:inline; font-size:12px; margin-left:4px}
+  }
+  @media print{
+    nav{display:none} .wrap{max-width:none} main{padding:0}
+    body{background:#fff; font-size:10.5pt}
+    .cls{break-inside:avoid} h2.t{page-break-after:avoid} table,.box{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">Sistema Trama<em>Livro de Classes</em></div>
+  <div class="navsep">Fundamento</div>
+  <a href="#c1">1 · Caminho e Classe</a>
+  <a href="#c2">2 · Primária e Secundária</a>
+  <a href="#c3">3 · Ações, armas e aptidões</a>
+  <a href="#c4">4 · Focos do Mago</a>
+  <a href="#c5">5 · Progressão</a>
+  <a href="#c6">6 · Como ler uma classe</a>
+  <div class="navsep">Caminho do Mago</div>
+  <a href="#m0">O Mago</a>
+  <a href="#m1">Elementarista</a>
+  <a href="#m2">Ilusionista</a>
+  <a href="#m3">Santo</a>
+  <a href="#m4">Rúnico</a>
+  <div class="navsep">Caminho do Cavaleiro</div>
+  <a href="#v0">O Cavaleiro</a>
+  <a href="#v2">Guardião</a>
+  <a href="#v3">Duelista</a>
+  <a href="#v4">Mercenário</a>
+  <a href="#v5">Porradeiro</a>
+  <a href="#v1">Druida</a>
+  <div class="navsep">A escrever</div>
+  <a href="#falta">O que vem depois</a>
+</nav>
+
+<main>
+
+<header class="cover">
+  <div class="kicker">Ashkaroth · Sistema Trama</div>
+  <h1>Livro de Classes</h1>
+  <h2>O Caminho diz de onde vem. A Classe diz o que você faz com isso</h2>
+  <p>Doze classes em quatro Caminhos. Nenhuma delas faz o que outra já faz, e nenhuma delas
+  resolve sozinha o que Ashkaroth coloca na frente do grupo.</p>
+  <p style="font-size:14px; color:var(--soft)"><strong>Versão 0.5</strong>, primeiro bloco: o fundamento das classes e as três
+  do Caminho do Mago. As regras de combate, armas e armaduras moram no Livro do Jogador.</p>
+</header>
+
+<!-- 1 -->
+<section id="c1">
+  <h3 class="ch">Capítulo 1</h3>
+  <h2 class="t">Caminho e Classe</h2>
+
+  <p class="lead">O <strong>Caminho</strong> é de onde o seu poder vem. A <strong>Classe</strong>
+  é o que você aprendeu a fazer com ele. São duas escolhas, e a segunda depende da primeira.</p>
+
+  <h4>Todo mundo aqui é raro</h4>
+  <p>Ashkaroth não é um mundo de heróis. É um mundo de gente comum com alguns poucos que não são,
+  e o seu personagem está entre esses poucos, seja qual for o Caminho.</p>
+
+  <table>
+    <tr><th>Quem</th><th>Fatia da população</th><th>O que tem</th></tr>
+    <tr><td>Cavaleiros</td><td>cerca de <strong>14%</strong></td>
+        <td>Magia interna. São 70% dos 20% que nascem com afinidade ou qi ativo</td></tr>
+    <tr><td>Magos</td><td>cerca de <strong>6%</strong></td>
+        <td>Magia externa. São os outros 30% dos dotados</td></tr>
+    <tr><td>Adaptativos</td><td>cerca de <strong>10%</strong></td>
+        <td>Nenhuma mana. O corpo aceita a alquimia, que é uma raridade de outra natureza</td></tr>
+    <tr><td>Gente</td><td>o resto, a maioria esmagadora</td>
+        <td>Nada disso. E ainda assim são elas que fazem o pão, a guerra e a história</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">O que é um Adaptativo, exatamente</span>
+    <p>Não é "quem não tem magia", senão seriam oitenta por cento do mundo. É
+    <strong>quem tem o corpo capaz de aceitar a alquimia</strong>, e isso é tão incomum quanto
+    nascer com afinidade à Trama. Uma pessoa comum que bebe um elixir de guerra vomita, convulsiona
+    ou morre. O Adaptativo fica mais forte. Um em cada dez, e nem eles sabem disso até a primeira
+    dose.</p>
+    <p>O <strong>Natural</strong> nasceu assim. O <strong>Lapidado</strong> foi levado até lá,
+    à custa de anos e de doses que teriam matado outro. Por isso os dois dividem as mesmas
+    quatro classes: em tese são a mesma coisa, muda só como foram feitos.</p>
+  </div>
+
+  <table>
+    <tr><th>Caminho</th><th>Fonte</th><th>Classes</th></tr>
+    <tr><td>Mago</td><td>Magia externa. A mana é filtrada pelo Datian e projetada para fora,
+        moldada por foco, gesto e palavra</td>
+        <td>Elementarista, Ilusionista, Santo, <strong>Rúnico</strong></td></tr>
+    <tr><td>Cavaleiro</td><td>Magia interna. A mana circula pelos Meridianos e nunca sai do
+        corpo. Vira força, dureza, velocidade e sentido</td>
+        <td>Guardião, Duelista, Mercenário, <strong>Porradeiro</strong>, Druida</td></tr>
+    <tr><td>Adaptativo Natural</td><td>Nenhuma mana. O corpo nasceu aceitando</td>
+        <td rowspan="2" style="vertical-align:middle">Domador, Ladino, Alquimista, Inquisidor
+        <br><em style="font-size:13.5px; color:var(--soft)">as quatro são compartilhadas pelos
+        dois Caminhos Adaptativos</em></td></tr>
+    <tr><td>Adaptativo Lapidado</td><td>Nenhuma mana. O corpo foi ensinado a aceitar</td></tr>
+  </table>
+
+  <p>O indivíduo tem <strong>um Caminho e só um</strong>. Quem carrega magia interna nunca
+  carrega externa, quem carrega qualquer uma das duas não é Adaptativo, e não existe exceção
+  conhecida que tenha sobrevivido para contar.</p>
+
+  <div class="box warn">
+    <span class="lbl">Ninguém se cura com a própria magia</span>
+    <p>O <strong>Santo</strong> cura os outros e <strong>nunca a si mesmo</strong>: a dor e a
+    consciência do próprio ferimento quebram a precisão que tecer exige. O
+    <strong>Cavaleiro</strong> não cura ninguém, nem a si. Fora isso, resta o
+    <strong>frasco</strong>.</p>
+    <p>Some as três linhas e você chega ao fato que faz Ashkaroth ser Ashkaroth:
+    <strong>o conjurador ferido é o problema mais caro do continente</strong>. É por isso que
+    Santos são disputados como se disputa território, e por isso que a alquimia virou a maior
+    ponte entre os dotados e os comuns. Num mundo onde a magia é rara, a poção é o milagre
+    engarrafado.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="c2">
+  <h3 class="ch">Capítulo 2</h3>
+  <h2 class="t">Primária e Secundária</h2>
+
+  <p class="lead">Cada Caminho tem duas Essências que fazem o seu poder funcionar. Todas as
+  habilidades deste livro citam <strong>Primária</strong> e <strong>Secundária</strong>, e nunca
+  o nome da Essência.</p>
+
+  <table>
+    <tr><th>Caminho</th><th>Primária</th><th>Secundária</th><th>O que a Primária representa</th></tr>
+    <tr><td>Mago</td><td><strong>Conhecimento</strong></td><td>Natureza</td>
+        <td>Você entende a física da realidade bem o bastante para discutir com ela</td></tr>
+    <tr><td>Cavaleiro</td><td><strong>Força</strong></td><td>Destreza</td>
+        <td>O corpo é o recipiente, e o recipiente aguenta o que você bombeia nele</td></tr>
+    <tr><td>Adaptativo Natural</td><td><strong>Carisma</strong></td><td>Intuição</td>
+        <td>As coisas e as pessoas cedem porque é você quem está pedindo</td></tr>
+    <tr><td>Adaptativo Lapidado</td><td><strong>Vontade</strong></td><td>Vigor</td>
+        <td>Você não cede primeiro. Nunca cedeu, e todos já perceberam</td></tr>
+  </table>
+
+  <p>É isso que permite que Domador, Ladino, Alquimista e Inquisidor sejam escritos uma vez só
+  e funcionem para os dois Caminhos Adaptativos. Onde a habilidade diz <em>Primária</em>, o
+  Natural lê Carisma e o Lapidado lê Vontade.</p>
+
+  <div class="box">
+    <span class="lbl">Regra de bolso</span>
+    <p>A <strong>Primária</strong> entra em quase tudo: acertar, resistir, o número que os
+    outros precisam vencer. A <strong>Secundária</strong> entra no tamanho do efeito: quanto
+    dura, quantos alvos, quanto de dano extra. Se estiver em dúvida numa habilidade que o livro
+    não cobre, use essa regra e siga o jogo.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="c3">
+  <h3 class="ch">Capítulo 3</h3>
+  <h2 class="t">Ações, armas e aptidões</h2>
+
+  <p class="lead">As regras completas de Pontos de Ação, condições, armas e armaduras moram no
+  <strong>Livro do Jogador</strong>. Aqui está só o resumo que você precisa para ler uma classe,
+  mais a única parte que é de fato assunto de classe: <strong>a aptidão</strong>.</p>
+
+  <h4>Pontos de Ação, em resumo</h4>
+  <table>
+    <tr><th>Nível</th><th>PA</th><th>Custos que importam</th></tr>
+    <tr><td>1 a 6</td><td>3</td>
+        <td rowspan="4" style="vertical-align:middle">
+        <strong>1 PA</strong> move <strong>2 metros</strong> · a arma custa de <strong>1 a 3</strong> ·
+        magia de <strong>Mago custa 2</strong> e vai até 6 nas grandes ·
+        magia de <strong>Cavaleiro custa 1</strong> · truque custa 1, e
+        <strong>Cavaleiro não tem truque</strong> · manobra custa 1<br>
+        Sobrou PA? Você leva <strong>exatamente 1</strong> para o turno seguinte, e é ele que
+        paga as suas reações</td></tr>
+    <tr><td>7 a 13</td><td>4</td></tr>
+    <tr><td>14 a 20</td><td>5</td></tr>
+    <tr><td>21 em diante</td><td>6</td></tr>
+  </table>
+
+  <h4>As treze armas, em resumo</h4>
+  <p>Regras completas no <strong>Livro do Jogador</strong>. Aqui só o suficiente para escolher.</p>
+  <table>
+    <tr><th>Arma</th><th>Cat.</th><th>PA</th><th>Dano</th><th>Essência</th><th>O que ela faz de especial</th></tr>
+    <tr><td>Adaga</td><td>Curta</td><td>1</td><td>1d4 perf.</td><td>Destreza</td>
+        <td>Oculta. Até 2 ataques por turno com duas adagas. Dado dobra contra alvo indefeso</td></tr>
+    <tr><td>Espada curta</td><td>Curta</td><td>1</td><td>1d6 cort.</td><td>Destreza</td>
+        <td>Máximo 1 ataque por turno. É a arma de quem precisa dos outros 2 PA</td></tr>
+    <tr><td>Espada</td><td>Média</td><td>2</td><td>1d8</td><td>Força</td>
+        <td>Versátil: cortante ou perfurante, declarado no ataque</td></tr>
+    <tr><td>Porrete</td><td>Média</td><td>2</td><td>1d8 cont.</td><td>Força</td>
+        <td>Crítico causa Ferimento Leve comum. O contundente de quem quer o alvo vivo</td></tr>
+    <tr><td>Maça</td><td>Média</td><td>2</td><td>1d6 cont.</td><td>Força</td>
+        <td>Em 5 ou 6 num d6, o alvo fica <strong>SANGRANDO</strong></td></tr>
+    <tr><td>Lança</td><td>Grande</td><td>3</td><td>1d10 perf.</td><td>Destreza</td>
+        <td>Alcance: ataca a 3 metros</td></tr>
+    <tr><td>Espada longa</td><td>Grande</td><td>3</td><td>1d10 cort.</td><td>Força</td>
+        <td><strong>EMPUNHADURA-DUPLA:</strong> duas mãos dão +1 de Defesa e −2 no ataque</td></tr>
+    <tr><td>Martelo</td><td>Grande</td><td>3</td><td>1d12 cont.</td><td>Força</td>
+        <td><strong>QUEBRA-DEFESA.</strong> Crítico causa <strong>QUEBRA-OSSO</strong></td></tr>
+    <tr><td>Arco</td><td>Distância</td><td>3</td><td>1d8 perf.</td><td>média For/Des</td>
+        <td>Mira. Alcance 15 m</td></tr>
+    <tr><td>Besta</td><td>Distância</td><td>3</td><td>1d10 perf.</td><td>média For/Des</td>
+        <td>Ferimento perfurante sobe um grau. Recarga 1 PA. Alcance 10 m</td></tr>
+    <tr><td>Pederneira</td><td>Distância</td><td>3</td><td>1d12 perf.</td><td>média For/Des</td>
+        <td><strong>QUEBRA-DEFESA.</strong> Recarga 2 PA e gasta um cristal de mana. Alcance 6 m</td></tr>
+    <tr><td><strong>Luvas</strong></td><td><strong>Punho</strong></td><td>1</td><td>1d4 cont.</td><td>Destreza</td>
+        <td>Até <strong>2 ataques por turno</strong>, uma por mão. <strong>A arma é a sua mão</strong></td></tr>
+    <tr><td><strong>Manoplas</strong></td><td><strong>Punho</strong></td><td>2</td><td>1d8 cont.</td><td>Força</td>
+        <td>Crítico impõe <strong>ATORDOADO</strong>. <strong>A arma é a sua mão</strong></td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Punho: a categoria em que a arma é a sua mão</span>
+    <p><strong>Luvas e Manoplas são vestidas, não empunhadas</strong>, e isso vale mais que o
+    dado. Elas <strong>não podem ser desarmadas</strong>, não aparecem numa revista, custam
+    <strong>0 PA para sacar</strong> porque já estão em você, funcionam
+    <strong>PRESO e algemado</strong>, e <strong>deixam as duas mãos livres</strong> para tocha,
+    frasco, corda ou escudo — você continua armado enquanto carrega tudo isso.</p>
+    <p>Contundente também não é detalhe: é o que serve contra esqueleto, contra armadura e contra
+    quem você quer <strong>vivo</strong>. A Manopla faz o mesmo 1d8 de uma espada e é a única arma
+    Média do livro que você não pode largar.</p>
+  </div>
+
+  <h4>Aptidão</h4>
+  <p>Ter <strong>aptidão</strong> numa categoria dá <strong>+1 de ataque e +1 de dano</strong>.
+  <strong>Não ter dá −2 de ataque.</strong> Nada é proibido a ninguém — você pega o martelo do
+  chão e usa —, mas a diferença entre a sua arma e a de outro é de <strong>três pontos</strong>,
+  e num sistema com teto de +8 isso decide luta.</p>
+
+  <table class="free">
+    <tr><th>Situação</th><th>Ataque</th><th>Dano</th></tr>
+    <tr><td>Arma da sua aptidão</td><td class="pos">+1</td><td class="pos">+1</td></tr>
+    <tr><td>Arma fora da sua aptidão</td><td class="neg">−2</td><td>—</td></tr>
+  </table>
+
+  <p><strong>Não existe aptidão para escudo</strong>: qualquer personagem com arma Curta, Média
+  ou Punho pode equipar um.</p>
+
+  <table>
+    <tr><th>Classe</th><th>Aptidão</th><th>Como ela luta</th></tr>
+    <tr><td><strong>Guardião</strong></td><td><strong>Média e Grande</strong></td>
+        <td>A maior Defesa do sistema. Fica na frente e obriga o inimigo a encarar</td></tr>
+    <tr><td><strong>Duelista</strong></td><td>Média</td>
+        <td>Uma lâmina, e o tempo inteiro para conhecê-la</td></tr>
+    <tr><td><strong>Mercenário</strong></td><td>Curta e Distância</td>
+        <td>Troca entre as duas <strong>sem gastar PA</strong>. Entra, resolve e já não está lá</td></tr>
+    <tr><td><strong>Porradeiro</strong></td><td><strong>Punho</strong></td>
+        <td>Luvas ou manoplas. A arma é a mão, e a mão não cai</td></tr>
+    <tr><td><strong>Druida</strong></td><td>Curta</td>
+        <td>Garras e <strong>totens</strong>. Empresta a alma de um animal, e às vezes não devolve</td></tr>
+    <tr><td>Domador</td><td>Média</td><td>Ele e a fera ocupam dois lugares no campo</td></tr>
+    <tr><td>Ladino</td><td>Curta e Distância</td><td>Chega onde ninguém chega, e cobra por isso</td></tr>
+    <tr><td>Inquisidor</td><td>Grande</td><td>Poucos golpes, e nenhum deles é esquecido</td></tr>
+    <tr><td>Alquimista</td><td>Curta</td>
+        <td>A faca do alquimista corta raiz, osso e garganta, e ele não distingue muito</td></tr>
+    <tr><td>Magos</td><td>nenhuma</td><td>Usam <strong>focos</strong>, Capítulo 4</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Por que a lança virou arma Grande</span>
+    <p>As três Grandes custam 3 PA e cada uma é de um tipo de dano: a <strong>lança</strong>
+    perfura e mantém distância, a <strong>espada longa</strong> corta e escolhe entre atacar
+    melhor ou se defender melhor, o <strong>martelo</strong> esmaga e ignora armadura.
+    A lança é a única Grande que vive de Destreza.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Uma habilidade que ficou sem dono</span>
+    <p><strong>"Quem se aproxima sofre um ataque de graça"</strong> saiu da lança e deixou de ser
+    característica de arma. Ela é boa demais para ser de graça e virou coisa de
+    <strong>habilidade de classe</strong>, junto com <strong>OPORTUNISTA</strong>, que é o que
+    permite reagir a quem te dá as costas. As duas ainda precisam de dono entre as dez classes.
+    <span class="tag prov">a definir</span></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="c4">
+  <h3 class="ch">Capítulo 4</h3>
+  <h2 class="t">Focos do Mago</h2>
+
+  <p class="lead">O mago não precisa de arma, precisa de algo por onde a mana passe. São três
+  objetos, e <strong>cada classe tem o seu</strong>.</p>
+
+  <table>
+    <tr><th>Foco</th><th>De quem é</th><th>Efeito</th></tr>
+    <tr><td>Cajado</td><td><strong>Elementarista</strong></td>
+        <td><strong>+2 de dano</strong> em todas as suas magias de ataque. Funciona também como
+        arma <strong>Média (1d8 contundente, Força, 2 PA)</strong> na sua mão</td></tr>
+    <tr><td>Varinha</td><td><strong>Ilusionista</strong></td>
+        <td>Suas magias custam <strong>1 PA a menos</strong>, mínimo 1.
+        <strong>Não vale para truques</strong>, que já custam 1</td></tr>
+    <tr><td>Grimório</td><td><strong>Santo</strong></td>
+        <td>Você <strong>conhece duas magias a mais no total</strong> — não duas por Ciclo — e
+        <strong>quais são elas é do livro, não sua</strong>. As que estiverem acima do seu Ciclo
+        ficam sendo tinta até o Ciclo abrir.
+        O que está escrito nele <strong>você não altera sozinho</strong>: só um
+        <strong>Transmutador</strong> reescreve um grimório</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Aptidão de foco</span>
+    <p>Usando o <strong>foco da sua própria classe</strong> você ganha <strong>+1</strong>, e o
+    +1 se aplica em três lugares: <strong>no ataque mágico</strong>, quando a magia exige
+    rolagem; <strong>na CD</strong> que o alvo precisa vencer, quando a magia exige resistência;
+    e <strong>no dano ou na cura</strong>. Um número só, três aplicações óbvias, nenhuma
+    discussão na mesa.</p>
+    <p>Nada impede um mago de usar o foco de outra classe. Ele só perde o +1 e continua com o
+    efeito do objeto: um Elementarista de varinha conjura mais barato e bate mais fraco.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">A varinha ficou forte, e é para ficar</span>
+    <p>Um desconto de <strong>1 PA por magia</strong> é enorme num turno de 3 pontos: o
+    Ilusionista de varinha lança e ainda anda dois metros, enquanto o Elementarista de cajado
+    lança e anda um. Em troca, o cajado dá +2 de dano em toda magia e serve de porrete quando
+    alguém encosta. É a diferença entre um mago que se reposiciona e um que aguenta a linha.</p>
+  </div>
+
+  <p><strong>Um foco por vez.</strong> Trocar de foco no meio de um combate custa
+  <strong>1 PA</strong>, e sem foco nenhum as suas magias custam <strong>+1 de mana</strong>
+  cada.</p>
+
+  <h4>Os Transmutadores, e por que o grimório não é um truque</h4>
+  <p>Um mago conhece <strong>2 magias por Ciclo</strong>, e o grimório soma <strong>+2 na lista
+  inteira</strong> — 4 no nível 1, 8 no nível 4, 12 no nível 12. Você só lança as que couberem
+  <strong>dentro do seu Ciclo</strong>; o resto é tinta esperando o Ciclo abrir.</p>
+
+  <p><strong>Trocar o que está escrito é possível, e é pago.</strong> O que você não faz é
+  escrever você mesmo: reescrever mana em pergaminho é alterar as propriedades da matéria, e isso é
+  <strong>Transmutação</strong>, escola que você não tem. Um Transmutador apaga uma das duas
+  páginas e escreve outra, cobrando pelo Ciclo da magia — e existe um <strong>teto</strong>:</p>
+
+  <div class="box warn">
+    <span class="lbl">Nunca acima do seu Ciclo. Abaixo, quanto quiser</span>
+    <p>Um mago de <strong>Ciclo 4</strong> encomenda página de Ciclo 1, 2, 3 ou 4.
+    <strong>Nunca de Ciclo 5.</strong> Não é preço, é alcance: o padrão não passa pelas mãos de
+    quem não domina aquele Ciclo.</p>
+    <p>É por isso que um <strong>grimório achado</strong> com magia alta vale mais do que qualquer
+    volume comprado — só quem já era Soberano pôde encomendar aquela página, e apagá-la destrói
+    algo que você não conseguiria repor. Os preços por Ciclo estão no
+    <strong>Livro de Magia</strong>.</p>
+  </div>
+
+  <table>
+    <tr><th>Para mudar o grimório você precisa de</th><th>Detalhe</th></tr>
+    <tr><td>Um <strong>Transmutador</strong></td>
+        <td>Um mago da escola de Transmutação, com bancada, reagentes e protocolo. Não existe
+        versão de campo disso</td></tr>
+    <tr><td>A fórmula</td>
+        <td>Ou ele já tem, ou você traz. Fórmula rara é mercadoria, e mercadoria tem dono</td></tr>
+    <tr><td>Tempo</td>
+        <td>Um <strong>descanso longo de trabalho por Ciclo</strong> da magia. Uma troca de
+        Ciclo 5 tira cinco dias do grupo</td></tr>
+    <tr><td>Preço</td>
+        <td><strong>Pelo Ciclo da magia:</strong> 5 de ouro no Ciclo 1, 250 e cristais de mana no
+        Ciclo 5. Metade do preço é a <strong>biblioteca</strong> dele — se você traz o padrão, paga
+        só a mão de obra. Tabela no Livro de Magia</td></tr>
+    <tr><td><strong>Teto</strong></td>
+        <td>Nunca acima do <strong>seu</strong> Ciclo. Abaixo, quanto quiser</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">A escola que virou ofício</span>
+    <p>A Transmutação <strong>ainda</strong> não tem classe jogável
+    <span class="tag prov">a desenvolver</span>, e mesmo assim é a escola com mais presença no
+    mundo, porque os transmutadores viraram <strong>os artesãos e os comerciantes de
+    grimórios</strong> de Ashkaroth. Eles escrevem, reescrevem, compram fórmulas, vendem volumes
+    prontos e sabem exatamente quem tem o quê guardado em casa.</p>
+    <p>Na prática, <strong>todo Santo tem um transmutador de confiança</strong>, e essa relação
+    é gancho de campanha por si só: ele cobra caro, sabe demais sobre o seu repertório, e é a
+    primeira pessoa que alguém procura quando quer descobrir do que você é capaz.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Os focos têm fraquezas</span>
+    <p>O <strong>cajado</strong> é visível a duzentos metros e não entra em corte nenhuma sem
+    ser anunciado. A <strong>varinha</strong> quebra, e é pequena o bastante para ser roubada
+    por um batedor de carteiras. O <strong>grimório</strong> queima, e um Santo sem o grimório
+    dele volta a conhecer só as magias que decorou.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="c5">
+  <h3 class="ch">Capítulo 5</h3>
+  <h2 class="t">Progressão</h2>
+
+  <p class="lead">Cinco habilidades de assinatura, em cinco níveis marcados. Entre elas nada é
+  escolhido: o que você já tem simplesmente cresce.</p>
+
+  <table>
+    <tr><th>Nível</th><th>O que chega</th></tr>
+    <tr><td>1</td><td>Define quem você é. Quase todo o sabor da classe já está aqui</td></tr>
+    <tr><td>3</td><td>Confirma. A classe passa a resolver sozinha o problema para o qual existe</td></tr>
+    <tr><td>7</td><td>Transforma, e é o mesmo nível em que você ganha o <strong>quarto PA</strong>.
+        Não é coincidência: é aqui que o turno vira plano</td></tr>
+    <tr><td>12</td><td><strong>O que você ganha por passar na Provação de Grau.</strong>
+        Quem falha na Provação vira Quebrado e não recebe nada</td></tr>
+    <tr><td>20</td><td>Coroamento, para campanhas longas. Deixa de ser habilidade e vira
+        reputação: é a coisa pela qual as pessoas conhecem o seu nome</td></tr>
+  </table>
+
+  <h4>Modificador de Classe</h4>
+  <p><strong>Postura = 10 + Vigor + (Modificador de Classe × nível)</strong>, e o MC vem da
+  Classe. É o único número da classe que entra numa conta da ficha, e é ele que faz um Guardião
+  durar mais que um Elementarista sem mexer nas defesas de nenhum dos dois.</p>
+
+  <p><strong>O Guardião é 10.</strong> Esse número está fechado, e é ele que ancora todos os
+  outros: o Guardião é o teto, e ninguém passa dele. A tabela abaixo é a
+  <strong>derivação</strong> a partir desse único ponto, e é o único lugar deste livro em que eu
+  preenchi números que você não disse.</p>
+
+  <table>
+    <tr><th>MC</th><th>Classes</th><th>Postura no nível 20 <em>(Vigor +4)</em></th></tr>
+    <tr><td><strong>10</strong></td><td><strong>Guardião</strong> <span class="tag">definido</span></td>
+        <td><strong>214</strong></td></tr>
+    <tr><td>8</td><td>Porradeiro <span class="tag prov">proposta</span></td><td>174</td></tr>
+    <tr><td>7</td><td>Druida, Inquisidor <span class="tag prov">proposta</span></td><td>154</td></tr>
+    <tr><td>6</td><td>Duelista, Mercenário, Domador <span class="tag prov">proposta</span></td><td>134</td></tr>
+    <tr><td>5</td><td>Ladino, Alquimista, Santo <span class="tag prov">proposta</span></td><td>114</td></tr>
+    <tr><td>4</td><td>Elementarista, Rúnico <span class="tag prov">proposta</span></td><td>94</td></tr>
+    <tr><td>3</td><td>Ilusionista <span class="tag prov">proposta</span></td><td>74</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">O que o 10 do Guardião faz com o resto</span>
+    <p>É uma diferença grande, e ela cresce o jogo inteiro. No <strong>nível 1</strong> o Guardião
+    tem 24 de Postura e o Ilusionista 15 — quase nada. No <strong>nível 20</strong> são
+    <strong>214 contra 74</strong>, quase o triplo. <strong>O tanque não começa tanque, ele vira
+    tanque</strong>, e isso me parece certo: no nível 1 todo mundo é gente.</p>
+    <p>Para calibrar: uma criatura de <strong>Ameaça 12</strong> tem 165 de Postura e um Dragão
+    Primordial tem 300. Um Guardião de nível 20 <strong>tem mais Postura que qualquer coisa do
+    bestiário abaixo de Lenda</strong>, e é exatamente o que a classe promete. O Ilusionista, com
+    74, morre em dois golpes de qualquer uma delas — e é por isso que ele fica atrás do
+    Guardião.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">O orçamento, escrito aqui de propósito</span>
+    <p>Toda habilidade deste livro foi escrita dentro de um teto, e o teto está aqui para que
+    você possa criar as suas sem quebrar nada: <strong>cerca de +1 de dano a cada 2 níveis</strong>,
+    e <strong>o quarto PA chegando no nível 7</strong>. Uma classe que gasta o orçamento em dano
+    bruto não ganha controle. Uma que gasta em controle não ganha dano. Se a sua classe caseira
+    tem as duas coisas no mesmo nível, ela está fora do teto.</p>
+  </div>
+
+  <h4>O que a classe entrega no nível 1, além da primeira habilidade</h4>
+  <ul>
+    <li><strong>Duas perícias em Treinado</strong>, da lista da classe.</li>
+    <li><strong>As aptidões de arma</strong>, ou o <strong>foco</strong> se você for Mago.</li>
+    <li><strong>O Modificador de Classe</strong>, que multiplica pelo seu nível na Postura.
+    <span class="tag prov">valor a definir</span></li>
+    <li>Para Magos, a <strong>escola de assinatura</strong>. Para Cavaleiros, a
+    <strong>técnica interna</strong>. Para Adaptativos, o <strong>ofício</strong>.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section id="c6">
+  <h3 class="ch">Capítulo 6</h3>
+  <h2 class="t">Como ler uma classe</h2>
+
+  <table>
+    <tr><th>Linha</th><th>O que significa</th></tr>
+    <tr><td>Caminho</td><td>De onde vem o poder, e portanto quais são a Primária e a Secundária</td></tr>
+    <tr><td>Postura</td><td>O <strong>MC</strong>, que multiplica pelo seu nível</td></tr>
+    <tr><td>Aptidão ou Foco</td><td>Onde a sua mão sabe o que faz, e de onde vem o +1</td></tr>
+    <tr><td>Assinatura</td><td>A escola, a técnica ou o ofício que define o que você aprende
+        barato</td></tr>
+    <tr><td>Perícias</td><td>A lista de onde saem as duas que você começa Treinado</td></tr>
+    <tr><td>Níveis 1 a 20</td><td>As cinco habilidades, com o custo em PA quando houver</td></tr>
+    <tr><td>Custo social</td><td>Quando a classe cobra ou rende Reputação em algum lugar do
+        mundo. Nem todas mexem nisso</td></tr>
+  </table>
+</section>
+
+<!-- ============ CAMINHO DO MAGO ============ -->
+
+<section id="m0">
+  <h3 class="ch">Caminho do Mago</h3>
+  <h2 class="t">O Mago</h2>
+
+  <p class="lead">Seis por cento da população, e o único Caminho que muda alguma coisa fora do
+  próprio corpo.</p>
+
+  <p>A mana entra, é filtrada pelo <strong>Datian</strong>, atravessa os <strong>Meridianos</strong>
+  e sai moldada por foco mental, gesto ou palavra de poder. O Magi não é uma bateria, é uma
+  esponja: absorve a energia que flutua no ar, que por sua vez é resíduo de almas dissolvidas.
+  <strong>Toda magia externa é feita de gente que já morreu</strong>, e alguns magos passam a
+  carreira inteira sem pensar nisso.</p>
+
+  <table>
+    <tr><th>Comum aos três</th><th>Valor</th></tr>
+    <tr><td>Primária</td><td>Conhecimento</td></tr>
+    <tr><td>Secundária</td><td>Natureza</td></tr>
+    <tr><td>Modificador de Classe</td><td><span class="tag prov">a definir</span></td></tr>
+    <tr><td>Arma</td><td>Nenhuma aptidão. Usa <strong>foco</strong>, e o foco da própria classe
+        dá <strong>+1</strong></td></tr>
+    <tr><td>Magia</td><td><strong>2 a 6 PA</strong>, escrito em cada magia — o Ciclo dá o valor
+        típico. <strong>1 PA</strong> por truque, que custa 1 ou 2 espaços</td></tr>
+    <tr><td>Repertório</td><td><strong>2 magias por Ciclo</strong>, escolhidas quando o Ciclo
+        abre. Com <strong>grimório</strong>, <strong>+2 fixas do livro</strong> — não por Ciclo,
+        e não escolhidas por você. Truques ficam fora da conta</td></tr>
+    <tr><td>Cura</td><td>Não se cura. Nunca, em hipótese nenhuma</td></tr>
+  </table>
+
+  <h4>Escola de assinatura, e quem ensina cada uma</h4>
+  <p>Existem oito escolas de magia externa, e cada classe de Mago é <strong>assinada</strong> em
+  uma delas. Magias da sua escola custam o normal. Magias de qualquer outra custam
+  <strong>+1 espaço</strong>, por cima do Ciclo + 1 normal, e nunca passando de 6. Só que
+custo não é o problema principal: <strong>o problema é
+  achar quem ensine</strong>.</p>
+
+  <table>
+    <tr><th>Escola</th><th>Status</th><th>Assinatura</th><th>Quem ensina</th></tr>
+    <tr><td>Elementarismo</td><td>Respeitada</td><td>Elementarista</td>
+        <td>A Academia Virelen, e qualquer exército que possa pagar</td></tr>
+    <tr><td>Ilusão</td><td>Ambígua</td><td>Ilusionista</td>
+        <td>A Academia Virelen, de portas fechadas e com o nome do aluno anotado</td></tr>
+    <tr><td>Abjuração</td><td>Respeitada</td><td>Santo</td>
+        <td>A Academia Virelen e os templos, que disputam os mesmos alunos</td></tr>
+    <tr><td>Conjuração</td><td>Respeitada</td><td>livre</td><td>A Academia Virelen</td></tr>
+    <tr><td>Adivinhação</td><td>Ambígua</td><td>livre</td>
+        <td>A Academia Virelen, e videntes independentes que cobram caro e mentem</td></tr>
+    <tr><td>Transmutação</td><td>Experimental</td><td>livre</td>
+        <td>Só os laboratórios selados de Virelen, com protocolo e testemunha</td></tr>
+    <tr><td><strong>Rúnica</strong></td><td>Respeitada</td><td><strong>Rúnico</strong></td>
+        <td><strong>Ninguém em Virelen.</strong> Só os <strong>Xamãs</strong> do Norte e os
+        <strong>anões</strong> de Dravenhold, e nenhum dos dois ensina a estranho por dinheiro</td></tr>
+    <tr><td><strong>Necromancia</strong></td><td><strong>Proibida</strong></td><td>livre</td>
+        <td><strong>Só necromantes.</strong> Procurar um já é crime, e encontrá-lo costuma ser
+        pior que não encontrar</td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">Duas escolas que não se compram</span>
+    <p>A <strong>Rúnica</strong> é respeitada, legal e completamente fora do alcance de um mago
+    urbano: a tradição é veydrathi do Norte, e quem a guarda são xamãs tribais e anões, gente
+    que ensina por vínculo e não por matrícula. <strong>Aprender runas é uma aventura</strong>,
+    não uma despesa.</p>
+    <p>A <strong>Necromancia</strong> é o oposto exato: o único caminho é achar alguém que já
+    está condenado, e a partir daí você também está. Um personagem que estuda necromancia deveria
+    ter isso como <strong>segredo de campanha</strong>, com Reputação em jogo em cada cidade.</p>
+  </div>
+
+  <div class="box">
+    <span class="lbl">Os três fazem coisas diferentes com o mesmo dado</span>
+    <p>O <strong>Elementarista</strong> tira Postura do inimigo. O <strong>Ilusionista</strong>
+    tira a certeza dele, dando <strong>Fardo</strong>. O <strong>Santo</strong> devolve Postura
+    ao grupo e dá <strong>Favor</strong>. O <strong>Rúnico</strong> não faz nenhuma das três
+    durante a luta: ele resolve <strong>antes</strong>, e chega com o terreno já escrito.</p>
+  </div>
+</section>
+
+<!-- ELEMENTARISTA -->
+<section id="m1">
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Elementarista</h4>
+      <p class="sub">A espinha dorsal dos exércitos. Chama, água, vento e pedra, e a conta que
+      diz onde eles caem</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Mago</span><span><b>MC</b> 4 <span class="tag prov">proposta</span></span>
+      <span><b>Foco</b> Cajado</span><span><b>Assinatura</b> Elementarismo</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Erudição, Alquimia, Percepção, Fortitude, Ofício.</p>
+
+      <p>Elementaristas incendeiam linhas de frente, erguem muralhas de terra e desviam rios
+      para inundar acampamentos. Fora da guerra constroem, irrigam e demolem. É a escola mais
+      difundida, a primeira que todo aprendiz estuda e a menos controversa de todas, o que
+      significa que o Elementarista é o único mago que pode entrar numa cidade sem explicar
+      nada a ninguém.</p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Afinidade Elemental</h5>
+        <p>Escolha <b>fogo, gelo, raio ou pedra</b>. Suas magias desse elemento somam
+        <b>+Secundária ao dano</b> e custam <b>1 de mana a menos</b>, no mínimo 1. Trocar de
+        afinidade exige um descanso longo e um teste de <b>Erudição CD 20</b>, porque o corpo
+        se acostuma com um elemento como se acostuma com um clima.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Estilhaço</h5>
+        <p>Quando sua magia de ataque acerta, <b>todos adjacentes ao alvo sofrem dano igual à
+        sua Primária</b>. É o que transforma um alvo em uma linha, e o que faz o inimigo parar
+        de andar em grupo perto de você.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Dupla Corrente</h5>
+        <p>Uma vez por combate, lance <b>duas magias de Ciclo 2 ou menor por 2 PA</b>, em vez
+        dos 4 que custariam. Você paga os espaços e a mana das duas normalmente. É o nível em
+        que o Elementarista deixa de ser um canhão e vira dois.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Composição Multivariável</h5>
+        <p>O Grau Soberano, aplicado. Suas magias de área <b>não atingem aliados</b>: você
+        escolhe quem está dentro, porque agora monta o combustível, o oxigênio e a ignição num
+        processo mental só. Além disso, uma vez por descanso curto você <b>ignora qualquer
+        resistência ou imunidade elemental</b> de uma criatura.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>Reescrita Regional</h5>
+        <p>O Grau Absoluto. Uma vez por descanso longo, você <b>declara um elemento dominante
+        num raio de 90 metros por 1 minuto</b>. Você não faz o fogo. Você decide que, ali, o
+        conceito de frio deixou de existir, e o resto acontece sozinho. Todos os seus dados de
+        dano do elemento dominante viram <b>d12</b>, e o mestre deveria descrever o que sobra
+        da paisagem depois.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>Custo social</b>
+      Nenhum. Você é o mago que os reinos contratam sem fazer perguntas, e isso também quer
+      dizer que sempre há um exército querendo o seu nome numa lista</div>
+  </div>
+</section>
+
+<!-- ILUSIONISTA -->
+<section id="m2">
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Ilusionista</h4>
+      <p class="sub">Não tira Postura do inimigo. Tira a certeza, que é a única coisa de que
+      ele realmente precisava</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Mago</span><span><b>MC</b> 3 <span class="tag prov">proposta</span></span>
+      <span><b>Foco</b> Varinha</span><span><b>Assinatura</b> Ilusão</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Erudição, Persuasão, Furtividade, Percepção, Etiqueta.</p>
+
+      <p>Imagens, sons e sensações falsas. Um ilusionista poderoso faz um exército parecer o
+      dobro do tamanho, esconde uma fortaleza inteira ou convence alguém de que está morrendo
+      sem ter um arranhão. A escola é tolerada nas academias e os praticantes carregam estigma,
+      porque todo mundo entende que quem sabe mentir com magia também sabe mentir sem ela.</p>
+
+      <p>Mecanicamente, a moeda do Ilusionista é o <b>Fardo</b>. Ele não soma dano ao grupo,
+      ele subtrai acerto do inimigo, e num sistema onde um golpe pode custar uma mão, isso
+      vale mais do que parece na planilha.</p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Sussurro Falso</h5>
+        <p><b>2 PA</b>, 2 espaços e 1 de mana, alcance 18 m. Uma criatura testa
+        rola <b>d20 + Vontade contra CD 10 + a sua Primária</b> ou faz a <b>próxima jogada com
+        Fardo</b>. Não importa
+        qual jogada: ataque, resistência, teste de perícia. Você não escolheu o que ela ia
+        fazer, só garantiu que ela faria errado.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Duplo</h5>
+        <p>Você mantém uma cópia sua ao seu lado, sem custo de PA e sem concentração.
+        <b>O primeiro ataque que te acertaria em cada combate acerta a cópia</b>, e ela se
+        desfaz num estalo de ar. Volta ao fim do próximo descanso curto. Esta é a habilidade que
+        mantém vivo um personagem de Postura 6.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Multidão</h5>
+        <p>Sussurro Falso passa a atingir <b>todos os inimigos num raio de 6 metros</b> pelos
+        mesmos 2 PA, e o Fardo deixa de valer para uma jogada só: dura <b>até o fim do próximo
+        turno deles</b>. Um Ilusionista de nível 7 gasta metade do turno e estraga o turno de
+        seis pessoas.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Certeza Roubada</h5>
+        <p>Uma criatura sob o seu Fardo que role um <b>Fracasso perde também o turno
+        seguinte</b>, convencida de que já agiu, de que já acertou, de que já venceu. Ela vai
+        precisar que alguém a sacuda, e ninguém tem tempo para isso no meio de uma luta.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>O Exército que Não Existe</h5>
+        <p>Uma vez por descanso longo, você <b>acrescenta ou apaga uma força militar inteira</b>
+        da percepção de quem olhar, por uma hora. Guerras já foram vencidas assim, e pelo menos
+        uma foi perdida por um comandante que confiou nos próprios olhos.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>Custo social</b>
+      A escola é Ambígua. Você começa com <b>−1 de Reputação em Stahlgard</b>, onde ilusão é
+      tratada como covardia, e qualquer corte que descubra a sua assinatura passa a conferir
+      duas vezes tudo que você diz</div>
+  </div>
+</section>
+
+<!-- SANTO -->
+<section id="m3">
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Santo</h4>
+      <p class="sub">O contrário exato do Ilusionista. Onde um tira a certeza do inimigo, o
+      outro devolve a certeza ao grupo</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Mago</span><span><b>MC</b> 5 <span class="tag prov">proposta</span></span>
+      <span><b>Foco</b> Grimório</span><span><b>Assinatura</b> Abjuração</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Medicina, Erudição, Persuasão, Mental, Etiqueta.</p>
+
+      <p>A Abjuração é a escola da proteção e da negação, e um abjurador competente vale mais
+      que dez soldados numa muralha. O Santo levou isso ao limite: se a magia sabe negar um
+      projétil, sabe negar um ferimento, e negar um ferimento é fechá-lo. É a mesma arte,
+      aplicada para dentro de um corpo que não é o dele.</p>
+
+      <p>O grimório não é vaidade. O Santo precisa de repertório, porque o problema de hoje
+      nunca é o problema de ontem, e trocar magia num descanso curto é o que separa um curador
+      de um curandeiro.</p>
+
+      <p>O Santo é <b>a única fonte de cura mágica de Ashkaroth</b>. A outra fonte é o frasco
+      do Alquimista, e o mundo inteiro sabe quantos existem de cada.</p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Impor as Mãos</h5>
+        <p><b>2 PA</b>, toque, 2 espaços e 2 de mana. Um aliado recupera <b>1d8 a cada 4 níveis,
+        mais a sua Primária</b>, de Postura. Gastando 2 de mana a mais, você também <b>fecha um
+        Ferimento Leve</b>. <b>Nunca em você mesmo</b>: a dor do próprio corpo quebra a precisão
+        que tecer exige, e nenhum Santo na história conseguiu contornar isso.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Bênção</h5>
+        <p><b>2 PA</b>, 2 espaços e 1 de mana, alcance 18 m. Um aliado rola a <b>próxima jogada
+        com Favor</b>. É o espelho exato do Sussurro Falso, e vale exatamente o mesmo: um combate
+        inteiro pode ser decidido por quem tem Favor e quem tem Fardo, sem ninguém somar dano.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Coro</h5>
+        <p>Bênção passa a atingir <b>todos os aliados num raio de 6 metros</b> pelos mesmos
+        2 PA e dura <b>até o fim do próximo turno deles</b>. E Impor as Mãos deixa de exigir
+        toque: alcança <b>9 metros</b>. É o espelho da Multidão, e os dois chegam no mesmo nível
+        de propósito.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Negar</h5>
+        <p>O Grau Soberano, aplicado à Abjuração. Uma vez por combate, sem gastar PA, você
+        <b>anula por completo um ataque ou uma magia</b> que atingiria um aliado que você
+        consiga ver. Não reduz o dano, não concede resistência, não permite teste:
+        <b>aquilo não aconteceu</b>. Guarde para o 20 natural.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>Intercessão</h5>
+        <p>Uma vez por descanso longo, um aliado que <b>morreria</b> em vez disso fica com
+        <b>1 de Postura e um Ferimento Aleijante</b> no lugar da morte. A perda é permanente e
+        a vida continua. O seu Deus cobra por isso depois, e é o mestre quem decide o preço,
+        de preferência numa cena e não numa rolagem.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>Custo social</b>
+      O Santo <b>precisa seguir um Deus</b>, e é a única classe onde isso não é opcional.
+      Enquanto o preceito daquele deus estiver quebrado, você perde Impor as Mãos e Bênção até
+      reparar o que fez. Em compensação, todo templo do seu deus é abrigo, e isso vale
+      <b>+1 de Reputação</b> onde ele é cultuado</div>
+  </div>
+</section>
+
+
+<!-- RÚNICO -->
+<section id="m4">
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Rúnico</h4>
+      <p class="sub">Chega antes. A luta já estava desenhada no chão quando o inimigo pisou
+      nela</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Mago</span><span><b>MC</b> 4 <span class="tag prov">proposta</span></span>
+      <span><b>Foco</b> Grimório</span><span><b>Assinatura</b> Rúnica</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Erudição, Ofício, Percepção, Fortitude, Rastreio.</p>
+
+      <p>A gravura de símbolos que funcionam como gatilho, armazenando ou programando efeitos em
+      superfícies, armas, armaduras e estruturas. É a escola mais técnica e metódica de todas, e
+      exige geometria arcana e linguagem simbólica. Herança direta da tradição Veydrathi do
+      Domínio do Norte, onde as runas não eram escrita, mas <b>feridas conscientes na
+      realidade</b>. Os anões de Dravenhold são os maiores mestres rúnicos vivos, e sabem
+      disso.</p>
+
+      <p>O Rúnico divide o grimório com o Santo por motivos opostos: o Santo precisa de
+      repertório, o Rúnico precisa da <b>biblioteca de símbolos</b>, porque uma runa mal
+      lembrada é uma runa que não dispara.
+      <span class="tag prov">se quiser um foco próprio, um buril de gravação cabe aqui</span></p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Gravar</h5>
+        <p>Durante um descanso curto você grava um <b>número de runas igual à sua Primária</b>,
+        no mínimo 1, em superfícies, objetos ou no chão. Cada runa guarda uma magia que você
+        conhece, e você <b>paga os espaços e a mana no momento da gravação</b>. Depois disso a
+        runa <b>dispara sozinha na condição que você declarou</b>, sem gastar PA e sem tocar na
+        sua reserva. Uma runa não disparada some no descanso seguinte.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Runa de Contenção</h5>
+        <p>Suas runas podem prender em vez de ferir. Quem dispara uma fica <b>PRESO</b>, e a CD
+        para impor é a sua, não a padrão. Enquanto está preso, o alvo <b>não tem Esquiva</b>:
+        só a Defesa vale contra qualquer coisa que venha nele. É por isso que o Rúnico é o
+        melhor amigo do Inquisidor.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Campo Rúnico</h5>
+        <p>Ligue três runas gravadas e elas formam uma área de <b>6 metros</b>. Dentro dela,
+        seus inimigos têm <b>metade do deslocamento e Fardo em tudo</b>. O campo dura até uma
+        das três runas ser apagada, e apagar uma runa exige tocá-la.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Runa Viva</h5>
+        <p>Uma runa por combate <b>se rearma sozinha uma vez</b> depois de disparar. Os anões
+        chamam isso de dar teimosia à pedra, e é a primeira vez que um mortal faz uma gravura
+        que decide alguma coisa depois de pronta.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>Gravar na Trama</h5>
+        <p>Uma runa <b>permanente</b> num lugar. Não se apaga, não ocupa vaga na sua ficha e
+        continua funcionando depois que você morrer. É o que os Veydrathi faziam, e é por isso
+        que as ruínas do Norte ainda matam gente hoje.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>Custo social</b>
+      Nenhum, e mais que isso: onde há anões, uma assinatura Rúnica vale <b>+1 de Reputação</b>
+      em Dravenhold e nos assentamentos anões. Eles reconhecem o ofício mesmo em quem não é do
+      sangue. Em compensação, <b>a escola não se compra em Virelen</b>: só xamãs do Norte e
+      anões ensinam, e nenhum dos dois ensina a estranho por dinheiro</div>
+  </div>
+</section>
+
+<!-- O CAVALEIRO -->
+<section id="v0">
+  <h3 class="ch">Caminho do Cavaleiro</h3>
+  <h2 class="t">O Cavaleiro</h2>
+
+  <p class="lead">A mana circula pelos Meridianos e <strong>nunca sai do corpo</strong>. Não há
+  bola de fogo, não há cura, não há truque. Tudo o que um Cavaleiro faz, faz
+  <strong>dentro de si</strong> e depois com as mãos.</p>
+
+  <table>
+    <tr><th>Comum às cinco</th><th>Valor</th></tr>
+    <tr><td>Primária</td><td>Força</td></tr>
+    <tr><td>Secundária</td><td>Destreza</td></tr>
+    <tr><td>Modificador de Classe</td><td><b>Guardião 10</b> · Porradeiro 8 · Druida 7 ·
+        Duelista e Mercenário 6 <span class="tag prov">só o Guardião está fechado</span></td></tr>
+    <tr><td>Técnicas</td><td><strong>2 por Ciclo</strong>, escolhidas quando o Ciclo abre.
+        <strong>PA e espaço de 1 a 6</strong>, escritos na técnica</td></tr>
+    <tr><td>Truque</td><td><strong>Não existe.</strong> Não há Ciclo 0 interno</td></tr>
+    <tr><td>Cura</td><td>Nenhuma técnica devolve Postura. Depende de um Santo ou de um frasco</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Cinco formas de gastar a mesma mana</span>
+    <p>O <strong>Guardião</strong> endurece a pele. O <strong>Duelista</strong> acelera o corpo.
+    O <strong>Mercenário</strong> afia os sentidos e as mãos. O <strong>Porradeiro</strong> reforça
+    o osso. O <strong>Druida</strong> troca de corpo. <strong>É a mesma mana e o mesmo limite</strong>,
+    e a classe é só a resposta para a pergunta "reforçar o quê".</p>
+  </div>
+</section>
+
+<!-- GUARDIÃO -->
+<section id="v2">
+  <h3 class="ch">Caminho do Cavaleiro</h3>
+  <h2 class="t">Guardião</h2>
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Guardião</h4>
+      <p class="sub">A porta. Enquanto ele está de pé, o que está atrás dele está inteiro</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Cavaleiro</span><span><b>MC</b> <b>10</b></span>
+      <span><b>Aptidão</b> Média e Grande</span><span><b>Assinatura</b> Instigar</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Fortitude, Atletismo, Intimidação, Percepção, Vigilância.</p>
+
+      <p>É a <b>maior Defesa e a maior Postura do sistema</b>, e nenhuma das duas é número
+      bonito: são a função inteira da classe. O <b>MC 10</b> é o teto, e nada no jogo o alcança.
+      Um Guardião não ganha lutas, ele <b>decide onde elas acontecem</b>. Ele é a única classe
+      com aptidão em <b>duas categorias de arma</b> — Média e Grande — porque o trabalho dele
+      muda conforme quem está do outro lado.</p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Instigar</h5>
+        <p><b>1 PA.</b> Todas as criaturas hostis a até <b>6 metros</b> rolam
+        <b>d20 + Vontade</b> contra <b>CD 13 + a sua Vontade</b>. Quem <b>falha</b> só consegue
+        atacar <b>você</b> até o fim do próximo turno dela — e se não alcançar você, gasta o
+        turno tentando chegar.</p>
+        <p><b>É a CD mais alta do sistema</b>, e não por acaso: o padrão de condição é
+        10 + Essência, Amarração é 12 + Conhecimento, e Instigar é <b>13 + Vontade</b>. Com
+        Vontade +5 isso é <b>CD 18</b>, e área inteira.</p>
+        <p>E repare no encaixe: <b>Defesa = 10 + Vontade + equipamento</b>. A mesma Essência que
+        faz o Guardião difícil de acertar faz o Instigar difícil de resistir. <b>Ele não escolhe
+        entre defender e provocar</b> — investe uma vez e recebe os dois.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Couraça</h5>
+        <p>Passivo. <b>+2 de Defesa</b>, sempre, sem gastar nada. Some com armadura, com escudo
+        e com Reforço. É aqui que o Guardião passa todo mundo e nunca mais é alcançado.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Interpor</h5>
+        <p><b>Reação, 1 PA guardado.</b> Um ataque contra um aliado a até 2 metros passa a ser
+        contra <b>você</b>, resolvido na sua Defesa. Uma vez por turno. Você não reduz o dano e
+        não desvia nada — <b>você troca de lugar com a consequência</b>.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Não Cede</h5>
+        <p>Quando a sua Postura chegaria a <b>0</b>, ela para em <b>1</b> e você continua de pé
+        até o fim do próximo turno. <b>Uma vez por descanso curto.</b> Não é cura e não é
+        milagre: é o turno a mais que o grupo precisava para chegar na porta.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>O Muro</h5>
+        <p>Aliados a até 2 metros de você ganham <b>+2 de Defesa</b>. E nenhuma criatura
+        atravessa o seu espaço nem os quadrados adjacentes ao seu sem gastar <b>o dobro de
+        PA</b>. Um corredor com um Guardião de nível 20 no meio <b>não é um corredor</b>.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>O preço</b>
+      A Defesa dele é alta e a <b>Esquiva não</b>. Tudo que é <span class="etq env">ENVOLVENTE</span>
+      ignora Esquiva e bate na Defesa, o que ele adora — mas <b>ESMAGADOR ignora Defesa</b>, e
+      contra ogro, troll, Ghorlakh e martelo o Guardião é <b>a pior classe do jogo</b>. Ele sabe
+      disso, e é por isso que carrega arma Grande também</div>
+  </div>
+</section>
+
+<!-- DUELISTA -->
+<section id="v3">
+  <h3 class="ch">Caminho do Cavaleiro</h3>
+  <h2 class="t">Duelista</h2>
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Duelista</h4>
+      <p class="sub">Uma lâmina, e o tempo inteiro para conhecê-la</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Cavaleiro</span>      <span><b>Aptidão</b> Média</span><span><b>MC</b> 6 <span class="tag prov">proposta</span></span>
+      <span><b>Assinatura</b> Uma Só Lâmina</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Luta, Acrobacia, Percepção, Etiqueta, Intuição.</p>
+
+      <p>Especialista, e especialista quer dizer <b>estreito</b>. Ele tem aptidão numa categoria
+      só, e quase tudo que a classe dá <b>exige uma arma Média e a outra mão vazia</b>. Um
+      Duelista de escudo é um Guardião pior; um Duelista de martelo é um sujeito com −2 no
+      ataque. <b>A restrição é a classe.</b></p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Uma Só Lâmina</h5>
+        <p>Empunhando <b>uma arma só</b>, com a outra mão vazia — sem escudo, sem segunda arma,
+        sem tocha —, todo ataque seu <b>pode ser seguido de um segundo, de graça</b>.</p>
+        <ul>
+          <li>O <b>segundo ataque não custa PA</b>.</li>
+          <li>Ele é <b>imediatamente o próximo</b>: você não move, não muda de alvo por vontade,
+          não intercala outra coisa.</li>
+          <li><b>Uma vez por turno.</b> Não importa quantos ataques você fizer depois.</li>
+          <li>Ele causa <b>metade do dado e metade da Essência</b>, a Essência arredondada
+          <b>para cima</b>.</li>
+          <li>E ele <b>é mais difícil de acertar</b>: contra ele o inimigo conta
+          <b>+2 na Esquiva</b> ou <b>+1 na Defesa</b>, conforme o que ele escolher usar.</li>
+        </ul>
+        <p>Além disso, <b>+1 de Esquiva</b> enquanto a mão continuar vazia. É a única fonte de
+        Esquiva fora de poção em todo o sistema, e vem de estar leve, não de estar protegido.</p>
+      </div>
+
+      <h5>O dado do segundo ataque</h5>
+      <table class="free">
+        <tr><th>Arma</th><th>Primeiro</th><th>Segundo</th></tr>
+        <tr><td>Adaga, Luvas</td><td>1d4 + Essência</td><td>1d2 + metade</td></tr>
+        <tr><td>Espada curta, Maça, Machadinha</td><td>1d6 + Essência</td><td>1d3 + metade</td></tr>
+        <tr><td><b>Espada</b>, Porrete, Manoplas, Arco</td><td><b>1d8 + 5</b></td><td><b>1d4 + 3</b></td></tr>
+        <tr><td>Lança, Espada longa, Besta</td><td>1d10 + Essência</td><td>1d5 + metade</td></tr>
+        <tr><td>Martelo, Pederneira</td><td>1d12 + Essência</td><td>1d6 + metade</td></tr>
+      </table>
+      <p><b>1d3</b> é um d6 dividido por dois arredondando para cima, e <b>1d5</b> é um d10 do
+      mesmo jeito. Um Duelista de <b>Força +5</b> com espada faz <b>1d8+5</b> e depois
+      <b>1d4+3</b>.</p>
+
+      <div class="box note">
+        <span class="lbl">A conta, e o que o −2 de Esquiva faz de interessante</span>
+        <p>Espada com Força +5: primeiro golpe <b>9,5</b>, segundo <b>5,5</b>. Com modificador
+        de ataque +6 contra Esquiva 14, o primeiro acerta 65% e o segundo 55%.
+        <b>6,2 mais 3,0 = 9,2 de dano esperado por turno</b>, contra os 6,2 de quem só dá um
+        golpe — e sobra 1 PA. É <b>uma vez e meia</b>, não o dobro, e isso cabe numa classe
+        que não tem escudo, não tem alcance e não tem contundente.</p>
+        <p>A parte boa é a penalidade ser <b>diferente nas duas defesas</b>. Contra um alvo que
+        se <b>esquiva</b>, o segundo golpe perde 2 e quase não vale a pena; contra um alvo que
+        <b>apara</b> — armadura pesada, escudo, Guardião —, perde só 1. <b>O Duelista bate
+        melhor em quem é lento</b>, o que é o contrário do que a intuição diz e é exatamente o
+        que faz sentido: você tem tempo de encaixar o segundo golpe em quem não sai do lugar.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Resposta</h5>
+        <p><b>Reação, 1 PA guardado.</b> Quando um inimigo adjacente <b>erra</b> você, ataque
+        de graça. Uma vez por turno. Contra um inimigo de muitos ataques ruins, o Duelista
+        ganha mais turno do que qualquer outra classe.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Estocada Dupla</h5>
+        <p>Uma vez por turno, um ataque com a arma Média custa <b>1 PA</b> em vez de 2, e este
+        sai com <b>dano cheio</b> e sem penalidade nenhuma — não é o segundo ataque de Uma Só
+        Lâmina, é um golpe barato a mais.</p>
+        <p>No nível 7, com 4 PA: golpe cheio (2 PA), o segundo de graça, Estocada Dupla (1 PA),
+        e ainda sobra 1 PA. <b>Três ataques num turno</b>, e dois deles inteiros.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Leitura</h5>
+        <p>Depois de ser atacado por uma criatura <b>uma vez</b>, você aprendeu o ritmo dela:
+        <b>+2 de ataque e +2 de Defesa contra aquela criatura</b> pelo resto do combate.
+        <b>Uma criatura por vez</b> — trocar de leitura custa ser atacado pela nova.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>Três Tempos</h5>
+        <p>Os seus ataques com arma <b>Média</b> custam <b>1 PA</b>, com máximo de
+        <b>4 por turno</b>. Você virou a coisa que a classe prometeu no nível 1: uma lâmina, e
+        nada mais, e nada mais era necessário.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>O preço</b>
+      Sem escudo, sem segunda arma, sem alcance e sem contundente. Contra um esqueleto ou uma
+      armadura de placas ele tem <b>a arma errada e nenhuma sobrando</b>, e a Defesa dele é a
+      mais baixa do Caminho. <b>Ele aposta em não ser acertado</b>, e o dia em que for, vai doer
+      o dobro</div>
+  </div>
+</section>
+
+<!-- MERCENÁRIO -->
+<section id="v4">
+  <h3 class="ch">Caminho do Cavaleiro</h3>
+  <h2 class="t">Mercenário</h2>
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Mercenário</h4>
+      <p class="sub">Entra, resolve, e já não está lá</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Cavaleiro</span>      <span><b>Aptidão</b> Curta e Distância</span><span><b>MC</b> 6 <span class="tag prov">proposta</span></span>
+      <span><b>Assinatura</b> Mãos Rápidas</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Pontaria, Furtividade, Sobrevivência, Intuição, Ofício.</p>
+
+      <p>Duas aptidões e nenhuma delas é a boa. Curta faz 1d4 e 1d6; Distância custa 3 PA por
+      tiro. Sozinhas, as duas são fracas — e o Mercenário é a única classe que
+      <b>usa as duas no mesmo turno sem pagar por isso</b>.</p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Mãos Rápidas</h5>
+        <p>Trocar entre arma <b>Curta</b> e arma de <b>Distância</b> custa <b>0 PA</b>, quantas
+        vezes você quiser, no meio do turno. Sacar a primeira arma do combate também é de graça.
+        Para todo mundo isso custa <b>1 PA por troca</b>, e é por isso que ninguém troca.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Sem Ficar</h5>
+        <p>Depois de atacar, desloque-se <b>2 metros de graça</b>. Uma vez por turno. Não gasta
+        PA e não provoca nada. É como ele atira, entra, esfaqueia e volta a atirar
+        <b>no mesmo turno</b>.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Preço Combinado</h5>
+        <p>No começo do combate, escolha um alvo em voz alta. <b>+2 de dano</b> contra ele o
+        combate inteiro. Trocar de alvo exige um <b>descanso curto</b>: você foi pago por um
+        nome, e nome não se troca no meio do serviço.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Duas Distâncias</h5>
+        <p>Num mesmo turno, um ataque <b>Curto</b> e um à <b>Distância</b>, e o segundo dos dois
+        sai com <b>Favor</b>. A troca continua custando 0 PA, então isso cabe em 4 PA com sobra.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>Contrato Cumprido</h5>
+        <p>Se o alvo do <b>Preço Combinado</b> chegar a 0 de Postura, você <b>recupera todo o PA
+        gasto neste turno</b> e o turno continua. Uma vez por combate. O trabalho acabou, e o
+        resto da sala ainda não sabe.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>Custo social</b>
+      Mercenário é <b>profissão</b>, e profissão tem reputação. Em Feryl vale contrato e cerveja;
+      em Virelen e em qualquer corte, <b>−1 de Reputação</b> por dizer o que você faz da vida.
+      A maioria diz "batedor"</div>
+  </div>
+</section>
+
+<!-- PORRADEIRO -->
+<section id="v5">
+  <h3 class="ch">Caminho do Cavaleiro</h3>
+  <h2 class="t">Porradeiro</h2>
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Porradeiro</h4>
+      <p class="sub">A arma é a mão. Não some, não cai, não se compra</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Cavaleiro</span>      <span><b>Aptidão</b> Punho</span><span><b>MC</b> 8 <span class="tag prov">proposta</span></span>
+      <span><b>Assinatura</b> Osso e Couro</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Atletismo, Fortitude, Intimidação, Luta, Sobrevivência.</p>
+
+      <p>Luvas ou manoplas, e a escolha entre as duas é a classe inteira. <b>Luvas</b> são
+      1 PA e muitos golpes; <b>manoplas</b> são 2 PA e um golpe que atordoa. Ele nunca é
+      desarmado, nunca é revistado com sucesso, e continua perigoso <b>algemado, PRESO, dentro
+      d'água e no meio de uma multidão</b>.</p>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Osso e Couro</h5>
+        <p><b>Você golpeia sem arma nenhuma.</b> Mãos vazias contam como <b>Luvas</b>, e com
+        Luvas ou Manoplas equipadas o dado <b>sobe um grau</b>: Luvas fazem <b>1d6</b>, Manoplas
+        fazem <b>1d10</b>.</p>
+        <p><b>Você não pode ser desarmado contra a sua vontade.</b> Nenhuma manobra, magia,
+        criatura ou algema tira a sua arma, porque a sua arma é você.</p>
+        <p>E <b>Agarrar e Derrubar custam 2 de CD a menos</b>: Agarrar sai por
+        <b>16 + Intuição</b> do alvo e Derrubar por <b>16 + Destreza</b>, contra os 18 de todo
+        mundo. Dois pontos numa CD de 18 é <b>10% a mais de sucesso</b> em cada tentativa, e o
+        Porradeiro tenta muito.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Agarra e Bate</h5>
+        <p>Agora <b>Agarrar custa 0 PA</b> para você, além da CD reduzida. E enquanto estiver
+        segurando alguém, os seus
+        ataques contra ele <b>ignoram a Esquiva</b>: só a Defesa conta. Contra um Duelista, um
+        Ladino ou qualquer coisa rápida, agarrar <b>é</b> a resposta.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Sequência</h5>
+        <p>Cada acerto no <b>mesmo alvo no mesmo turno</b> soma <b>+2 de dano</b>, cumulativo.
+        O segundo soco faz +2, o terceiro +4, o quarto +6. Zera quando o turno acaba ou quando
+        você erra.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Quebrar a Guarda</h5>
+        <p>Cada acerto tira <b>1 de Defesa</b> do alvo, acumulando até <b>−4</b>, e dura o
+        combate inteiro. Não é ferimento e não é condição: é a armadura amassando e a guarda
+        descendo. <b>É o que faz o Porradeiro valer contra um alvo que ninguém acerta.</b></p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>Sem Arma, Sem Problema</h5>
+        <p>Você conta como tendo <b>aptidão em tudo que for contundente</b> — porrete, maça,
+        martelo, cadeira, pedra. E uma vez por descanso curto, um golpe seu impõe
+        <b>ATORDOADO sem teste nenhum</b>.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>O preço</b>
+      Alcance <b>zero</b>. Ele tem que estar colado, sempre, e não tem nada para fazer contra um
+      arqueiro numa torre, um Salgueiro-Banshee ou um mago que anda para trás. <b>É a classe
+      mais dependente de posição do jogo</b>, e a que mais precisa de alguém que segure a
+      distância para ela</div>
+  </div>
+</section>
+
+<!-- DRUIDA -->
+<section id="v1">
+  <h3 class="ch">Caminho do Cavaleiro</h3>
+  <h2 class="t">Druida</h2>
+  <div class="cls">
+    <div class="cls-head">
+      <h4>Druida</h4>
+      <p class="sub">Empresta a alma de um animal. Às vezes o animal não devolve</p>
+    </div>
+    <div class="cls-core">
+      <span><b>Caminho</b> Cavaleiro</span>      <span><b>Aptidão</b> Curta</span><span><b>MC</b> 7 <span class="tag prov">proposta</span></span>
+      <span><b>Assinatura</b> Totens</span>
+    </div>
+    <div class="cls-body">
+      <p><b>Perícias:</b> Rastreio, Percepção, Atletismo, Fortitude, Medicina.</p>
+
+      <p>Todo Cavaleiro reforça alguma coisa dentro de si. O Druida <b>não reforça nada</b> —
+      ele abre espaço para outra coisa entrar. O totem é uma peça de osso, chifre ou madeira
+      onde ele <b>aprisionou a alma de um animal</b>, e ativá-lo é deixar aquela alma usar o
+      corpo dele por um tempo.</p>
+
+      <p>Funciona bem. É esse o problema.</p>
+
+      <h5>Os Totens</h5>
+      <table class="free">
+        <tr><th>Regra</th><th>Valor</th></tr>
+        <tr><td>Quantos você carrega</td><td><b>1 por Ciclo</b>, até o
+            <b>máximo de 3</b>. No Ciclo 3 você chega ao limite e ele não sobe mais</td></tr>
+        <tr><td>Ativar</td><td><b>1 PA.</b> Fica ativo até você desligar (0 PA), até cair, ou
+            até a Selvageria estourar</td></tr>
+        <tr><td>Vários ao mesmo tempo</td><td><b>Pode.</b> Os efeitos somam, e a Selvageria
+            também</td></tr>
+        <tr><td>Fazer um novo</td><td>Um <b>descanso longo</b>, o corpo do animal, e
+            <b>matá-lo você mesmo</b>. Ninguém prende a alma de um bicho que outro matou</td></tr>
+        <tr><td>Trocar</td><td>Quebrar um totem liberta a alma e <b>o espaço volta</b>. A alma
+            não perdoa, e o mundo tem opinião sobre isso</td></tr>
+      </table>
+
+      <h5>Selvageria</h5>
+      <p>É o <b>Veio do Druida</b>: o preço que se paga por usar poder que não é seu.</p>
+      <table class="free">
+        <tr><th>Quando</th><th>Selvageria</th></tr>
+        <tr><td>Cada turno com <b>1 totem</b> ativo</td><td><b>+1</b></td></tr>
+        <tr><td>Cada turno com <b>2 totens</b></td><td><b>+2</b></td></tr>
+        <tr><td>Cada turno com <b>3 totens</b></td><td><b>+3</b></td></tr>
+        <tr><td>Descanso longo</td><td><b>−3</b></td></tr>
+        <tr><td>Ao chegar a <b>10</b></td><td><b>A fera assume</b></td></tr>
+      </table>
+
+      <div class="box warn">
+        <span class="lbl">Quando a fera assume</span>
+        <p>Aos <b>10 de Selvageria</b> você <b>vira o animal por completo</b> e
+        <b>o mestre controla o seu personagem</b>. A fera não é sua inimiga: ela é um bicho.
+        Ataca o que a ameaça, foge do fogo, protege o que reconhece — e não reconhece ninguém
+        que não estava lá quando ela morreu.</p>
+        <p><b>Você não a vence. Ela cede.</b> No início de cada turno seu, role
+        <b>d20 + Vontade</b> contra <b>CD 20 menos o número de turnos que a fera já teve</b>.
+        Um turno de fera: CD 19. Cinco turnos: CD 15. Dez: CD 10. <b>Quanto mais você deixa a
+        fera ser fera, mais fácil ela devolve o corpo</b> — e é por isso que a coisa certa a
+        fazer, e a mais difícil de aceitar na mesa, é <b>deixar acontecer</b>.</p>
+        <p>Quando volta, a Selvageria zera, <b>todos os totens racham</b> e não podem ser
+        ativados até o próximo descanso longo, e você lembra de tudo.</p>
+      </div>
+
+      <h5>Os seis totens escritos</h5>
+      <p>Como as listas de magia, esta é uma amostra. <b>Qualquer animal pode virar totem</b>,
+      e a habilidade tem que sair da característica do bicho, não da vontade do jogador.</p>
+
+      <table>
+        <tr><th>Totem</th><th>Enquanto ativo</th></tr>
+        <tr><td><b>Lobo</b></td>
+            <td>Deslocamento <b>4 m por PA</b>. <b>Favor</b> no ataque enquanto um aliado
+            estiver adjacente ao mesmo alvo. Rastreio com Favor por cheiro</td></tr>
+        <tr><td><b>Urso</b></td>
+            <td><b>+4 de Postura por Ciclo</b> que você domina. Dano <b>contundente pela
+            metade</b>. Todo acerto seu <b>Empurra 2 metros</b> de graça</td></tr>
+        <tr><td><b>Corvo</b></td>
+            <td><b>Voa 6 m por PA.</b> Enxerga no escuro completo. Percepção com
+            <b>Favor</b>. Suas garras passam a fazer <b>1d4</b> — corvo não é bicho de briga</td></tr>
+        <tr><td><b>Serpente</b></td>
+            <td>Todo acerto impõe <b>ENVENENADO</b>. Você atravessa qualquer fresta por onde a
+            sua cabeça passe. <b>−2 de Defesa</b>: não há osso segurando nada</td></tr>
+        <tr><td><b>Touro</b></td>
+            <td><b>Investida:</b> deslocar 6 metros em linha reta antes de atacar soma
+            <b>2d8</b> ao dano. Imune a <b>EMPURRAR</b> e <b>DERRUBAR</b>. Não consegue recuar:
+            todo deslocamento seu é para a frente</td></tr>
+        <tr><td><b>Lince</b></td>
+            <td>Furtividade com <b>Favor</b>, e você não faz som. Salta <b>6 metros</b> por 1 PA.
+            O <b>primeiro ataque</b> contra um alvo que não te viu <b>dobra os dados</b></td></tr>
+      </table>
+
+      <div class="hab">
+        <div class="nv">Nível<em>1</em></div>
+        <h5>Garra e Presa</h5>
+        <p>Suas mãos endurecem em garras quando você quer. Contam como arma
+        <b>Curta: 1 PA, 1d6 cortante, Força</b>, e você tem <b>aptidão</b> nelas. Não podem ser
+        desarmadas, não aparecem numa revista, e funcionam com você <b>PRESO, algemado ou
+        desarmado</b>. <b>Um Druida nunca está sem arma.</b></p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>3</em></div>
+        <h5>Segundo Totem</h5>
+        <p>Você talha o segundo. Dois ativos ao mesmo tempo <b>somam os efeitos</b> e
+        <b>somam a Selvageria</b>: 2 por turno em vez de 1, o que significa
+        <b>cinco turnos até a fera assumir</b> em vez de dez.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>7</em></div>
+        <h5>Terceiro Totem, e o Teto</h5>
+        <p>O terceiro, e o último. <b>Ninguém carrega quatro</b> — um quarto totem não fica
+        preso, e a alma que escapa leva um pedaço junto: <b>Selvageria máxima na hora</b> e a
+        fera assume sem rolagem. Os druidas sabem disso, e os radicais das Raízes tentaram
+        assim mesmo.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>12</em></div>
+        <h5>Rédea</h5>
+        <p>Uma vez por descanso curto, <b>zere a Selvageria</b> como ação livre. E quando a fera
+        assumir, o primeiro teste para retomar o corpo sai com <b>Favor</b>. Não é controle —
+        é ter aprendido a conversar.</p>
+      </div>
+
+      <div class="hab">
+        <div class="nv">Nível<em>20</em></div>
+        <h5>A Fera Inteira</h5>
+        <p>Uma vez por descanso longo, você assume a forma completa de um dos seus totens
+        <b>de propósito</b>, por dez minutos, <b>mantendo o controle</b>: <b>Postura
+        dobrada</b>, garras <b>1d12</b>, deslocamento <b>4 metros por PA</b>, todos os efeitos
+        daquele totem, e <b>você não fala</b>. Ao voltar, <b>Selvageria vai a 10</b>, o que
+        significa que a fera assume no turno seguinte se você não estiver com Rédea guardada.
+        <b>Quando volta, lembra de tudo que fez</b>, e é isso que assusta, não a forma.</p>
+      </div>
+    </div>
+    <div class="cls-note"><b>Custo social</b>
+      A palavra "druida" está queimada em metade do continente. Os <b>druidas radicais</b> se
+      aliaram aos licantropos dentro das Raízes, e desde então quem se apresenta assim carrega
+      <b>−1 de Reputação</b> em qualquer região que as Raízes tenham atacado. E há a outra
+      metade do problema: <b>prender alma de animal é discutível em toda parte</b>, e proibido
+      entre os Elfos da Floresta, cuja alma <b>já</b> está ligada a um bicho. Um Elfo da Floresta
+      Druida é ou uma tragédia ou uma heresia, e vale decidir qual antes de jogar</div>
+  </div>
+</section>
+
+<section id="falta">
+  <h3 class="ch">Documento de trabalho</h3>
+  <h2 class="t">O que vem depois</h2>
+
+  <table>
+    <tr><th>Bloco</th><th>Conteúdo</th><th>Estado</th></tr>
+    <tr><td>Fundamento</td><td>Capítulos 1 a 8, com Pontos de Ação, armas, armaduras e focos</td>
+        <td>escrito</td></tr>
+    <tr><td>Caminho do Mago</td><td>Elementarista, Ilusionista, Santo, Rúnico</td><td>escrito</td></tr>
+    <tr><td>Caminho do Cavaleiro</td><td>Guardião, Duelista, Mercenário,
+        <strong>Porradeiro</strong> e Druida — <strong>as cinco escritas</strong></td>
+        <td><strong>completo</strong></td></tr>
+    <tr><td>Caminhos Adaptativos</td><td>Domador, Ladino, Alquimista, Inquisidor</td>
+        <td>a escrever, com o capítulo do <strong>Vínculo</strong> e a etiqueta
+        <strong>DOMADORA</strong></td></tr>
+    <tr><td>Apêndice</td><td>tabela comparativa das dez</td><td>a escrever</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Já resolvido no Livro de Magia</span>
+    <p><strong>Os Truques</strong> estão escritos lá, seis deles, valendo cerca de
+    <strong>um quarto</strong> de uma magia de topo. <strong>A escala de dano</strong> também:
+    Ciclo N causa <strong>N d6</strong> em área, ou <strong>N d8 mais a Primária</strong> em
+    alvo único.</p>
+    <p><strong>O espaço mudou depois deste livro.</strong> Você tem <strong>Ciclo + 1
+    espaços</strong>, com teto de 6 — nível 1 começa com 2 — e a magia de Mago custa
+    <strong>Ciclo + 1</strong>, de 2 a 6. Do Ciclo 5 em diante espaço e custo travam nos mesmos
+    6. A consequência que vale saber: <strong>cabe exatamente uma magia do seu topo por
+    turno</strong>, nunca duas.</p>
+    <p><strong>A escala foi até o Ciclo 10.</strong> Os Ciclos 8, 9 e 10 ficam acima do nível 20 e
+    trazem teleporte global, Meteoro, Morte Verdadeira e Tempo Desejado. Ainda está
+    <span class="tag prov">a decidir</span> se são jogáveis ou se são magia de Lenda. E o
+    <strong>PA deixou de ser rígido</strong>: está escrito em cada magia, de 2 a 6.</p>
+    <p><strong>No Cavaleiro, PA e espaço são livres</strong>, cada um de 1 a 6, escritos na
+    técnica; só a mana segue o Ciclo. É o espaço que impede a pilha de buffs baratos: as cinco
+    técnicas de 1 PA somam 6 espaços, então a pilha completa só fica possível no nível 12.
+    As assinaturas de classe desta página já estão nos valores novos.</p>
+    <p><strong>Repertório:</strong> Mago e Cavaleiro conhecem <strong>2 por Ciclo</strong>,
+    escolhidas quando o Ciclo abre, e o grimório soma <strong>+2 fixas do livro</strong>, que
+    você não escolhe — e <strong>ninguém lança acima do próprio Ciclo</strong>, então uma página
+    alta fica esperando. O Adaptativo aprende
+    <strong>2 receitas por Caderno</strong> — o Caderno abre nos mesmos níveis que um Ciclo, mas
+    é papel, não é mana, então queima, molha e se copia. <strong>Alquimia custa 2 PA no
+    mínimo</strong> para o corpo digerir, e <strong>cada dose exige um frasco vazio</strong>:
+    é a única fraqueza logística do sistema, e o preço do vidro vai para o Livro de
+    Equipamentos.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Uma dúvida que preciso confirmar</span>
+    <p>O martelo perdeu o <span class="etq esm">ESMAGADOR</span> e ganhou
+    <strong>Atordoar</strong>. A etiqueta ESMAGADOR continua existindo no
+    <strong>Livro dos Monstros</strong>, onde significa "ignora a Defesa do alvo", e é assim que
+    o ogro, o troll e o Ghorlakh continuam funcionando. Se a intenção era mudar o ESMAGADOR
+    <em>do sistema inteiro</em> para atordoamento, isso muda quinze criaturas e o Capítulo 4
+    daquele livro, e é melhor fazer de uma vez.</p>
+  </div>
+
+  <footer>
+    <p><strong>Sistema Trama</strong> · Livro de Classes · <strong>versão 0.9.1</strong>,
+    documento de trabalho. <strong>Mudou nesta versão:</strong> entraram os
+    <strong>Pontos de Ação</strong>, a lança virou arma Grande de Destreza, cada arma ganhou a
+    sua Essência de dano, o martelo trocou o ignorar Defesa por <strong>Atordoar</strong>,
+    chegaram as armaduras, os escudos e o equipamento que responde às Fraquezas do bestiário,
+    a varinha passou a dar desconto de <strong>1 PA por magia</strong>, o Guardião perdeu a aptidão
+    em escudo porque escudo agora é livre para todos, e as regras de combate, armas e armaduras
+    foram consolidadas no <strong>Livro do Jogador</strong> para não divergirem.</p>
+    <p style="color:var(--gold)"><em>"Runa não se compra. Ou um xamã te aceita, ou um anão te
+    deve alguma coisa."</em></p>
+  </footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>
