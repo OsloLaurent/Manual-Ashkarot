@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Trama · Livro de Magia e Alquimia · Ashkaroth</title>
+<style>
+  :root{
+    --bg:#f4efe4; --panel:#fbf8f1; --ink:#2b2521; --soft:#6d6055;
+    --line:#ddd2c0; --red:#8c2f2f; --gold:#a07521; --deep:#3d2f26; --blue:#3a5a72;
+    --mob:#f6ecd4; --mobline:#c9ab6a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif; font-size:17px; line-height:1.6}
+  .wrap{display:flex; max-width:1280px; margin:0 auto}
+  nav{width:250px; flex:0 0 250px; padding:28px 16px 60px; border-right:1px solid var(--line);
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+    font-family:system-ui,-apple-system,sans-serif; font-size:13px; background:var(--panel)}
+  nav .brand{font-family:Georgia,serif; font-size:19px; color:var(--deep); line-height:1.25}
+  nav .brand em{display:block; font-size:12px; color:var(--soft); font-style:normal;
+    letter-spacing:.14em; text-transform:uppercase; margin-top:6px}
+  nav a{display:block; padding:4px 8px; color:var(--soft); text-decoration:none; border-radius:4px}
+  nav a:hover{background:#efe7d7; color:var(--ink)}
+  nav .navsep{margin:16px 0 5px; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); padding-left:8px}
+  main{flex:1 1 auto; padding:0 44px 120px; min-width:0}
+  header.cover{padding:66px 0 40px; border-bottom:2px solid var(--deep); margin-bottom:40px}
+  header.cover .kicker{font-family:system-ui,sans-serif; font-size:12px; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--red)}
+  header.cover h1{font-size:50px; line-height:1.05; margin:14px 0 6px; color:var(--deep)}
+  header.cover h2{font-size:21px; font-weight:400; color:var(--soft); margin:0 0 20px; font-style:italic}
+  header.cover p{max-width:60ch; color:var(--soft)}
+  section{margin:0 0 54px; scroll-margin-top:20px}
+  h3.ch{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--red);
+    font-family:system-ui,sans-serif; margin:0 0 4px}
+  h2.t{font-size:32px; margin:0 0 16px; color:var(--deep); line-height:1.15;
+    border-bottom:1px solid var(--line); padding-bottom:11px}
+  h4{font-size:20px; color:var(--deep); margin:28px 0 8px}
+  h5{font-size:15px; color:var(--red); margin:20px 0 6px; font-family:system-ui,sans-serif}
+  p{margin:0 0 13px; max-width:70ch}
+  ul{max-width:70ch; padding-left:22px} li{margin:4px 0}
+  strong{color:var(--deep)}
+  table{border-collapse:collapse; width:100%; margin:14px 0 20px; font-size:15px}
+  th{text-align:left; background:var(--deep); color:#f4efe4; padding:8px 10px;
+    font-family:system-ui,sans-serif; font-size:11.5px; letter-spacing:.08em;
+    text-transform:uppercase; font-weight:600}
+  td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:nth-child(even) td{background:#efe8d9}
+  td:first-child{font-weight:600; color:var(--deep)}
+  .box{background:var(--panel); border-left:4px solid var(--gold); padding:14px 18px;
+    margin:18px 0; border-radius:0 5px 5px 0; max-width:72ch}
+  .box.warn{border-left-color:var(--red)} .box.note{border-left-color:var(--blue)}
+  .box .lbl{font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); display:block; margin-bottom:6px; font-weight:600}
+  .box.warn .lbl{color:var(--red)} .box.note .lbl{color:var(--blue)}
+  .box p:last-child{margin-bottom:0}
+  .lead{font-size:19px; color:var(--deep); max-width:64ch}
+
+  /* ===== FICHA DE CLASSE ===== */
+  .cls{background:var(--mob); border:1px solid var(--mobline); border-radius:5px;
+    margin:26px 0 34px; overflow:hidden}
+  .cls-head{padding:14px 20px 11px; border-bottom:2px solid var(--red); background:#f9f1dc}
+  .cls-head h4{margin:0; font-size:27px; color:var(--red); font-variant:small-caps;
+    letter-spacing:.02em}
+  .cls-head .sub{margin:2px 0 0; font-style:italic; color:var(--soft); font-size:14.5px;
+    max-width:none}
+  .cls-core{display:flex; flex-wrap:wrap; gap:5px 22px; padding:10px 20px;
+    border-bottom:1px solid var(--mobline); font-size:14px; background:#f3e8cf}
+  .cls-core b{color:var(--deep)}
+  .cls-body{padding:4px 20px 18px}
+  .cls-body p{font-size:15.5px; max-width:74ch}
+  .hab{margin:16px 0 0; padding:0 0 0 62px; position:relative; min-height:44px}
+  .hab .nv{position:absolute; left:0; top:1px; width:48px; text-align:center;
+    font-family:system-ui,sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    color:#f4efe4; background:var(--deep); border-radius:3px; padding:3px 0; font-weight:700}
+  .hab .nv em{display:block; font-size:16px; font-style:normal; line-height:1.1; margin-top:1px}
+  .hab h5{margin:0 0 3px; font-size:17px; color:var(--deep); font-family:Georgia,serif;
+    font-variant:small-caps; letter-spacing:.02em}
+  .hab p{margin:0 0 8px; font-size:15px; max-width:74ch}
+  .cls-note{margin:14px 20px 0; padding:11px 15px; background:#f0e2e2;
+    border-left:3px solid var(--red); font-size:14.5px}
+  .cls-note b{color:var(--red); font-family:system-ui,sans-serif; font-size:11px;
+    letter-spacing:.12em; text-transform:uppercase; display:block; margin-bottom:3px}
+  .tag{display:inline-block; font-family:system-ui,sans-serif; font-size:10.5px;
+    letter-spacing:.1em; text-transform:uppercase; padding:2px 7px; border-radius:3px;
+    background:var(--deep); color:#f4efe4; vertical-align:middle; margin-left:4px}
+  .tag.prov{background:var(--gold)}
+  .etq{display:inline-block; font-family:system-ui,sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.12em; padding:2px 7px; border-radius:3px; color:#fff; margin:0 2px}
+  .etq.esm{background:#7a3a1f} .etq.env{background:#4a3a6a}
+  .etq{background:#6d6055}
+  .mob{border:1px solid var(--line); border-left:3px solid var(--gold); background:#fdfbf6;
+    padding:14px 16px; margin:16px 0; border-radius:3px}
+  .mob-head h4{margin:0; font-size:19px; color:var(--deep)}
+  .mob-head .type{margin:2px 0 10px; font-style:italic; color:var(--soft); font-size:14px}
+  .mob-core{display:flex; flex-wrap:wrap; gap:6px 18px; padding:8px 0; font-size:14px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:8px}
+  .mob-core b{color:var(--deep)}
+  .mob-line{font-size:14px; margin:5px 0; line-height:1.55}
+  .mob-line > b:first-child{display:inline-block; min-width:82px; font-family:system-ui,sans-serif;
+    font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);
+    vertical-align:2px}
+  .mob-weak{font-size:14px; margin-top:9px; padding:8px 10px; background:#f4ece0;
+    border-radius:3px; line-height:1.55}
+  .mob-weak > b:first-child{display:block; font-family:system-ui,sans-serif; font-size:10px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--deep); margin-bottom:3px}
+  footer{border-top:1px solid var(--line); padding:24px 0 0; color:var(--soft); font-size:14px}
+  @media (max-width:900px){
+    .wrap{flex-direction:column}
+    nav{width:100%; flex:auto; height:auto; position:static; border-right:0; border-bottom:1px solid var(--line)}
+    main{padding:0 18px 80px} header.cover h1{font-size:34px}
+    .hab{padding-left:0} .hab .nv{position:static; display:inline-block; width:auto; padding:2px 8px; margin-bottom:4px}
+    .hab .nv em{display:inline; font-size:12px; margin-left:4px}
+  }
+  @media print{
+    nav{display:none} .wrap{max-width:none} main{padding:0}
+    body{background:#fff; font-size:10.5pt}
+    .cls{break-inside:avoid} h2.t{page-break-after:avoid} table,.box{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">Sistema Trama<em>Livro de Magia e Alquimia</em></div>
+  <div class="navsep">Fundamento</div>
+  <a href="#c1">1 · Como funciona uma magia</a>
+  <a href="#c2">2 · Truques</a>
+  <a href="#c3">3 · A escala das magias</a>
+  <a href="#c4">4 · Repertório</a>
+  <div class="navsep">Magia externa</div>
+  <a href="#g1">Ciclo 1</a>
+  <a href="#g2">Ciclo 2</a>
+  <a href="#g3">Ciclo 3</a>
+  <a href="#g4">Ciclo 4 e 5</a>
+  <a href="#g6">Ciclos 6 a 10 · Alta Magia</a>
+  <a href="#g5">Necromancia</a>
+  <div class="navsep">Magia interna</div>
+  <a href="#k1">Técnicas de Cavaleiro</a>
+  <div class="navsep">Sem mana</div>
+  <a href="#a1">Alquimia dos Adaptativos</a>
+  <div class="navsep">Documento</div>
+  <a href="#falta">O que vem depois</a>
+</nav>
+
+<main>
+
+<header class="cover">
+  <div class="kicker">Ashkaroth · Sistema Trama</div>
+  <h1>Livro de Magia e Alquimia</h1>
+  <h2>O que sai de dentro, o que fica dentro, e o que vem no frasco</h2>
+  <p><strong>Noventa e sete magias externas</strong> (dezesseis truques à parte),
+  <strong>quarenta e nove técnicas internas</strong> e <strong>quarenta fórmulas
+  alquímicas</strong>. Três formas completamente diferentes de resolver o mesmo problema, e
+  nenhuma delas resolve o problema da outra.</p>
+  <p style="font-size:14px; color:var(--soft)"><strong>Versão 1.3</strong> — Elementarismo,
+  Abjuração, Rúnica e Ilusão reescritas por inteiro, com resistência por Essência declarada em
+  cada magia.</p>
+</header>
+
+<!-- 1 -->
+<section id="c1">
+  <h3 class="ch">Capítulo 1</h3>
+  <h2 class="t">Como funciona uma magia</h2>
+
+  <p class="lead">Toda magia tem quatro custos, e você paga os quatro de uma vez.</p>
+
+  <table>
+    <tr><th>Custo</th><th>O que é</th><th>Quando volta</th></tr>
+    <tr><td><strong>Espaços</strong></td><td><strong>O Ciclo + 1, máximo 6.</strong>
+        Ciclo 1 ocupa 2, e do Ciclo 5 ao 10 todas ocupam 6. <strong>Truque ocupa 1 ou 2</strong>,
+        escrito nele. Técnica de Cavaleiro vai de <strong>1 a 6</strong> e não segue o Ciclo</td>
+        <td>A cada <strong>turno</strong></td></tr>
+    <tr><td><strong>Mana</strong></td><td><strong>Escrito em cada magia.</strong> Dobra por
+        Ciclo: 2, 4, 8, 16, 32, 64, 128. <strong>Truque custa 0</strong></td>
+        <td>A cada <strong>descanso curto</strong></td></tr>
+    <tr><td><strong>PA</strong></td><td><strong>2 a 6 para o Mago</strong> e
+        <strong>1 a 6 para o Cavaleiro</strong>. <strong>Está escrito em cada magia</strong>: o
+        Ciclo dá o valor típico, e o que faz menos custa menos.
+        <strong>Truque: 1 a 3</strong>.<br>
+        <strong>Concentração</strong> mexe nisso: quebrada <strong>+1 PA</strong>, facilitada
+        <strong>−1 PA</strong>. <strong>Armadura</strong> de couro batido soma +1, placas +2</td>
+        <td>A cada turno</td></tr>
+    <tr><td><strong>Atrito</strong></td><td>Se faltar mana e você forçar, ganha
+        <strong>1 Veio por ponto que faltou</strong></td>
+        <td><strong>−2 por descanso longo.</strong> O Veio Fixo não volta nunca</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Espaço: o que você tem e o que a magia custa</span>
+    <p><strong>Você começa o nível 1 com 2 espaços</strong> e ganha <strong>1 espaço a cada
+    Ciclo novo</strong>, até o teto de <strong>6</strong>. E a magia custa
+    <strong>o Ciclo + 1</strong>, também até 6.</p>
+    <p>As duas contas sobem juntas de propósito, e o resultado é a regra mais importante deste
+    livro: <strong>você sempre cabe exatamente uma magia do seu Ciclo mais alto por
+    turno</strong>. Nunca duas. O espaço que sobra só existe se você lançar abaixo do seu
+    limite.</p>
+
+    <table>
+      <tr><th>Nível</th><th>Ciclo</th><th>Espaços que você tem</th><th>O que cabe num turno</th></tr>
+      <tr><td>1</td><td>1</td><td>2</td><td>uma de Ciclo 1, ou dois truques</td></tr>
+      <tr><td>2</td><td>2</td><td>3</td><td>uma de Ciclo 2, ou uma de Ciclo 1 com um truque</td></tr>
+      <tr><td>4</td><td>3</td><td>4</td><td>uma de Ciclo 3, ou <strong>duas de Ciclo 1</strong></td></tr>
+      <tr><td>8</td><td>4</td><td>5</td><td>uma de Ciclo 4, ou uma de Ciclo 2 com uma de Ciclo 1</td></tr>
+      <tr><td>12</td><td>5</td><td><strong>6</strong> <em>(teto)</em></td><td>uma de Ciclo 5, ou <strong>três de Ciclo 1</strong>, ou Ciclo 3 com Ciclo 1</td></tr>
+      <tr><td>16 e 20</td><td>6 e 7</td><td>6</td><td>uma do topo, e o espaço não cresce mais</td></tr>
+      <tr><td>24 a 32</td><td>8, 9 e 10</td><td>6</td><td><strong>Alta Magia</strong>, e o espaço
+          continua o mesmo</td></tr>
+    </table>
+
+    <p>Do Ciclo 5 em diante o espaço trava em 6, e o custo das magias grandes trava junto.
+    <strong>Do Ciclo 5 ao Ciclo 10 todas custam os mesmos 6 espaços</strong>: elas crescem em
+    mana, em PA e no que fazem, não em largura. Passado esse ponto, a mão de um mortal já está
+    inteira dentro da Trama, e não existe mão maior — <strong>nem para quem para o tempo</strong>.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">Espaço e PA apertam quase junto — e o "quase" é a varinha</span>
+    <p>Repare que os dois limites andam colados. No nível 4 uma magia de Ciclo 3 custa
+    <strong>4 espaços dos seus 4</strong> e <strong>3 PA dos seus 3</strong>: os dois acabam na
+    mesma hora. No nível 8, Ciclo 4 custa 5 espaços dos 5 e 4 PA dos 4. Isso é o desenho, não
+    coincidência: <strong>uma magia do seu topo é o seu turno</strong>.</p>
+    <p>O espaço só se separa do PA quando o PA fica barato, e quem faz isso é a
+    <strong>varinha</strong>. No nível 12 um Ilusionista lança Ciclo 1 por 1 PA, então os seus
+    4 PA dariam para quatro magias — mas quatro pedem 8 espaços e ele tem 6.
+    <strong>Ele lança três, e para.</strong> O espaço é o teto do desconto da varinha, e é a
+    única coisa que impede o Ilusionista de virar uma metralhadora.</p>
+  </div>
+
+  <h4>Mana</h4>
+
+  <p><strong>Cada magia tem o custo de mana escrito nela</strong>, fixo. Não se calcula, não se
+  ajusta, não se negocia — está na linha da magia e é aquilo.</p>
+
+  <h5>A reserva</h5>
+  <p>Você começa no nível 1 com <strong>10 de mana</strong>, e o que ganha por nível
+  <strong>dobra toda vez que um Ciclo novo abre</strong>.</p>
+
+  <table>
+    <tr><th>Níveis</th><th>Ganha por nível</th><th>Reserva ao fim da faixa</th></tr>
+    <tr><td>1</td><td>—</td><td><strong>10</strong></td></tr>
+    <tr><td>2 a 4</td><td>+2</td><td>16 no nível 4</td></tr>
+    <tr><td>5 a 8</td><td>+4</td><td>32 no nível 8</td></tr>
+    <tr><td>9 a 12</td><td>+8</td><td><strong>64</strong> no nível 12</td></tr>
+    <tr><td>13 a 16</td><td>+16</td><td>128 no nível 16</td></tr>
+    <tr><td>17 a 20</td><td>+32</td><td><strong>256</strong> no nível 20</td></tr>
+  </table>
+
+  <h5>Quanto custa uma magia</h5>
+  <p>O custo também dobra por Ciclo. Estes são os valores padrão, e
+  <strong>cada magia pode escrever o dela</strong>:</p>
+
+  <table>
+    <tr><th>Ciclo</th><th>Mana</th><th>Quantas cabem na reserva de quem acabou de chegar lá</th></tr>
+    <tr><td>0 <em>(truque)</em></td><td><strong>0</strong></td><td>infinitas, e uma por turno</td></tr>
+    <tr><td>1</td><td>2</td><td>5 no nível 1</td></tr>
+    <tr><td>2</td><td>4</td><td>3 no nível 2</td></tr>
+    <tr><td>3</td><td>8</td><td>2 no nível 4</td></tr>
+    <tr><td>4</td><td>16</td><td>2 no nível 8</td></tr>
+    <tr><td>5</td><td>32</td><td>2 no nível 12</td></tr>
+    <tr><td>6</td><td>64</td><td>2 no nível 16</td></tr>
+    <tr><td>7</td><td>128</td><td>2 no nível 20</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Reserva e custo dobram juntos, e é isso que faz a coisa funcionar</span>
+    <p>Repare na última coluna: <strong>duas magias do topo por descanso curto, em qualquer
+    nível</strong>. Isso não mudou e não deve mudar — magia grande é rara e cara, sempre.</p>
+    <p><strong>O que mudou é tudo o que está abaixo do topo.</strong> Um Magi de nível 12 tem
+    <strong>64 de mana</strong>, e com ela ele lança <strong>duas</strong> magias de Ciclo 5,
+    <strong>ou quatro</strong> de Ciclo 4, <strong>ou oito</strong> de Ciclo 3, <strong>ou
+    trinta e duas</strong> de Ciclo 1.</p>
+    <p>Antes, com 24 de mana e custo linear, ele tinha duas magias grandes e mais nada de útil.
+    <strong>Agora ele tem uma rotação</strong>: solta a grande quando importa e passa o resto do
+    dia com as pequenas, sem virar um sujeito lançando truque. <strong>Era exatamente disso que
+    faltava.</strong></p>
+  </div>
+
+  <h4>Alcance e área</h4>
+
+  <div class="box warn">
+    <span class="lbl">Dez metros é o teto</span>
+    <p><strong>Nenhuma magia alcança mais de 10 metros.</strong> Não importa o Ciclo, o dano nem
+    quem lançou: a Trama não se estica além disso na mão de um mortal, e é por isso que o mago
+    precisa <strong>chegar perto</strong> — e chegar perto é caro num sistema em que 1 PA anda
+    2 metros.</p>
+    <p><strong>As exceções não atingem ninguém.</strong> São de duas famílias, e nenhuma
+    causa um ponto de dano:</p>
+    <ul>
+      <li><strong>Levam longe:</strong> os <strong>Teleportes</strong>, a
+      <strong>Runa de Retorno</strong> e o <strong>Salto de Cinco Passos</strong>.</li>
+      <li><strong>Olham longe:</strong> os <strong>Olhos do Corvo</strong> e o
+      <strong>Olho de Falcão</strong>.</li>
+    </ul>
+    <p>Fora dessas, se a magia <em>faz alguma coisa com alguém</em>, o teto é 10 metros — dano,
+    cura, condição, empurrão, muralha, ilusão, tanto faz.</p>
+    <p><strong>Alquimia não é magia e não obedece a este teto.</strong> Um frasco vai até onde o
+    braço joga: o <strong>Fogo Grego</strong> a 12 metros e a <strong>Bomba de Vácuo</strong> a
+    15. É o alcance do arremesso, não o da Trama, e é uma das poucas coisas em que o Alquimista
+    passa o mago sem discussão.</p>
+    <p>O que isso faz com a mesa: <strong>um arco alcança 15 metros e uma besta 10</strong>. Ou
+    seja, o arqueiro atira <strong>de mais longe do que qualquer mago</strong> lança, o tempo
+    todo, em qualquer nível. Magia continua sendo dano diferente — e agora também é
+    <strong>dano de perto</strong>.</p>
+  </div>
+
+  <p><strong>1 quadrado = 0,5 metro.</strong> As áreas deste livro estão em quadrados porque é
+  assim que a mesa desenha, e o metro está junto entre parênteses quando ajuda.</p>
+
+  <table>
+    <tr><th>Forma</th><th>O que significa</th></tr>
+    <tr><td><strong>Adjacente</strong></td>
+        <td>Os <strong>8 quadrados que cercam</strong> um ponto ou uma criatura — o
+        <strong>3×3 com ele no meio</strong>. É a mesma definição em todo o sistema: para
+        alcance de arma, para área de magia e para "aliado adjacente"</td></tr>
+    <tr><td>Quadrados adjacentes</td><td>Uma mancha contígua a partir do ponto que você escolheu.
+        <strong>4 quadrados</strong> é uma poça de 1 metro por 1 metro</td></tr>
+    <tr><td>Em linha reta</td><td>Sai de você numa direção só. <strong>6 quadrados</strong> é
+        um corredor de 3 metros</td></tr>
+    <tr><td>Toque</td><td>Precisa encostar, e encostar custa chegar lá</td></tr>
+    <tr><td>Alvo</td><td>Uma criatura só, dentro do alcance</td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">Magia de área é ENVOLVENTE</span>
+    <p>Toda magia que atinge uma área carrega a etiqueta <strong>ENVOLVENTE</strong>: ela
+    <strong>ignora a Esquiva</strong> e é resolvida contra a Defesa. Não se desvia do que
+    preenche o ar. É por isso que um grupo inteiro de duelistas ágeis derrete diante de um
+    Elementarista, e por isso que armadura pesada volta a fazer sentido quando há magos do
+    outro lado.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">A regra que decide tudo</span>
+    <p><strong>Magia não é dano melhor, é dano diferente.</strong> Uma espada faz 8,5 num alvo
+    por 2 PA. Uma Bola de Fogo faz 5 em todo mundo que estiver numa linha de 3 metros, pelos
+    mesmos 2 PA, e ainda pode deixar meia dúzia de gente QUEIMANDO. Se você comparar magia com
+    arma alvo a alvo, a magia sempre perde. Ela não foi feita para isso.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="c2">
+  <h3 class="ch">Capítulo 2</h3>
+  <h2 class="t">Truques</h2>
+
+  <p class="lead">Magias de <strong>Ciclo 0</strong>, e a única coisa neste livro que fica
+  abaixo do piso: <strong>0 de mana</strong>, <strong>1 a 3 PA</strong> e
+  <strong>1 ou 2 espaços</strong>, escritos no truque. Nunca geram Veio e não podem ser
+  forçadas.</p>
+
+  <div class="box warn">
+    <span class="lbl">Um truque por turno. Um só.</span>
+    <p>Esta é a regra que faz a Reserva de Mana existir. <strong>Sem ela, o truque quebra o
+    sistema</strong>: com 4 PA e 6 espaços no nível 12, um mago lançaria
+    <strong>quatro truques por turno</strong> — 22 de dano em alvo único, de graça, para sempre —
+    contra os 28,5 de uma magia de Ciclo 5 que custa 10 de mana e a maior parte da reserva dele.
+    Ninguém gastaria mana nunca mais.</p>
+    <p>Com o limite de um, o mago sem mana faz <strong>5,5 por turno</strong>. É pouco de
+    propósito. <strong>O truque é o chão, não a escada</strong>, e o dia em que a reserva acaba
+    tem que ser um dia ruim.</p>
+  </div>
+
+  <p><strong>O truque não gasta mana e ocupa espaço do mesmo jeito.</strong> Mana é o que você
+  queima; espaço é a largura da sua mão na Trama, e a mão continua ocupada mesmo quando o que
+  passa por ela não custa nada.</p>
+
+  <p>O <strong>PA do truque também varia</strong>, de 1 a 3. Os truques simples custam 1; os que
+  seguram alguma coisa custam 2; e os poucos truques de Ciclo 0 que aparecem nos níveis altos
+  chegam a <strong>3 PA</strong> — nesse ponto eles já competem com uma magia de verdade, e é
+  para competir mesmo.</p>
+
+  <p>Você aprende <strong>2 truques por Ciclo</strong>, do mesmo jeito que aprende magias, e
+  eles não ocupam vaga de repertório. No nível 12 são <strong>10 truques</strong>. Como os
+  espaços voltam a cada turno, o truque é <strong>o que você faz quando a reserva acabou</strong>,
+  e ela vai acabar.</p>
+
+  <p><strong>Truque que causa dano custa 2 espaços</strong>, e nenhum deles soma Essência ao
+  dado: <strong>1d4 é 1d4</strong>, no nível 1 e no nível 20. É o que mantém o truque sendo o
+  chão. Os truques que <strong>não</strong> causam dano custam 1 espaço, salvo quando a linha
+  disser outra coisa.</p>
+
+  <table>
+    <tr><th>Truque</th><th>Alcance</th><th>Efeito</th></tr>
+    <tr><td>Faísca<br><em>2 espaços</em></td><td>10 m, alvo</td>
+        <td><strong>1d4 ígneo.</strong> Acende qualquer coisa inflamável, o que costuma valer
+        mais que o dano</td></tr>
+    <tr><td>Lasca de Gelo<br><em>2 espaços</em></td><td>10 m, alvo</td>
+        <td><strong>1d4 gélido</strong></td></tr>
+    <tr><td>Estalo de Força<br><em>2 espaços</em></td><td>9 m, alvo</td>
+        <td><strong>1d4 contundente</strong>, e o alvo testa contra <strong>CAÍDO</strong></td></tr>
+    <tr><td><strong>Cuspe Ácido</strong><br><em>2 espaços</em></td><td>6 m, alvo</td>
+        <td><strong>1d4 ácido.</strong> O dano em combate é baixo, mas a corrosão é persistente:
+        come corda, fechadura enferrujada e documento comprometedor em segundos</td></tr>
+    <tr><td><strong>Fagulha Mental</strong><br><em>2 espaços</em></td><td>9 m, alvo</td>
+        <td><strong>1d4 psíquico</strong>, e o alvo testa contra <strong>CONFUSO</strong>. Uma
+        dor de cabeça súbita que <strong>não deixa marca nenhuma no corpo</strong> — o feitiço
+        menos ético ensinado nas academias</td></tr>
+    <tr><td><strong>Fisgada</strong><br><em>2 espaços</em></td><td>9 m, alvo</td>
+        <td><strong>1d4 perfurante.</strong> Um dardo invisível de força, sem rastro mágico
+        visível. O alvo sente a picada de um inseto excepcionalmente agressivo</td></tr>
+    <tr><td>Luz</td><td>toque</td>
+        <td>Um objeto ilumina 6 metros por uma hora. Não aquece e não se apaga com vento</td></tr>
+    <tr><td>Sussurro</td><td>10 m, alvo visível</td>
+        <td>Uma frase no ouvido de alguém, sem som nenhum no caminho</td></tr>
+    <tr><td>Remendo</td><td>toque</td>
+        <td>Conserta um objeto pequeno quebrado. <strong>Não funciona em carne</strong>, e
+        magos aprendem isso da pior forma possível</td></tr>
+    <tr><td><strong>Telecinese Menor</strong><br><em>2 espaços</em></td><td>10 m, à vista</td>
+        <td>Move um objeto de até <strong>30 cm e 10 kg</strong>: uma chave, um punhal, uma
+        tocha, o frasco na mão de alguém. Resolve armadilha, cadeado e emboscada sem rolar
+        dano</td></tr>
+    <tr><td><strong>Tranca Menor</strong><br><em>2 espaços</em></td><td>toque</td>
+        <td>Sela uma porta ou baú. Qualquer um <strong>força a abertura fisicamente</strong> —
+        e no instante em que o selo romper, <strong>você sabe</strong>, onde quer que esteja.
+        Custa 2 espaços porque <strong>dormir em segurança na floresta é luxo caro</strong></td></tr>
+    <tr><td><strong>Som Fantasma</strong></td><td>10 m, um ponto fixo</td>
+        <td>Um som simples de um segundo: passos pesados, vidro quebrando, um miado.
+        <strong>Não engana quem está olhando para a origem</strong>, e é o suficiente para fazer
+        um guarda virar o pescoço</td></tr>
+    <tr><td><strong>Poça Escorregadia</strong></td><td>9 m, 2 m de chão</td>
+        <td>A superfície fica lisa de um jeito imperceptível. Quem passar correndo testa ou fica
+        <strong>CAÍDO</strong>. Dura um minuto, ou até alguém passar um pano</td></tr>
+    <tr><td><strong>Aroma Falsificado</strong></td><td>9 m, 8 por 8 m, uma hora</td>
+        <td>Troca o cheiro de um ambiente. Esconde o odor de morte e mofo de uma catacumba com
+        perfume floral, ou empesteia a sala de jantar de um nobre com esgoto <strong>só por
+        vingança</strong></td></tr>
+    <tr><td><strong>Lavar</strong></td><td>toque</td>
+        <td>Tira sujeira, fuligem, lama ou sangue de até <strong>um metro cúbico</strong>. Espião
+        e assassino adoram; estalajadeiro que aluga quarto para aventureiro
+        <strong>ama mais ainda</strong></td></tr>
+    <tr><td><strong>Acelerar Degradação</strong></td><td>toque</td>
+        <td>Uma fruta apodrece, a perna de uma cadeira racha, um prego enferruja, na hora.
+        <strong>O truque perfeito para arquitetar acidentes</strong> sem deixar assinatura mágica
+        nenhuma para trás</td></tr>
+  </table>
+
+  <p>A coluna de espaço só aparece quando não é 1. <strong>Seis dos dezesseis truques causam
+  dano e custam 2 espaços</strong>; Telecinese Menor e Tranca Menor custam 2 por outro motivo —
+  elas não fazem um efeito, elas <strong>seguram</strong> alguma coisa.</p>
+
+  <div class="box note">
+    <span class="lbl">Metade dos truques não tem dano nenhum, e é a metade boa</span>
+    <p>Som Fantasma, Lavar, Aroma Falsificado, Acelerar Degradação, Poça Escorregadia,
+    Tranca Menor, Luz, Sussurro, Remendo, Telecinese Menor. <strong>Dez truques que não rolam
+    dano</strong> — e são eles que resolvem porta trancada, guarda na esquina, cadáver na
+    estrada, noite na floresta e álibi.</p>
+    <p>Um mago que gastou os 10 truques em dano tem <strong>1d4 dez vezes</strong>. Um que gastou
+    metade em utilidade <strong>resolve a sessão sem sacar nada</strong>. É a mesma escolha das
+    magias, no menor tamanho possível — e por isso é a melhor forma de ensinar a mesa a
+    escolher.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">Por que o truque é fraco de propósito</span>
+    <p>Um truque vale cerca de <strong>um quarto</strong> de uma magia de topo. No nível 12 isso
+    são uns 5 de dano contra os 22 de um Ciclo 5. Se o truque valesse metade, ninguém gastaria
+    mana, e a Reserva deixaria de ser uma decisão. Ele é o chão, não a escada.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="c3">
+  <h3 class="ch">Capítulo 3</h3>
+  <h2 class="t">A escala das magias</h2>
+
+  <p class="lead">Esta tabela existe para você criar as suas sem quebrar nada. Toda magia deste
+  livro cabe dentro dela.</p>
+
+  <table>
+    <tr><th>Ciclo</th><th>Espaços</th><th>Mana</th><th>PA</th><th>Só dano</th>
+        <th>Dano <strong>e</strong> condição</th><th>Área máxima</th></tr>
+    <tr><td>0 <em>(truque)</em></td><td>1 ou 2</td><td><strong>0</strong></td><td>1 a 3</td>
+        <td>1d4, alvo único</td><td>—</td><td>—</td></tr>
+    <tr><td>1</td><td>2</td><td>2</td><td>2</td><td><strong>1d8 + Primária</strong></td>
+        <td>1d6 <em>(+ Primária se for alvo único)</em></td><td>8 quadrados</td></tr>
+    <tr><td>2</td><td>3</td><td>4</td><td>2</td><td>2d6</td><td><strong>2d4</strong></td>
+        <td>36 quadrados</td></tr>
+    <tr><td>3</td><td>4</td><td>8</td><td>3</td><td>3d6</td><td><strong>3d4</strong></td>
+        <td>36 quadrados</td></tr>
+    <tr><td>4</td><td>5</td><td>16</td><td>4</td><td>4d6</td><td><strong>4d4</strong></td>
+        <td>36 quadrados</td></tr>
+    <tr><td>5</td><td><strong>6</strong></td><td>32</td><td>5</td><td>5d6</td>
+        <td><strong>5d4</strong></td><td><strong>64 quadrados</strong></td></tr>
+    <tr><td>6</td><td>6</td><td>64</td><td>4 a 6</td><td>6d6</td><td>6d4</td><td>36 quadrados</td></tr>
+    <tr><td>7</td><td>6</td><td>128</td><td>4 a 6</td><td>7d6</td><td>7d4</td><td>—</td></tr>
+    <tr><td>8</td><td>6</td><td>256</td><td>6</td><td>8d6</td><td>8d4</td><td>—</td></tr>
+    <tr><td>9</td><td>6</td><td>512</td><td>6</td><td>9d6</td><td>9d4</td><td>—</td></tr>
+    <tr><td>10</td><td>6</td><td>1.024</td><td>6</td><td colspan="2"><em>não se mede em dado</em></td>
+        <td>—</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">O dado diz se a magia impõe condição, e é essa a regra nova</span>
+    <p><strong>Magia que só causa dano rola d6. Magia que causa dano <em>e</em> impõe condição
+    rola d4.</strong> No mesmo Ciclo, no mesmo número de dados. É por isso que a
+    <em>Chuva de Metal</em> rola 2d6 e não impõe nada, enquanto a <em>Explosão de Cinzas</em> e
+    a <em>Bomba Ácida</em> rolam 2d4 e cegam.</p>
+    <p>A diferença é de <strong>1 ponto por dado</strong> — 3,5 contra 2,5. No Ciclo 5 isso são
+    5 de dano trocados por uma condição, o que quase sempre vale a pena, e é essa a intenção:
+    <strong>a condição é o produto, o dano é o troco</strong>.</p>
+    <p><strong>Duas magias furam a regra hoje</strong>, e você decide se ficam:
+    <em>Lança de Gelo</em> (2d6 <em>e</em> CONGELANDO na mesma linha de 6 em que a Bola de Fogo
+    rola 2d4) e <em>Coluna de Fogo</em> (4d6, QUEIMANDO <em>e</em> três turnos de duração).</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">O PA não é rígido, e isso importa mais nos Ciclos altos</span>
+    <p>Até o Ciclo 5 o PA praticamente segue o Ciclo. Dali para cima ele
+    <strong>se solta</strong>, porque as magias deixam de fazer a mesma coisa cada vez maior e
+    passam a fazer <em>coisas diferentes</em>. <strong>Teleporte Menor</strong> é de Ciclo 6 e
+    custa <strong>4 PA</strong>; <strong>Convocar Anjo</strong> é de Ciclo 5 e custa 5. Uma magia
+    que anda dez metros não pode custar o mesmo que uma que traz um ser de outra dimensão.</p>
+    <p>Então a regra é simples: <strong>o PA está escrito na magia</strong>, entre 2 e 6, e o
+    Ciclo só diz o valor típico. Espaço e mana continuam presos ao Ciclo, sempre.</p>
+  </div>
+
+  <p>Só duas linhas repetem número: <strong>Ciclo 1 e Ciclo 2 custam os mesmos 2 PA</strong>,
+  e a diferença entre elas está no espaço, na mana e no dano. Subir do Ciclo 1 para o Ciclo 2 é
+  a melhora mais barata que um mago tem na vida, porque o turno não fica mais lento — só a
+  reserva.</p>
+
+  <p>Magia de <strong>alvo único</strong> troca área por potência: usa <strong>d8 no lugar de
+  d6</strong> e soma a <strong>Primária</strong>. Magia que <strong>impõe condição</strong>
+  costuma causar metade do dano, ou nenhum.</p>
+
+  <div class="box warn">
+    <span class="lbl">Estas listas são amostras, não são o catálogo</span>
+    <p>As magias das próximas páginas <strong>não são as magias que existem</strong> — são as que
+    estão escritas aqui. Ashkaroth tem muito mais, sobretudo de <strong>Ciclo 1</strong>: cada
+    academia, cada xamã, cada linhagem tem as suas, e boa parte nunca foi copiada duas vezes.</p>
+    <p>Por isso a tabela acima importa mais que a lista. <strong>Ela é o gabarito.</strong> Se você
+    ou um jogador quiser uma magia que não está aqui, o caminho é olhar o Ciclo, respeitar os três
+    eixos e escrever. O mestre não precisa de permissão para inventar uma magia de Ciclo 1, e
+    <strong>é assim que um grimório encontrado consegue surpreender</strong> um jogador que já leu
+    este livro inteiro.</p>
+  </div>
+
+  <div class="box">
+    <span class="lbl">Os três eixos, e você escolhe dois</span>
+    <p>Uma magia pode ser <strong>forte</strong>, pode pegar <strong>muita gente</strong>, e
+    pode <strong>impor condição</strong>. Nenhuma faz as três coisas no mesmo Ciclo. Se a sua
+    magia caseira faz, ela está um Ciclo acima do que você escreveu.</p>
+  </div>
+</section>
+
+
+<!-- 4 -->
+<section id="c4">
+  <h3 class="ch">Capítulo 4</h3>
+  <h2 class="t">Repertório</h2>
+
+  <p class="lead">Espaço, mana e PA dizem <strong>quanto</strong> você lança. Repertório diz
+  <strong>o quê</strong>, e é a decisão mais permanente que um personagem toma.</p>
+
+  <table>
+    <tr><th>Quem</th><th>Quantas por Ciclo</th><th>No nível 12 (Ciclo 5)</th></tr>
+    <tr><td><strong>Mago</strong></td><td><strong>2 magias</strong></td><td>10 magias</td></tr>
+    <tr><td><strong>Cavaleiro</strong></td><td><strong>2 técnicas</strong></td><td>10 técnicas</td></tr>
+    <tr><td><strong>Adaptativo</strong></td><td><strong>2 receitas por Caderno</strong></td>
+        <td>10 fórmulas</td></tr>
+    <tr><td>Mago com <strong>grimório de Grau 1</strong></td>
+        <td><strong>+2 no total</strong>, de Ciclo 1 a 3</td>
+        <td>12 magias, e duas delas foram compradas</td></tr>
+    <tr><td>Mago com <strong>grimório de Grau 2</strong></td>
+        <td><strong>até +3</strong>, de Ciclo 4 a 6</td>
+        <td>13 magias, e o reino sabe o nome do livro</td></tr>
+  </table>
+
+  <p>Você escolhe as duas <strong>quando o Ciclo abre</strong>, e elas são suas para sempre.
+  Truques ficam fora dessa conta: você aprende <strong>2 truques por Ciclo</strong>, do
+  mesmo jeito que aprende magias, e eles <strong>não ocupam vaga</strong> — no nível 12 são
+  <strong>10 magias e 10 truques</strong>.</p>
+
+  <div class="box">
+    <span class="lbl">Duas de cada Ciclo, e o Ciclo 1 nunca morre</span>
+    <p>Este livro tem <strong>vinte e três magias de Ciclo 1</strong> e você leva duas. É a escolha mais
+    difícil da ficha, porque é feita no nível 1 com a menor informação que você vai ter na
+    campanha inteira, e porque <strong>elas continuam sendo suas no nível 20</strong>.</p>
+    <p>Repare no que isso faz com o Ciclo 1. Uma magia pequena e barata que você lança
+    <strong>três vezes por turno</strong> no nível 12 vale mais que uma grande que você lança uma
+    vez, dependendo da mesa. E o Servo Arcano, que não causa dano nenhum, resolve mais problemas
+    de campanha que a Chuva de Ácido. <strong>Não escolha por dano.</strong></p>
+  </div>
+
+  <h4>O grimório: duas magias que não são suas</h4>
+
+  <p>Um grimório traz magias escritas. Equipado, você as conhece <strong>a mais</strong> do seu
+  repertório normal; desequipado, elas somem <strong>na hora</strong>. O que você
+  <strong>não</strong> faz é escrever nele: mudar uma página é <strong>um serviço pago a um
+  Transmutador</strong>, com bancada, dias de trabalho e preço. Trocar é possível, e é caro.</p>
+
+  <h4>Os três graus</h4>
+  <p><strong>Um grimório só guarda magia da faixa de Ciclos que ele aguenta.</strong> Não é
+  escolha do escriba: é o que o pergaminho e a tinta suportam antes de queimar.</p>
+
+  <table>
+    <tr><th>Grau</th><th>Guarda</th><th>Dá</th><th>Quão raro</th></tr>
+    <tr><td><strong>Grau 1</strong></td><td>Ciclos <strong>1 a 3</strong></td>
+        <td><strong>2 magias</strong></td>
+        <td>O mais fácil de achar — <strong>o que ainda quer dizer raro</strong>. É o que aparece
+        em espólio de mago morto, em leilão de Virelen e em porão de família antiga</td></tr>
+    <tr><td><strong>Grau 2</strong></td><td>Ciclos <strong>4 a 6</strong></td>
+        <td>até <strong>3 magias</strong></td>
+        <td><strong>Extremamente raro.</strong> Existem poucos por reino, quase todos com dono
+        conhecido, e tomar um de alguém é a trama de uma campanha</td></tr>
+    <tr><td><strong>Grau Imortal</strong></td><td>Ciclos <strong>7 a 10</strong></td>
+        <td><span class="tag prov">a definir</span></td>
+        <td><strong>Ninguém nunca viu um.</strong> Sabe-se que a categoria existe porque a
+        Transmutação a descreve, e não porque alguém tenha segurado um</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">O grau resolve sozinho um problema que eu tinha marcado</span>
+    <p>Antes, um grimório podia ter uma magia de Ciclo 5 dentro e você olhava para ela por onze
+    níveis. <strong>Agora não pode:</strong> um Grau 1 só guarda até Ciclo 3, e um mago de
+    Ciclo 3 já usa tudo o que está escrito nele. <strong>O livro que você acha no começo é
+    inteiramente aproveitável no começo.</strong></p>
+    <p>E o degrau seguinte fica sendo um evento. Achar um <strong>Grau 2</strong> não é achar um
+    livro melhor — é achar um objeto do qual o reino inteiro sabe o nome, com três páginas de
+    Ciclo 4 a 6 que você <strong>ainda não pode ler</strong>. É a promessa que o Grau 1 nunca foi:
+    <strong>agora ela é rara o suficiente para valer a espera</strong>.</p>
+  </div>
+
+  <table>
+    <tr><th>Nível</th><th>Ciclo</th><th>Base</th><th>Com grimório</th></tr>
+    <tr><td>1</td><td>1</td><td>2</td><td><strong>4</strong></td></tr>
+    <tr><td>2</td><td>2</td><td>4</td><td>6</td></tr>
+    <tr><td>4</td><td>3</td><td>6</td><td>8</td></tr>
+    <tr><td>8</td><td>4</td><td>8</td><td>10</td></tr>
+    <tr><td>12</td><td>5</td><td>10</td><td>12</td></tr>
+    <tr><td>20</td><td>7</td><td>14</td><td>16</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Você só lança o que está no seu Ciclo — o resto é tinta</span>
+    <p>Um mago <strong>nunca</strong> lança acima do Ciclo que domina, nem lendo, nem forçando,
+    nem com o melhor livro do mundo. Se o grimório traz uma magia de Ciclo 4 e você está no
+    Ciclo 2, aquela página <strong>não faz nada</strong>. Você a lê, entende o traço, e o seu corpo
+    não alcança.</p>
+    <p>Isso é o que torna um grimório <strong>uma promessa</strong> em vez de um bônus. Você
+    carrega o livro por onze níveis sabendo o que tem na página 40, e no dia em que o Ciclo abre,
+    ela acorda.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">O que o grimório dá de verdade é variedade</span>
+    <p>Aqui está o ponto que a conta "+2" esconde. As magias de Ciclo 1 <strong>que existem em
+    Ashkaroth</strong> são muito mais do que as que estão escritas neste livro, e um mago só leva
+    <strong>duas</strong> por Ciclo. O grimório é a única forma de ter na mão algo que
+    <strong>você não escolheu e talvez nunca escolhesse</strong>.</p>
+    <p>Na prática, um mago com grimório <strong>se comporta como se estivesse um Ciclo à
+    frente</strong> — não porque lance mais alto, mas porque tem resposta para mais situações
+    dentro do mesmo Ciclo. Mana igual, espaço igual, leque maior. É por isso que dois Santos de
+    mesmo nível podem parecer classes diferentes: o que decide é <strong>qual livro cada um
+    achou</strong>.</p>
+  </div>
+
+  <h4>Grimório é loot, não é equipamento de loja</h4>
+
+  <p>Cada grimório é <strong>um item nomeado</strong>, com dono anterior, propósito e duas magias
+  específicas. O mestre não entrega "um grimório": entrega <em>aquele</em> grimório. Alguns
+  exemplos para a mesa, e para você ver a forma:</p>
+
+  <table>
+    <tr><th>Grimório</th><th>Grau</th><th>O que traz</th><th>De onde veio</th></tr>
+    <tr><td><strong>O Caderno Verde de Halvard</strong></td><td>1</td>
+        <td>Sopro Gélido <em>(1)</em> · Ler o Corpo <em>(1)</em></td>
+        <td>Um herbalista de Virelen que nunca passou do Ciclo 2. Duas magias modestas e
+        <strong>úteis desde o nível 1</strong> — é o melhor grimório inicial que existe</td></tr>
+    <tr><td><strong>Salmos do Terceiro Muro</strong></td><td>1</td>
+        <td>Inspirar <em>(1)</em> · Beijo da Vida <em>(3)</em></td>
+        <td>Grimório de guerra dos <strong>Corvos de Valen</strong>. Metade dele acorda no nível 4,
+        e a outra metade serve no primeiro dia</td></tr>
+    <tr><td><strong>O Volume Sem Capa</strong></td><td>1</td>
+        <td>Rosto de Barro <em>(2)</em> · Aterrorizar <em>(3)</em></td>
+        <td>Ninguém sabe quem escreveu. Duas magias para <strong>entrar onde não se entra e sair
+        sem ser seguido</strong>. Ser pego com ele em Virelen é <strong>crime</strong>, e é o
+        livro que mais troca de mão em Ashkaroth</td></tr>
+    <tr><td><strong>Marginália de Iselde</strong></td><td><strong>2</strong></td>
+        <td>Negação <em>(5)</em> · Chuva de Ácido <em>(5)</em> · Runa de Retorno <em>(5)</em></td>
+        <td>Uma Soberana anotou três coisas no mesmo volume, e todas as três só servem
+        <strong>no nível 12</strong>. Achado no nível 8, ele é <strong>quatro níveis de página
+        muda</strong> — e depois é o objeto mais perigoso que o grupo carrega</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Repare que nenhum deles mistura faixa</span>
+    <p>Os três primeiros são <strong>Grau 1</strong> e só guardam Ciclos 1 a 3. A Marginália é
+    <strong>Grau 2</strong> e só guarda 4 a 6. <strong>Não existe grimório com uma magia de
+    Ciclo 1 e uma de Ciclo 5</strong> — o pergaminho não aguenta as duas.</p>
+  </div>
+
+  <h4>Reescrever uma página</h4>
+
+  <p>Você não escreve num grimório. Reescrever mana em pergaminho é alterar a propriedade da
+  matéria, ou seja <strong>Transmutação</strong> — escola que o Santo e o Rúnico não têm. Um
+  <strong>Transmutador apaga uma das duas páginas e escreve outra</strong>, e cobra por isso.</p>
+
+  <table>
+    <tr><th>Regra</th><th>Detalhe</th></tr>
+    <tr><td><strong>Quem faz</strong></td>
+        <td>Um Transmutador, com bancada e reagentes. <strong>Não existe versão de campo.</strong>
+        Um personagem só faz no próprio livro se for da classe Transmutador
+        <span class="tag prov">a desenvolver</span></td></tr>
+    <tr><td><strong>Teto de Ciclo</strong></td>
+        <td>Nunca acima do <strong>seu</strong> Ciclo. Abaixo, quanto quiser</td></tr>
+    <tr><td><strong>O padrão</strong></td>
+        <td>Alguém que conheça a magia tem que estar presente, ou o Transmutador tem que ter na
+        biblioteca dele. <strong>É por isso que ele é comerciante antes de ser artesão</strong></td></tr>
+    <tr><td><strong>Tempo</strong></td>
+        <td>Um <strong>descanso longo por Ciclo</strong> da magia. Uma página de Ciclo 5 tira
+        cinco dias do grupo</td></tr>
+    <tr><td><strong>Apagar</strong></td>
+        <td>Sai de graça, junto com o serviço. Mas o que foi apagado
+        <strong>acabou</strong></td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">O teto de Ciclo é o que dá valor ao grimório achado</span>
+    <p>Um mago de Ciclo 4 encomenda uma página de Ciclo 1, de Ciclo 2, de Ciclo 3 ou de Ciclo 4.
+    <strong>Nunca de Ciclo 5.</strong> Não é questão de dinheiro: o padrão não passa pelas mãos de
+    quem não alcança aquele Ciclo, nem do Transmutador se ele mesmo não domina.</p>
+    <p>Então repare no que isso faz com a <em>Marginália de Iselde</em>. Aquela
+    <strong>Negação</strong> de Ciclo 5 é uma coisa que <strong>você não pode comprar em nenhum
+    lugar de Ashkaroth</strong> até ser Soberano — só uma Soberana pôde encomendar. O livro achado
+    vale mais do que qualquer livro comprado, e apagar aquela página é destruir algo
+    irreproduzível. <strong>Alguém vai querer conversar sobre isso.</strong></p>
+  </div>
+
+  <h4>O que custa uma página</h4>
+
+  <p>Ashkaroth cunha <strong>cobre, prata e ouro</strong>, e a alta magia negocia em
+  <strong>cristais de mana</strong>. Para referência: o Néctar da Penumbra sai por 3 de ouro e o
+  Soro de Siliris por 80 de prata. Uma página de grimório é permanente, então custa em outra
+  escala.</p>
+
+  <table>
+    <tr><th>Ciclo</th><th>Preço total</th><th>Se você traz o padrão</th><th>Em dias de trabalho</th></tr>
+    <tr><td>1</td><td><strong>1 ouro</strong></td><td>meio ouro</td><td>500</td></tr>
+    <tr><td>2</td><td><strong>2 ouros</strong></td><td>1 ouro</td><td>1.000</td></tr>
+    <tr><td>3</td><td><strong>4 ouros</strong></td><td>2 ouros</td><td>2.000</td></tr>
+    <tr><td>4</td><td><strong>8 ouros</strong></td><td>4 ouros</td><td>4.000</td></tr>
+    <tr><td>5</td><td><strong>16 ouros</strong></td><td>8 ouros</td><td>8.000</td></tr>
+  </table>
+
+  <p><strong>Dobra a cada Ciclo</strong>, e <strong>metade do preço é a biblioteca dele</strong>:
+  se você aparece com quem conhece a magia, paga só a mão de obra.</p>
+
+  <h4>Cristal de mana: a moeda que compra magia</h4>
+  <p>Toda alta transmutação, todo dispositivo de Engenheiro e boa parte dos rituais são pagos em
+  <strong>cristal</strong>. O preço depende de <strong>duas coisas</strong>: o tamanho e a
+  pureza.</p>
+
+  <table>
+    <tr><th>Tamanho</th><th>Impuro</th><th>Límpido <em>×1,5</em></th><th>Puro <em>×3</em></th></tr>
+    <tr><td>Pequeno</td><td><strong>1 ouro</strong></td><td>1,5 ouro</td><td>3 ouros</td></tr>
+    <tr><td>Médio</td><td><strong>30 ouros</strong></td><td>45 ouros</td><td>90 ouros</td></tr>
+    <tr><td>Grande</td><td><strong>100 ouros</strong></td><td>150 ouros</td><td><strong>300 ouros</strong></td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">Um cristal grande e puro custa trinta casas</span>
+    <p>Uma casa simples sai por <strong>10 ouros</strong>. Então um cristal <strong>pequeno e
+    impuro</strong> — o tipo que a pederneira queima <em>a cada tiro</em> — custa
+    <strong>um décimo de uma casa</strong>. Faça a conta de um mercenário com pederneira: cada
+    disparo é o que um trabalhador ganha em cinco dias.</p>
+    <p>E um cristal <strong>grande e puro</strong> vale <strong>300 ouros</strong>: trinta casas,
+    ou cento e cinquenta mil dias de trabalho braçal. <strong>Ninguém compra um desses. Um desses
+    troca de mãos</strong>, e a mesa deveria saber o nome de quem tinha antes.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Leia a coluna da direita</span>
+    <p>Uma casa simples custa <strong>10 ouros</strong>, e um dia de trabalho braçal rende
+    20 cobres. Então <strong>uma página de Ciclo 1 custa um décimo de uma casa</strong>, e uma
+    página de Ciclo 5 custa <strong>uma casa e meia</strong>.</p>
+    <p>É por isso que o Transmutador é rico e que quase nenhum mago reescreve o próprio grimório
+    mais de duas ou três vezes na vida. <strong>Trocar uma página não é manutenção, é
+    investimento</strong> — e é a razão de um grimório achado numa ruína valer mais do que a
+    ruína.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">"Trazer o padrão" é a parte jogável disso</span>
+    <p>Metade do preço é a <strong>biblioteca</strong> do Transmutador, não o trabalho dele. Se
+    você aparece com a magia — um mago amigo que a conhece e aceita sentar na bancada, um
+    pergaminho achado numa ruína, um grimório inimigo tomado à força — ele
+    <strong>só cobra a mão de obra</strong>.</p>
+    <p>É o que transforma "quero trocar uma página" numa sessão inteira: achar quem conhece
+    <em>Silêncio</em>, convencer a pessoa, e levá-la até a bancada. E é por isso que o
+    Transmutador sabe demais sobre todo mundo — <strong>ele é a única pessoa do reino que anotou
+    quem sabe o quê</strong>.</p>
+  </div>
+
+  <h4>Magia tem dono: a sua classe</h4>
+
+  <p>Toda magia e toda técnica <strong>pertence a uma classe</strong>. Nada é proibido — você
+  aprende o que achar quem ensine —, mas <strong>o que não é da sua classe rende menos na sua
+  mão</strong>, do mesmo jeito que uma arma fora da sua aptidão.</p>
+
+  <table>
+    <tr><th>Situação</th><th>Espaços</th><th>CD que ela impõe</th></tr>
+    <tr><td>Magia <strong>da sua classe</strong></td><td>normal</td><td>normal</td></tr>
+    <tr><td>Magia <strong>de outra classe do seu Caminho</strong></td>
+        <td class="neg">+1</td><td class="neg">−2</td></tr>
+    <tr><td>Magia <strong>de outro Caminho</strong></td>
+        <td colspan="2">Não existe. Cavaleiro não lança magia externa e Mago não tem Meridiano
+        treinado</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Por que a penalidade é na CD e não no dano</span>
+    <p>Tirar dano de uma magia emprestada faria dela lixo, e ninguém aprenderia nenhuma.
+    <strong>Tirar 2 da CD faz dela uma versão pior de si mesma</strong>: ainda vale a pena
+    contra alvo fraco, ainda serve quando é a única resposta que você tem, e
+    <strong>falha justamente contra quem importa</strong>. Uma Amarração de Elementarista sai
+    com CD 18; a mesma Amarração num Santo sai com CD 16, e o troll passa.</p>
+    <p>Somado ao <strong>+1 espaço</strong>, uma magia emprestada de Ciclo 5 passa a custar
+    <strong>7 espaços</strong> — mais do que o teto de 6. Ou seja: <strong>magia emprestada de
+    Ciclo alto simplesmente não sai</strong>, e o empréstimo fica onde deveria ficar, nos
+    Ciclos baixos.</p>
+  </div>
+
+  <h4>As oito escolas, e quem é dona de cada uma</h4>
+
+  <table>
+    <tr><th>Escola</th><th>Classe dona</th><th>O que ela é</th></tr>
+    <tr><td>Elementarismo</td><td><strong>Elementarista</strong></td>
+        <td>Fogo, gelo, pedra, raio. A escola que mata</td></tr>
+    <tr><td>Ilusão</td><td><strong>Ilusionista</strong></td>
+        <td>Tirar a certeza. Fardo, medo, o que não existe</td></tr>
+    <tr><td>Abjuração</td><td><strong>Santo</strong></td>
+        <td>Proteger, curar, negar. A única cura mágica do mundo</td></tr>
+    <tr><td>Rúnica</td><td><strong>Rúnico</strong></td>
+        <td>Gravar antes. A luta já estava desenhada no chão</td></tr>
+    <tr><td><strong>Transmutação</strong></td><td><strong>Transmutador</strong>
+        <span class="tag prov">classe a desenvolver</span></td>
+        <td><strong>Nenhuma magia de combate, nunca.</strong> Pesquisa, comércio e criação</td></tr>
+    <tr><td><strong>Adivinhação</strong></td><td><strong>Cigano</strong>
+        <span class="tag prov">classe a desenvolver</span></td>
+        <td>Prever o movimento. Saber o golpe antes de ele sair</td></tr>
+    <tr><td><strong>Necromancia</strong></td><td><strong>Necromante</strong>
+        <span class="tag prov">não jogável</span></td>
+        <td>Toxidade, corpos e almas. Proibida em todo reino civilizado</td></tr>
+    <tr><td><strong>Conjuração</strong></td><td><span class="tag prov">sem dona</span></td>
+        <td>Trazer coisa de outro lugar. <strong>Aberta, e é isso que precisa mudar</strong></td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">Transmutação não tem magia de combate. Nenhuma.</span>
+    <p>Não é balanceamento, é o que a escola <strong>é</strong>. O Transmutador altera a
+    propriedade da matéria: reescreve grimório, endurece pele, aumenta peso, transforma
+    material, transporta corpo. <strong>Ele não ataca</strong>, e a classe dele
+    <strong>não serve para combate</strong> — é pesquisador, comerciante e artesão.</p>
+    <p>Depois da revisão dos Ciclos 1 a 5 a escola ficou com uma identidade que ela não
+    tinha antes, e é melhor que a antiga: <strong>a Transmutação não causa dano, ela faz o dano
+    dos outros funcionar.</strong> <em>Pele Descascada</em> deixa a pele do inimigo fina e todo
+    corte dói +2. <em>Mãos Pesadas</em> dobra o peso da arma dele e põe +2 na CD de todo ataque
+    que ele fizer. <em>Arma Fofa</em> zera a arma dele por três turnos. <em>Peso do Chumbo</em>,
+    <em>Trocar de Lugar</em>, <em>Prisão de Cristal</em> e os três <strong>Teleportes</strong>
+    movem, prendem e transportam. <strong>Nenhuma dessas rola um dado de dano</strong> — e todas
+    decidem lutas.</p>
+    <p>Um <strong>Transmutador jogável</strong>, então, é um personagem que
+    <strong>nunca rola dano</strong> e mesmo assim é a peça mais valiosa da linha de frente: ele
+    não mata ninguém, ele faz o Guardião matar em dois turnos em vez de quatro.</p>
+    <p><strong>Uma exceção ficou de fora da regra, e é sua a decisão.</strong>
+    A <em>Tempestade de Lâminas</em> (Ciclo 3) foi para a Transmutação nesta revisão e causa
+    <strong>3d6 em 12 quadrados</strong>. É a única magia de combate direto da escola. Ou ela
+    volta para o <strong>Elementarismo</strong> e a regra fica limpa, ou a escola aceita ter uma
+    magia de dano e a frase vira "quase nenhuma".</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">Adivinhação é a escola dos Ciganos, e ela prevê movimento</span>
+    <p>Não é ver o futuro em bola de cristal: é <strong>ver o próximo passo</strong>. Onde o
+    golpe vai cair, por onde o inimigo vai entrar, o que aquele objeto viu acontecer.
+    <em>Marca do Caçador</em>, <em>Ler o Corpo</em>, <em>Ler o Fio</em>, <em>Olhos do Corvo</em>,
+    <em>Destino</em> e <em>Roubo de Habilidade</em> são todas isso.</p>
+    <p>Os <strong>Ciganos</strong> guardam a escola e não a ensinam na Academia. Videntes
+    independentes cobram caro e mentem; um Cigano de verdade não vende leitura para estranho.
+    Isso faz da Adivinhação a escola mais difícil de <strong>aprender</strong> e a mais fácil de
+    <strong>encontrar</strong> — todo mundo conhece alguém que conhece alguém.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Conjuração é o problema em aberto, e concordo com você</span>
+    <p>É a única escola sem identidade. Hoje ela é um saco onde caíram nove magias que não
+    combinam entre si: <em>Servo Arcano</em> (uma mão invisível), <em>Espada Espírita</em> e
+    <em>Lança e Martelo</em> (armas que lutam sozinhas), <em>Fenda Menor</em> (um buraco no chão),
+    <em>Chamado Menor</em> (um corvo emprestado), <em>Amarração</em> (cipós),
+    <em>Convocar Sentinela</em> e <em>Convocar Anjo</em> (dois seres). Isso não é uma escola,
+    é uma lista.</p>
+    <p><strong>Três saídas, e a decisão é sua:</strong></p>
+    <p><strong>Um.</strong> Conjuração vira só <strong>convocação</strong> — trazer seres de
+    outro lugar por contrato. Anjo, Sentinela, Chamado Menor, e o que vier. As outras se mudam: Servo
+    Arcano e Fenda Menor viram Transmutação; Espada Espírita e Lança e Martelo viram
+    Elementarismo; Amarração vira Transmutação. <strong>É a mais limpa</strong>, e dá à escola o mesmo
+    peso moral da Necromancia: você está <em>chamando</em> alguém.</p>
+    <p><strong>Dois.</strong> Ela some, as nove se distribuem, e ficam <strong>sete
+    escolas</strong>. Menos escola é menos regra.</p>
+    <p><strong>Três.</strong> Ela vira a escola <strong>livre</strong>, sem dona e sem
+    penalidade, onde todo mago pega o que precisa. <strong>Só que aí ela é a melhor escola do
+    jogo</strong>, e todo mundo vira meio conjurador.</p>
+    <p>Eu escolheria a <strong>um</strong>.</p>
+  </div>
+
+  <h4>Perder o repertório</h4>
+  <table>
+    <tr><th>Objeto</th><th>De quem</th><th>Se você perder</th></tr>
+    <tr><td>Nada</td><td>Elementarista, Ilusionista</td>
+        <td>Nada. As suas magias estão em você</td></tr>
+    <tr><td><strong>Grimório</strong></td><td>Santo, Rúnico</td>
+        <td>Perde as <strong>2 magias do livro</strong> na hora. E como o conteúdo era
+        <strong>daquele livro</strong>, outro grimório não devolve as mesmas</td></tr>
+    <tr><td><strong>Caderno</strong></td><td>Alquimista</td>
+        <td>Não perde o que já sabe de cor — perde a capacidade de
+        <strong>aprender</strong> e de preparar as fórmulas dos dois Cadernos mais altos</td></tr>
+    <tr><td><strong>Frascos</strong></td><td>Alquimista</td>
+        <td>Perde as <strong>doses</strong>. Fórmula sem frasco não existe</td></tr>
+  </table>
+</section>
+
+<!-- CICLO 1 -->
+<section id="g1">
+  <h3 class="ch">Magia externa</h3>
+  <h2 class="t">Ciclo 1</h2>
+  <p><strong>2 espaços, 2 de mana, 2 PA</strong> — o piso do sistema. São as magias que todo
+  aprendiz de Virelen sai sabendo, e as que mais aparecem numa campanha inteira.
+  <strong>O Ciclo 1 é o Ciclo mais numeroso de Ashkaroth</strong>, e as vinte aqui são um
+  recorte: existem centenas, e a maioria só aparece num grimório de família.</p>
+
+  <table>
+    <tr><th>Magia</th><th>Escola</th><th>Alcance e área</th><th>Efeito</th></tr>
+    <tr><td>Servo Arcano</td><td>Conjuração</td><td>9 m, <strong>3 turnos</strong></td>
+        <td>Uma mão de força invisível com <strong>5 de Postura</strong>, fixa. Carrega até 20 kg,
+        puxa alavanca, abre porta, apara uma queda — e <strong>bate</strong>, causando
+        <strong>1d4</strong>. Resolve mais problemas que qualquer magia desta página</td></tr>
+    <tr><td>Dardo de Trama</td><td>Conjuração</td><td>6 m, alvo</td>
+        <td><strong>1d8 + Primária</strong> de força pura. Não é elemento nenhum, então
+        <strong>nada resiste a ela</strong>, e atravessa névoa, fumaça e cobertura parcial</td></tr>
+    <tr><td>Marca do Caçador</td><td>Adivinhação</td><td>10 m, alvo, dura o combate</td>
+        <td>Você sabe onde ele está <strong>mesmo sem ver</strong>, seus ataques contra ele
+        ignoram cobertura, e cada um causa <strong>+1 de dano</strong></td></tr>
+    <tr><td><strong>Ler o Corpo</strong></td><td>Adivinhação</td><td>toque, <strong>num
+        cadáver</strong></td>
+        <td>Você lê o corpo de quem já morreu e descobre três coisas:
+        <strong>que criatura o matou</strong>, <strong>a Fraqueza principal dela</strong>, e
+        <strong>há quanto tempo ele está morto</strong>. Não funciona em quem ainda respira</td></tr>
+    <tr><td><strong>Pele Descascada</strong></td><td>Transmutação</td><td>10 m, alvo, 3 turnos</td>
+        <td>A pele do alvo <strong>fica fina e sensível</strong>: todo dano
+        <strong>cortante e perfurante</strong> que ele sofrer aumenta em <strong>+2</strong>.
+        Não fere sozinha — <strong>faz o golpe dos outros doer mais</strong></td></tr>
+    <tr><td><strong>Mãos Pesadas</strong></td><td>Transmutação</td><td>10 m, alvo, 3 turnos</td>
+        <td>A arma do <strong>inimigo</strong> passa a pesar o dobro. Ele não a solta, mas o
+        manejo desanda: <strong>+2 na CD de todo ataque dele</strong>. Contra quem usa arma
+        Grande, o peso já era o problema</td></tr>
+    <tr><td>Chamado Menor</td><td>Conjuração</td><td>9 m, <strong>1 turno</strong></td>
+        <td>Um animal pequeno de verdade — corvo, rato, cão de rua — aparece, faz
+        <strong>uma coisa simples</strong> e <strong>volta para casa</strong>. Explora, distrai,
+        carrega um bilhete. <strong>Não luta, e não fica</strong>: é a diferença entre um mago
+        chamando um favor e um <strong>Domador</strong> tendo um companheiro</td></tr>
+    <tr><td><strong>Lasca de Pedra</strong><br><em>rocha</em></td><td>Elementarismo</td><td>6 m, alvo</td>
+        <td><strong>1d8 + Primária</strong> perfurante. A magia de alvo único mais barata que existe</td></tr>
+    <tr><td><strong>Dardo Ígneo</strong><br><em>fogo</em></td><td>Elementarismo</td><td>6 m, alvo</td>
+        <td><strong>1d6 + Primária</strong> ígneo, e pode impor <strong>QUEIMANDO</strong> por 1 turno.
+        Incendeia objeto inflamável pequeno — roupa, pergaminho — <strong>desde que ninguém o esteja
+        segurando</strong></td></tr>
+    <tr><td><strong>Arco Estático</strong><br><em>elétrico</em></td><td>Elementarismo</td><td>6 m, alvo</td>
+        <td><strong>1d6 + Primária</strong> elétrico, e pode impor <strong>PRESO</strong> por 1 turno.
+        O músculo trava antes de a dor chegar</td></tr>
+    <tr><td><strong>Lufada de Vento</strong><br><em>vento</em></td><td>Elementarismo</td><td>6 m, alvo</td>
+        <td><strong>1d6 + Primária</strong> contundente. <strong>Empurra 2 quadrados</strong> para trás e
+        pode impor <strong>CAÍDO</strong>. Perto de escada, fogueira ou beirada, o empurrão vale mais que
+        o dado</td></tr>
+    <tr><td><strong>Sopro Gélido</strong><br><em>gelo</em></td><td>Elementarismo</td>
+        <td>6 m, <strong>cone de 4 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>1d6 gélido</strong>. Todos testam <strong>Força</strong> contra
+        <strong>CONGELANDO</strong> por 1 turno</td></tr>
+    <tr><td>Toque Restaurador Menor</td><td>Abjuração</td><td>toque, alvo</td>
+        <td>Devolve <strong>1d4 + Primária</strong> de Postura. <strong>Nunca em você mesmo</strong></td></tr>
+    <tr><td>Escudo de Trama</td><td>Abjuração</td><td>6 m, alvo, 2 turnos</td>
+        <td><strong>+2 de Defesa</strong>, e ela fica. Nada a cancela antes da hora</td></tr>
+    <tr><td><strong>Inspirar</strong></td><td>Abjuração</td><td>10 m, aliado, 2 turnos</td>
+        <td>O aliado fica imune a <strong>ENSANDECIDO</strong> e <strong>CONFUSO</strong>, e rola o próximo
+        teste de Vontade com <strong>Favor</strong></td></tr>
+    <tr><td>Granada Rúnica</td><td>Rúnica</td><td>arremesso a 9 m, <strong>4 quadrados adjacentes</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>1d6</strong> contundente. Gravada numa pedra ou num prego antes da luta, e
+        <strong>só um Mago Rúnico a ativa</strong> — na mão de qualquer outro é uma pedra com risco</td></tr>
+    <tr><td>Flash Rúnico</td><td>Rúnica</td><td>arremesso a 9 m, <strong>4 quadrados adjacentes</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> Sem dano. Todos testam <strong>Destreza</strong> contra <strong>CEGADO</strong>.
+        Um objeto por vez, e vale mais que a maioria das espadas</td></tr>
+    <tr><td><strong>Tranca Selada</strong></td><td>Rúnica</td><td>toque, numa porta, arca ou tampa</td>
+        <td><strong>Ninguém passa.</strong> Não é uma tranca difícil, é uma tranca que não abre: ignora
+        chave, gazua, machado e teste de Força. Só a magia <strong>Apagar</strong> a desfaz, ou destruir a
+        superfície inteira</td></tr>
+    <tr><td><strong>Prisão Rúnica</strong></td><td>Rúnica</td>
+        <td>gravada no chão, <strong>4 quadrados</strong></td>
+        <td>Armadilha. Quem pisa fica com o <strong>deslocamento pela metade</strong> por 2 turnos.
+        Dispara sozinha, sem gastar o seu PA</td></tr>
+    <tr><td>Névoa Falsa</td><td>Ilusão</td><td>10 m, <strong>8 quadrados</strong>, 3 turnos</td>
+        <td>Névoa que não existe. Quem tenta enxergar através rola com <strong>Fardo</strong>, e quem está
+        dentro não sabe que a névoa é falsa</td></tr>
+    <tr><td>Correntes de Fumo</td><td>Ilusão</td><td>10 m, alvo, 2 turnos</td>
+        <td>Sem dano. O alvo testa <strong>Vontade</strong> contra <strong>PRESO</strong> porque acredita
+        que está amarrado. <strong>Todo mundo vê as correntes</strong> — ilusão neste sistema é visível
+        para todos</td></tr>
+    <tr><td><strong>Silêncio</strong></td><td>Ilusão</td>
+        <td>8 m, <strong>8 por 8 quadrados</strong>, <strong>1 turno + 1 por Ciclo</strong> acima do 1</td>
+        <td>Todos na área ficam <strong>MUDO</strong>, <strong>sem direito a resistir</strong> —
+        <strong>inclusive você e os seus</strong>. Não é um alvo, é um pedaço de mundo que parou de fazer
+        som</td></tr>
+    <tr><td><strong>Falso Passo</strong></td><td>Ilusão</td><td>10 m, alvo</td>
+        <td>O som de uma lâmina sacada às costas de alguém. O alvo testa <strong>Intuição</strong> contra
+        <strong>DESPREVENIDO</strong>: perde o turno olhando para trás, e os ataques contra ele vêm com
+        <strong>Favor</strong></td></tr>
+</table>
+
+  <p class="lead" style="font-size:.95rem">Vinte magias, e você leva <strong>duas</strong>.</p>
+</section>
+
+<!-- CICLO 2 -->
+<section id="g2">
+  <h3 class="ch">Magia externa</h3>
+  <h2 class="t">Ciclo 2</h2>
+  <p><strong>3 espaços, 4 de mana, 2 PA.</strong> Chegam no nível 2, e é aqui que o mago deixa
+  de ser um arqueiro pior.</p>
+
+  <table>
+    <tr><th>Magia</th><th>Escola</th><th>Alcance e área</th><th>Efeito</th></tr>
+    <tr><td><strong>Espada Espírita</strong></td><td>Conjuração</td><td>9 m, 3 turnos</td>
+        <td>Uma arma Média conjurada que ataca sozinha uma vez por rodada: <strong>+Primária,
+        1d8</strong>. Some se você sair de vista</td></tr>
+    <tr><td>Ler o Fio</td><td>Adivinhação</td><td>toque, 1 minuto</td>
+        <td>Você vê a última coisa importante que aconteceu com um objeto ou num lugar.
+        <strong>Não escolhe qual</strong>, e é aí que mora a graça</td></tr>
+    <tr><td>Olhos do Corvo</td><td>Adivinhação</td><td>3 turnos, até 1 km</td>
+        <td>Você vê pelos olhos de um pássaro. Enquanto durar, o seu corpo fica
+        <strong>DESPREVENIDO</strong> onde estiver</td></tr>
+    <tr><td><strong>Destino</strong></td><td>Adivinhação</td><td>10 minutos</td>
+        <td><strong>Pegadas luminosas no chão</strong>, visíveis só para você, apontando o caminho
+        até <strong>uma coisa que você deseja</strong>: uma pessoa, uma saída, um objeto que você
+        já viu. Elas mostram <strong>o caminho, não a distância</strong>, e passam por cima de
+        armadilha, de precipício e de porta trancada sem avisar. <strong>Só funciona dentro da
+        estrutura ou da região em que você está</strong> — não atravessa reino</td></tr>
+    <tr><td>Fenda Menor</td><td>Conjuração</td><td>9 m, buraco de <strong>meio metro</strong></td>
+        <td>Uma cova rasa se abre debaixo do pé de alguém. O alvo testa contra
+        <strong>CAÍDO</strong></td></tr>
+    <tr><td><strong>Amarração</strong></td><td>Conjuração</td><td>9 m, alvo, 3 turnos</td>
+        <td>Cipós rompem o chão e prendem. O alvo testa contra <strong>CD 12 + o seu
+        Conhecimento</strong> ou fica <strong>PRESO</strong>. Pega <strong>até o porte
+        Grande</strong> — troll e ogro sim, <strong>Gigantesco não</strong>: o cipó arrebenta
+        antes de a criatura sentir</td></tr>
+    <tr><td><strong>Bola de Fogo</strong><br><em>fogo</em></td><td>Elementarismo</td>
+        <td>6 m, <strong>linha de 6 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d4 ígneo</strong>. Todos testam <strong>Destreza</strong> contra
+        <strong>QUEIMANDO</strong> por 2 turnos. É a magia mais lançada de Ashkaroth, e a que mais
+        incendeia celeiro por engano</td></tr>
+    <tr><td><strong>Lança de Gelo</strong><br><em>gelo</em></td><td>Elementarismo</td>
+        <td>6 m, <strong>linha de 6 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d6 gélido</strong>. Todos testam <strong>Força</strong> contra
+        <strong>CONGELANDO</strong> por 2 turnos</td></tr>
+    <tr><td><strong>Explosão de Cinzas</strong><br><em>fogo</em></td><td>Elementarismo</td>
+        <td>10 m, <strong>6 por 6 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d4 ígneo</strong>, e o ar fica irrespirável: todos testam
+        <strong>Destreza</strong> contra <strong>CEGADO</strong> por 2 turnos</td></tr>
+    <tr><td><strong>Chuva de Metal</strong><br><em>rocha</em></td><td>Elementarismo</td>
+        <td>10 m, <strong>6 por 6 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d6 contundente</strong>. Lascas de ferro que vêm de cima, e não do mago</td></tr>
+    <tr><td><strong>Bomba Ácida</strong><br><em>ácido</em></td><td>Elementarismo</td>
+        <td>10 m, <strong>4 por 4 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d4 ácido</strong>. Todos testam <strong>Destreza</strong> contra
+        <strong>CEGADO</strong> por 3 turnos — o vapor cega antes de o líquido queimar</td></tr>
+    <tr><td><strong>Purificar</strong></td><td>Abjuração</td><td>toque, alvo único</td>
+        <td>Remove na hora <strong>uma etiqueta física contínua</strong> do alvo:
+        <strong>SANGRANDO</strong>, <strong>ENVENENADO</strong> ou <strong>QUEIMANDO</strong>. Não cura
+        Postura nenhuma — só para o que estava tirando</td></tr>
+    <tr><td><strong>Vínculo do Mártir</strong></td><td>Abjuração</td><td>6 m, aliado, 2 turnos</td>
+        <td>Magia de sacrifício. Todo dano de Postura que o aliado sofrer é <strong>dividido em
+        dois</strong>: metade fica com ele e <strong>metade vem direto para você</strong>, e a sua metade
+        <strong>não pode ser reduzida por nada</strong></td></tr>
+    <tr><td><strong>Santuário Menor</strong></td><td>Abjuração</td>
+        <td>10 m, <strong>3 por 3 quadrados</strong>, 2 turnos</td>
+        <td>Magia de fronteira. Inimigo que tentar <strong>entrar</strong> testa <strong>Vontade</strong>;
+        se falhar, uma força invisível o repele — <strong>não atravessa e perde o resto do deslocamento
+        daquele turno</strong></td></tr>
+    <tr><td>Corrente Rúnica</td><td>Rúnica</td><td>gravada no chão, <strong>8 quadrados</strong></td>
+        <td>Armadilha. Quem pisa testa <strong>Força</strong> contra <strong>PRESO</strong>. Dispara
+        sozinha, e é a razão de o Rúnico chegar antes. <strong>Só pega até o porte Grande</strong></td></tr>
+    <tr><td><strong>Apagar</strong></td><td>Rúnica</td><td>toque, ou 6 m se você for Rúnico</td>
+        <td><strong>Apaga uma runa que não é sua.</strong> De outro mago, de um anão, de uma entidade, de
+        uma porta que alguém selou há trezentos anos. <strong>É a única coisa no livro que desfaz Tranca
+        Selada</strong>, e o motivo de todo grupo querer um Rúnico junto ao abrir uma cripta</td></tr>
+    <tr><td>Duplo Falso</td><td>Ilusão</td><td>em você, 3 turnos</td>
+        <td>Três cópias suas que acompanham os seus movimentos. O <strong>primeiro ataque</strong> que te
+        acertaria acerta uma cópia e a desfaz em fumaça</td></tr>
+    <tr><td><strong>Rosto de Barro</strong></td><td>Ilusão</td><td>em você, 1 hora</td>
+        <td>Você parece outra pessoa do seu tamanho, voz inclusa. <strong>Cai se alguém te tocar</strong></td></tr>
+    <tr><td><strong>Medo</strong></td><td>Ilusão</td><td><strong>2 PA</strong>, 9 m, alvo, 3 turnos</td>
+        <td>Só funciona se o alvo for de <strong>nível menor que o seu</strong>. Testa
+        <strong>Vontade</strong> contra <strong>AMEDRONTADO</strong></td></tr>
+    <tr><td><strong>Manto de Vidro</strong></td><td>Ilusão</td><td>toque, alvo único</td>
+        <td>O alvo fica <strong>invisível</strong> e <strong>não faz sombra</strong>. Cai na hora se ele
+        <strong>atacar</strong>, físico ou mágico, ou se <strong>sofrer dano</strong></td></tr>
+</table>
+
+  <div class="box note">
+    <span class="lbl">Lembrete de como CD funciona</span>
+    <p><strong>Você nunca rola para impor uma condição.</strong> Você traz a CD e
+    <strong>o alvo rola d20 + a Essência que serve para aguentar aquilo</strong>. A CD padrão de
+    uma magia é <strong>10 + a sua Primária</strong>, e a magia pode escrever a dela.</p>
+    <p><strong>Amarração escreve 12 + Conhecimento</strong>, dois pontos acima do padrão: é uma
+    magia que amarra melhor do que a média. Um Elementarista de Conhecimento +6 amarra com
+    <strong>CD 18</strong>, e o alvo precisa de 18 ou mais no d20 + Força para sair.</p>
+    <p><strong>Medo escreve CD 12 fixa</strong>, sem somar nada, e a trava dela não é o número:
+    é <strong>"nível menor que o seu"</strong>. Contra bandido, quabolt e recruta ela limpa uma
+    sala; contra qualquer coisa do seu nível para cima <strong>ela não existe</strong>. É a única
+    magia do livro cuja CD não cresce, e a única que não precisa que cresça.</p>
+  </div>
+</section>
+
+<!-- CICLO 3 -->
+<section id="g3">
+  <h3 class="ch">Magia externa</h3>
+  <h2 class="t">Ciclo 3</h2>
+  <p><strong>4 espaços, 8 de mana, 3 PA</strong> — e no nível 4 você tem exatamente 4 espaços
+  e 3 PA, então uma destas <em>é</em> o seu turno. Chegam no nível 4, e mudam o desenho do
+  campo.</p>
+
+  <table>
+    <tr><th>Magia</th><th>Escola</th><th>Alcance e área</th><th>Efeito</th></tr>
+    <tr><td><strong>Tempestade de Lâminas</strong></td><td><strong>Transmutação</strong></td><td>10 m, <strong>12 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>3d6 cortante</strong>, e todos
+        testam contra <strong>SANGRANDO</strong></td></tr>
+    <tr><td>Peso do Chumbo</td><td>Transmutação</td><td>9 m, alvo, 3 turnos</td>
+        <td>O equipamento do alvo fica pesado: <strong>metade do deslocamento</strong> e
+        <strong>+1 PA</strong> em qualquer ataque. É como transformar um duelista num
+        cavaleiro de placas contra a vontade dele</td></tr>
+    <tr><td><strong>Arma Fofa</strong></td><td>Transmutação</td><td>10 m, alvo, 3 turnos</td>
+        <td>A arma do alvo vira <strong>algodão e pano</strong>. Ela não quebra, não some e não
+        cai da mão — simplesmente <strong>não causa dano nenhum</strong> por três turnos.
+        Humilhante, e é para ser</td></tr>
+    <tr><td>Convocar Sentinela</td><td>Conjuração</td><td>10 m, <strong>5 turnos</strong></td>
+        <td>Um construto de pedra: <strong>Postura 30, Defesa 14</strong>, ataca
+        <strong>1d10+3</strong> uma vez por rodada sem gastar o seu PA. <strong>Ocupa 2 espaços
+        seus</strong> enquanto existir, então você conjura menos enquanto ele luta</td></tr>
+    <tr><td>Muralha de Terra<br><em>rocha</em></td><td>Elementarismo</td>
+        <td>10 m, <strong>3 por 1</strong>, 3 turnos</td>
+        <td>Uma parede que <strong>bloqueia passagem, ataque e linha de tiro</strong>. Três turnos e cai
+        sozinha — tempo de alguém chegar, ou de todo mundo sair</td></tr>
+    <tr><td>Relâmpago em Corrente<br><em>elétrico</em></td><td>Elementarismo</td>
+        <td>6 m, alvo e até 3 saltos de 3 m</td>
+        <td><strong>3d4 elétrico</strong> no primeiro, e salta para o mais próximo perdendo
+        <strong>1d4 por salto</strong>. Contra formação apertada é a melhor magia do Ciclo; contra alvo
+        isolado é a pior</td></tr>
+    <tr><td><strong>Prisão de Gelo</strong><br><em>gelo</em></td><td>Elementarismo</td><td>10 m, alvo</td>
+        <td><strong>3d6 + Primária</strong> gélido, e o alvo testa <strong>Força</strong> contra
+        <strong>PRESO</strong> por 2 turnos. Dano de alvo único e controle no mesmo lançamento — é a magia
+        mais completa do Ciclo</td></tr>
+    <tr><td><strong>Onda de Calor</strong><br><em>fogo</em></td><td>Elementarismo</td>
+        <td>6 m, <strong>cone de 6 quadrados</strong></td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>3d6 ígneo</strong>. Todos testam <strong>Força</strong> ou
+        <strong>largam a arma e o escudo</strong>: o metal fica quente demais para segurar</td></tr>
+    <tr><td><strong>Ciclone</strong><br><em>vento</em></td><td>Elementarismo</td>
+        <td>10 m, <strong>6 por 6 quadrados</strong>, 3 turnos</td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d6 cortante por turno</strong> em quem ficar dentro, e a área vira
+        <strong>terreno difícil</strong> enquanto durar</td></tr>
+    <tr><td><strong>Beijo da Vida</strong></td><td>Abjuração</td><td>toque, um alvo</td>
+        <td>Devolve <strong>2d8 + Primária</strong> de Postura. <strong>Nunca em você mesmo</strong></td></tr>
+    <tr><td><strong>Área Santificada</strong></td><td>Abjuração</td>
+        <td>10 m, <strong>4 por 4 quadrados</strong>, 2 turnos</td>
+        <td>Quem começa o turno dentro recupera <strong>1d4 de Postura</strong> — e
+        <strong>inimigo também</strong>. A única exceção são os <strong>Necrosos</strong>, para quem a área
+        causa <strong>1d4</strong> em vez de curar. <strong>Você não escolhe quem entra</strong></td></tr>
+    <tr><td><strong>Runa Repelente</strong></td><td>Rúnica</td><td>gravada, dispara sozinha</td>
+        <td>Quem dispara é empurrado <strong>6 metros</strong> e testa <strong>Destreza</strong> contra
+        <strong>CAÍDO</strong>. Perto de um penhasco, é a magia mais letal do livro</td></tr>
+    <tr><td><strong>Runa de Gravidade</strong></td><td>Rúnica</td>
+        <td>gravada, <strong>4 quadrados</strong></td>
+        <td>Armadilha. <strong>Inverte a gravidade</strong> no local por 1 turno: quem está dentro é jogado
+        para o teto, sofre <strong>dano de queda</strong> quando o efeito acaba e testa
+        <strong>Destreza</strong> contra <strong>CAÍDO</strong>. Debaixo de um teto de pedra, o dano vai
+        nos dois sentidos</td></tr>
+    <tr><td><strong>Aterrorizar</strong></td><td>Ilusão</td><td>10 m, <strong>6 por 6 quadrados</strong></td>
+        <td>Todos testam <strong>Vontade</strong> contra <strong>ENSANDECIDO</strong> e atacam quem estiver
+        mais perto. Contra um grupo em formação, isso encerra a luta</td></tr>
+    <tr><td>Cidade de Espelhos</td><td>Ilusão</td><td>10 m, <strong>12 quadrados</strong>, 3 turnos</td>
+        <td>Todos dentro da área atacam com <strong>Fardo</strong>, <strong>inclusive os seus</strong>,
+        porque ninguém sabe mais onde está ninguém. É a magia de quem está perdendo</td></tr>
+    <tr><td><strong>Fosso Ilusório</strong></td><td>Ilusão</td>
+        <td>10 m, <strong>4 por 4 quadrados</strong>, 3 turnos</td>
+        <td>A imagem de um perigo letal no chão — um poço sem fundo, espinhos, lava. Inimigo que tentar
+        atravessar testa <strong>Intuição</strong> contra <strong>CONFUSO</strong> e
+        <strong>para de repente</strong>, perdendo o turno diante de uma morte que não existe</td></tr>
+</table>
+</section>
+
+<!-- CICLO 4 e 5 -->
+<section id="g4">
+  <h3 class="ch">Magia externa</h3>
+  <h2 class="t">Ciclos 4 e 5</h2>
+  <p><strong>Ciclo 4: 5 espaços, 16 de mana, 4 PA. Ciclo 5: 6 espaços, 32 de mana, 5 PA</strong>
+  — o teto do espaço. Chegam nos níveis 8 e 12. Um Magi de nível 12 tem <strong>64 de mana</strong>:
+  <strong>duas magias de Ciclo 5</strong>, <strong>ou</strong> quatro de Ciclo 4,
+  <strong>ou</strong> oito de Ciclo 3. Gastar tudo nas duas grandes é uma escolha, não uma
+  imposição — e é aí que está a decisão do dia.</p>
+  <p>E como Ciclo 5 pede <strong>5 PA</strong> e o nível 12 tem <strong>4</strong>, a primeira
+  delas exige <strong>guardar 1 PA do turno anterior</strong>: a magia grande precisa de um turno
+  de espera, e a mesa sente isso.</p>
+
+  <table>
+    <tr><th>Magia</th><th>Ciclo</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td>Prisão de Cristal</td><td>4</td><td>Transmutação</td>
+        <td>10 m, <strong>um alvo, um quadrado</strong>. Fica <strong>PRESO</strong> em
+        cristal por 3 turnos e <strong>imune a todo dano</strong> enquanto estiver dentro. Serve
+        para tirar alguém da luta, dos dois lados</td></tr>
+    <tr><td><strong>Roubo de Habilidade</strong></td><td><strong>5</strong></td><td>Adivinhação</td>
+        <td>10 m, um alvo, 3 turnos. O alvo <strong>esquece uma habilidade</strong> que você
+        tenha visto ele usar — uma técnica, uma magia, um traço de criatura. Contra um chefe cuja
+        mecânica sustenta a luta, isso reescreve o combate</td></tr>
+    <tr><td><strong>Lança e Martelo</strong></td><td>4</td><td>Conjuração</td>
+        <td>Duas armas conjuradas lutam por você, <strong>sem gastar o seu PA</strong>, por
+        3 turnos. A <strong>lança</strong> ataca a 3 metros: +Primária, <strong>1d10</strong>.
+        O <strong>martelo</strong> ataca adjacente com <span class="etq esm">ESMAGADOR</span>:
+        +Primária, <strong>1d12</strong>. Uma alcança, o outro atravessa armadura, e nenhuma das
+        duas tem mão segurando</td></tr>
+    <tr><td>Trocar de Lugar</td><td>5</td><td>Transmutação</td>
+        <td>10 m. Você e uma criatura à vista <strong>trocam de posição</strong>; ela testa contra
+        <strong>CD 12 + a sua Primária</strong>. Tira o mago de dentro do cerco, ou põe o campeão
+        inimigo sozinho no meio do seu grupo</td></tr>
+    <tr><td><strong>Convocar Anjo</strong></td><td>5</td><td>Conjuração</td>
+        <td><strong>5 PA</strong>, 9 m. Um ser de outra dimensão atende a um <strong>contrato
+        simples</strong> dito em voz alta. Dura <strong>5 turnos</strong>, ou até a Postura
+        <strong>dele ou a sua</strong> zerar. Ficha completa abaixo</td></tr>
+    <tr><td><strong>Coluna de Fogo</strong><br><em>fogo</em></td><td>4</td><td>Elementarismo</td>
+        <td><span class="etq env">ENVOLVENTE</span> 6 m, <strong>6 por 1 em linha reta</strong>, <strong>3 turnos</strong>.
+        <strong>4d6 ígneo</strong> e todos testam <strong>Destreza</strong> contra
+        <strong>QUEIMANDO</strong> por 2 turnos. A linha <strong>continua queimando</strong>: quem entrar
+        ou ficar sofre de novo</td></tr>
+    <tr><td><strong>Trincheira</strong><br><em>rocha</em></td><td>4</td><td>Elementarismo</td>
+        <td><span class="etq env">ENVOLVENTE</span> 6 m, <strong>linha de 8 por 1</strong>. <strong>4d4 contundente</strong> e todos testam
+        <strong>Destreza</strong> contra <strong>CAÍDO</strong>. Os quadrados atingidos viram
+        <strong>terreno difícil permanente</strong> — o chão não volta</td></tr>
+    <tr><td><strong>Lâminas de Vento</strong><br><em>vento</em></td><td>4</td><td>Elementarismo</td>
+        <td><span class="etq env">ENVOLVENTE</span> 10 m, <strong>8 por 4 quadrados</strong>. <strong>4d4 cortante</strong>, e todos testam
+        <strong>Força</strong> contra <strong>SANGRANDO</strong> por 3 turnos</td></tr>
+    <tr><td><strong>Chuva de Ácido</strong><br><em>ácido</em></td><td>5</td><td>Elementarismo</td>
+        <td><span class="etq env">ENVOLVENTE</span> 10 m, <strong>8 por 8 quadrados</strong>. <strong>5d6 ácido</strong>, inteiro. Come
+        armadura, corda, madeira e carne no mesmo ritmo — <strong>o teto do que um mortal derrama sobre
+        outro</strong></td></tr>
+    <tr><td><strong>Inverno Temporário</strong><br><em>gelo</em></td><td>5</td><td>Elementarismo</td>
+        <td><span class="etq env">ENVOLVENTE</span> 10 m, <strong>8 por 8 quadrados</strong>, <strong>3 turnos</strong>.
+        <strong>2d6 gélido por turno</strong> em quem estiver dentro, e todos testam
+        <strong>Força</strong> contra <strong>CONGELANDO</strong> a cada turno</td></tr>
+    <tr><td><strong>Luz da Lucidez</strong></td><td>4</td><td>Abjuração</td>
+        <td>6 m, <strong>6 por 6 quadrados</strong>. Purificação mental em massa: remove na hora
+        <strong>MUDO</strong>, <strong>ENSANDECIDO</strong>, <strong>AMEDRONTADO</strong> e
+        <strong>CONFUSO</strong> de <strong>todos os aliados</strong> dentro da área</td></tr>
+    <tr><td><strong>Égide Sagrada</strong></td><td>4</td><td>Abjuração</td>
+        <td>10 m, aliado, 2 turnos. O alvo vira uma fortaleza: sofre <strong>metade do dano de qualquer
+        fonte</strong> e fica <strong>imune a CAÍDO e PRESO</strong>. É a magia que faz um Guardião
+        segurar uma porta contra o que não deveria ser segurado</td></tr>
+    <tr><td>Negação</td><td>5</td><td>Abjuração</td>
+        <td><strong>Sem gastar PA</strong>, fora do seu turno. <strong>Anula por completo</strong> um
+        ataque que você <strong>veja</strong>, contra você ou contra um aliado. Não reduz: não
+        aconteceu</td></tr>
+    <tr><td><strong>O Salvador</strong></td><td>5</td><td>Abjuração</td>
+        <td>Um aliado <strong>morto em combate</strong> volta. <strong>Uma vez por dia</strong>, e ele fica
+        <strong>INCAPACITADO por três dias</strong> — sem lutar, sem andar sozinho, carregado pelo grupo.
+        <strong>Trazer alguém de volta custa três dias de campanha</strong></td></tr>
+    <tr><td><strong>Passos Gêmeos</strong></td><td>4</td><td>Rúnica</td>
+        <td>Toque: você grava <strong>duas runas a até 10 metros uma da outra</strong> e elas ficam ligadas.
+        Pisar numa <strong>transporta a criatura para a outra</strong>, aliado ou inimigo. Serve para pôr o
+        Guardião onde ele precisa estar, e para fazer o inimigo andar em círculo</td></tr>
+    <tr><td><strong>Runa de Supressão</strong></td><td>4</td><td>Rúnica</td>
+        <td>Armadilha, <strong>6 por 6 quadrados</strong>. Ao disparar, <strong>suga o som e a mana do
+        ar</strong>: todos na área testam <strong>Vontade</strong> contra <strong>MUDO</strong> por 2
+        turnos, e ninguém conjura ali dentro</td></tr>
+    <tr><td>Runa de Retorno</td><td>5</td><td>Rúnica</td>
+        <td>Gravada num lugar, a até <strong>100 metros</strong>. Uma vez só: você <strong>se teleporta até
+        a runa</strong> e ela se apaga. Gravada de manhã, usada à noite — a magia de fuga mais confiável
+        que existe</td></tr>
+    <tr><td><strong>Tortura Perfeita</strong></td><td>5</td><td>Rúnica</td>
+        <td>Um círculo gravado em volta de <strong>6 por 6 quadrados</strong>, que dispara quando alguém
+        pisa <strong>no centro</strong>. O alvo testa <strong>Vontade</strong>; se falhar, fica
+        <strong>PRESO por 3 turnos</strong> e sofre <strong>2d6 perfurante por turno</strong>, esmagado por
+        correntes farpadas. <strong>Nada sai</strong>: nenhuma magia cruza a linha de dentro para fora e
+        teleporte falha. Só se desfaz <strong>pelo lado de fora</strong>, com <strong>Apagar</strong> ou
+        destruindo o chão. <strong>Pega qualquer criatura, inclusive Gigantesca</strong></td></tr>
+    <tr><td><strong>Fantasma Pessoal</strong></td><td>4</td><td>Ilusão</td>
+        <td>10 m, alvo, 2 turnos. O alvo encara o próprio pesadelo. Testa <strong>Vontade</strong> contra
+        <strong>AMEDRONTADO</strong> e sofre <strong>4d6 de dano mágico</strong> — a ilusão é densa a ponto
+        de a mente abrir ferimentos no corpo</td></tr>
+    <tr><td><strong>Véu Coletivo</strong></td><td>4</td><td>Ilusão</td>
+        <td>6 m, <strong>6 por 6 quadrados</strong>. <strong>Todos os aliados dentro ficam
+        invisíveis.</strong> Cai individualmente para quem <strong>atacar, conjurar ou sair da
+        área</strong></td></tr>
+    <tr><td><strong>Traição Ilusória</strong></td><td>4</td><td>Ilusão</td>
+        <td>10 m, alvo, 2 turnos. O alvo olha para o próprio grupo e vê monstros. Testa
+        <strong>Intuição</strong> contra <strong>CONFUSO</strong> e, no turno seguinte, <strong>não
+        distingue aliado de inimigo</strong>: trata como ameaça qualquer um que se aproxime</td></tr>
+    <tr><td><strong>Falso Exército</strong></td><td>5</td><td>Ilusão</td>
+        <td>Trezentas pessoas por 10 minutos, com som, poeira e cheiro de cavalo. <strong>Dano
+        nenhum</strong>, e já levantou dois cercos</td></tr>
+    <tr><td><strong>Isolamento Absoluto</strong></td><td>5</td><td>Ilusão</td>
+        <td>10 m, alvo, 3 turnos. A prisão mental suprema: você apaga o mundo da percepção dele. Testa
+        <strong>Intuição</strong>; se falhar, a mente <strong>bloqueia os próprios sentidos</strong> e ele
+        fica <strong>CEGADO e SURDO ao mesmo tempo</strong></td></tr>
+</table>
+
+  <h4>O Anjo</h4>
+
+  <p>Par de asas, auréola, e um corpo revestido do que parece metal e não é.
+  <strong>Anjos não falam.</strong> Não respondem, não negociam depois de convocados, não olham
+  para você. Fazem uma de duas coisas, e você escolhe qual a cada rodada.</p>
+
+  <div class="mob">
+    <div class="mob-head"><h4>Anjo Convocado</h4>
+      <p class="type">Convocado Médio, o que atende o contrato</p></div>
+    <div class="mob-core"><span><b>Postura</b> 45</span><span><b>Defesa</b> 17</span>
+      <span><b>Esquiva</b> 12</span><span><b>Desl.</b> 4 m por PA, voando</span>
+      <span><b>Inic.</b> igual à sua</span></div>
+    <div class="mob-line"><b>Ações por rodada</b> <strong>Duas</strong>, e não gastam PA seu.
+      No começo da rodada você declara em voz alta: <strong>ATACAR</strong> ou
+      <strong>DEFENDER</strong></div>
+    <div class="mob-line"><b>Atacar</b> Dois ataques, <strong>+8 para atingir</strong>,
+      <strong>1d10+5</strong> cortante cada</div>
+    <div class="mob-line"><b>Defender</b> Todo ataque contra <strong>você ou um aliado adjacente
+      a ele</strong> bate na Postura do Anjo, não na do alvo. Ele não ataca neste turno</div>
+    <div class="mob-weak"><b>Vínculo</b> Se a <strong>sua</strong> Postura zerar, o Anjo
+      desaparece no mesmo instante. Se a <strong>dele</strong> zerar, ele desaparece e
+      <strong>o contrato foi cumprido</strong> — não há morte, e não há dívida</div>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">Por que o contrato é "simples"</span>
+    <p>Cinco turnos e uma ordem de duas palavras é o que cabe num contrato que um mortal fecha
+    sozinho, em voz alta, no meio de uma luta. <strong>É por isso que ele é de Ciclo 5 e não de
+    Ciclo 9.</strong> Contrato longo, contrato com condição, contrato que pede um nome — nada
+    disso é magia de conjuração. É outra coisa, e tem outro preço.</p>
+    <p>Repare também no que o Anjo não faz: não persegue, não interroga, não abre porta, não
+    carrega ninguém. <strong>Ataca ou defende.</strong> A limitação é a graça: você ganhou um
+    aliado de Ameaça alta que não resolve nenhum problema que não seja violência.</p>
+  </div>
+</section>
+
+<!-- ALTA MAGIA -->
+<section id="g6">
+  <h3 class="ch">Magia externa</h3>
+  <h2 class="t">Ciclos 6 a 10 · Alta Magia</h2>
+
+  <p class="lead">Aqui a magia para de crescer e começa a <strong>fazer outra coisa</strong>. Do
+  Ciclo 1 ao 5 tudo é a mesma ideia cada vez maior: mais dado, mais quadrado, mais alcance. Do
+  Ciclo 6 em diante ela <strong>anda sem andar, manda sem convencer e mata sem ferir</strong>.</p>
+
+  <div class="box warn">
+    <span class="lbl">Isto aqui é magia de vilão</span>
+    <p><strong>Decidido: os Ciclos altos existem para NPCs e inimigos.</strong> O Ciclo 7 chega no
+    nível 20, que é onde a maior parte das campanhas termina, e os <strong>Ciclos 8, 9 e 10 ficam
+    acima disso</strong> — níveis 24, 28 e 32, se alguma mesa for até lá. Na prática esta seção
+    não é o que os jogadores fazem: <strong>é o que fazem com eles</strong>. É o que o Rei Oco tem
+    e você não.</p>
+    <p>Isso liberta o design em vez de limitar. Uma magia de jogador precisa ser equilibrada
+    contra as outras opções dele; <strong>uma magia de vilão precisa ser um problema</strong>.
+    Meteoro não distinguir aliado de inimigo, Teleporte Global apagar a viagem, Morte Verdadeira
+    matar pelo toque, Sacrifício à Morte trazer três monstros que atacam quem os chamou —
+    <strong>tudo isso é bom quando o alvo é o grupo</strong>, e seria discutível na ficha de um
+    jogador.</p>
+    <p>Repare que a tabela de PA já previa isso sem eu ter percebido: <strong>6 PA por turno só
+    existe a partir do nível 21</strong>. Meteoro, Teleporte Global, Morte Verdadeira e Tempo
+    Desejado custam exatamente 6, e portanto <strong>só cabem num turno de quem passou do 20</strong>
+    — ou de quem guardou 1 PA do turno anterior, do 14 para cima.</p>
+  </div>
+
+  <h4>Ciclo 6</h4>
+  <table>
+    <tr><th>Magia</th><th>PA</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td><strong>Teleporte Menor</strong></td><td>4</td><td>Transmutação</td>
+        <td>Você aparece em qualquer ponto <strong>a até 10 metros, dentro do seu campo de
+        visão</strong>. Não atravessa o que você não vê, e é por isso que fechar a porta ainda
+        funciona. Custa <strong>4 PA num Ciclo que pediria 6</strong>: andar não é destruir</td></tr>
+  </table>
+
+  <h4>Ciclo 7</h4>
+  <table>
+    <tr><th>Magia</th><th>PA</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td><strong>Comandar</strong></td><td>4</td><td>Ilusão</td>
+        <td>Um alvo à vista rola <strong>d20 + Vontade</strong> contra
+        <strong>CD 10 + a sua Primária</strong>. Falhou, fica
+        <strong>submetido às suas ordens por 4 turnos</strong> — e as ordens são
+        <strong>ditas em voz alta</strong>, então a mesa inteira ouve, inclusive os aliados dele.
+        Uma ordem abertamente suicida quebra o efeito na hora</td></tr>
+    <tr><td><strong>Teleporte Maior</strong></td><td>5</td><td>Transmutação</td>
+        <td><strong>Sem limite de distância</strong>, desde que o ponto esteja
+        <strong>à vista</strong>. Do alto de uma torre, isso é meio reino. Dentro de uma masmorra,
+        são os mesmos dez metros do Ciclo 6 — <strong>a magia vale o que a paisagem deixa</strong></td></tr>
+  </table>
+
+  <h4>Ciclo 8</h4>
+  <table>
+    <tr><th>Magia</th><th>PA</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td><strong>Teleporte Global</strong></td><td>6</td><td>Transmutação</td>
+        <td>Qualquer lugar de Ashkaroth <strong>que você já tenha visitado</strong>, sem ver,
+        sem limite. É a magia que apaga a viagem da campanha, e é por isso que ela é de Ciclo 8:
+        <strong>chegar deveria custar alguma coisa</strong>, e a partir daqui não custa mais</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Magia</th><th>PA</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td><strong>Sacrifício à Morte</strong></td><td>6</td><td>Necromancia</td>
+        <td><strong>Vidas em troca de vinda.</strong> Você mata criaturas vivas que estejam
+        indefesas ou dispostas — <strong>uma por Filho</strong>, até três — e do chão abre-se a
+        passagem dos <strong>Filhos de Nyreth</strong>. Eles ficam <strong>5 turnos</strong>.
+        <strong>Não obedecem, não reconhecem, não param</strong>, e o conjurador está tão vivo
+        quanto o resto da sala</td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">O sacrifício não pode ser um inimigo em pé</span>
+    <p>As vidas oferecidas precisam estar <strong>indefesas ou dispostas</strong>:
+    INCAPACITADAS, amarradas, adormecidas, ou entregues de vontade própria. Sem isso, a magia
+    viraria "mate três inimigos e ganhe três monstros", e não é isso.</p>
+    <p>Do jeito que está, ela <strong>não é uma jogada de combate, é um crime preparado</strong>:
+    o vilão precisa de prisioneiros, de gado, de um culto ou de fanáticos, e precisa deles
+    <em>antes</em>. É por isso que ela pertence a quem tem masmorra, e por isso que encontrar a
+    masmorra a tempo é a aventura.</p>
+  </div>
+
+  <div class="mob">
+    <div class="mob-head"><h4>Filho de Nyreth <span class="etq esm">ESMAGADOR</span></h4>
+      <p class="type">Convocado Gigantesco, o que atravessa a passagem</p></div>
+    <div class="mob-line"><b>Aparência</b> Um bovino do tamanho de uma casa, com
+      <strong>seis patas</strong> e <strong>quatro chifres</strong> dispostos em cruz. O rabo se
+      bifurca na metade do comprimento em dois chicotes de mesma grossura, e eles se movem sozinhos.
+      Não faz som nenhum ao andar, o que é a parte pior</div>
+    <div class="mob-core"><span><b>Postura</b> 90</span><span><b>Defesa</b> 18</span>
+      <span><b>Esquiva</b> 6</span><span><b>Desl.</b> 6 m por PA</span><span><b>Inic.</b> d20+1</span></div>
+    <div class="mob-line"><b>Essências</b> FOR +7 · VIG +6 · DES −2 · CONH −5 · NAT +2 · INT +1 ·
+      CAR −5 · VON +3</div>
+    <div class="mob-line"><b>Etiquetas</b> BRUTAMONTES · BERSERKER · BURRO · ESMAGADOR</div>
+    <div class="mob-line"><b>Não se controla</b> No início de cada rodada ele avança contra
+      <strong>a criatura viva mais próxima</strong>, sem distinguir quem a convocou. Se houver
+      empate, o mestre decide, e o mestre costuma decidir contra o conjurador</div>
+    <div class="mob-line"><b>Chifres</b> 2 PA, +9 para atingir. <strong>3d10+7</strong>
+      perfurante. Se deslocou 6 metros em linha reta antes, some <strong>2d10</strong></div>
+    <div class="mob-line"><b>Chicote duplo</b> 2 PA, alcance 4 m. Dois ataques, +7,
+      <strong>2d6+7</strong> cortante cada, e cada acerto testa <strong>EMPURRAR</strong></div>
+    <div class="mob-weak"><b>Fraqueza</b> <b>A passagem.</b> Ele não vive aqui. Cada turno fora
+      dela ele perde <b>1d6 de Postura</b>, e ao fim dos 5 turnos é puxado de volta esteja como
+      estiver. <b>Sobreviver é vencer</b>, e todo mundo que já enfrentou um sabe disso — inclusive
+      quem o chamou</div>
+    <div class="mob-threat"><b>Ameaça</b> 9 · <b>XP</b> 2.400</div>
+  </div>
+
+  <h4>Ciclo 9</h4>
+  <table>
+    <tr><th>Magia</th><th>PA</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td><strong>Meteoro</strong></td><td>6</td><td>Elementarismo</td>
+        <td><span class="etq env">ENVOLVENTE</span> Alcance à vista.
+        <strong>9d6</strong>, metade ígneo e metade contundente, em <strong>36 quadrados</strong>
+        (9 metros de raio). Derruba estrutura, abre cratera, e <strong>não distingue</strong>
+        aliado, inimigo, muro, casa nem quem estava passando. A maior soma de dano do sistema, e a
+        menos precisa</td></tr>
+  </table>
+
+  <h4>Ciclo 10</h4>
+
+  <p>Duas magias, e nenhuma das duas se mede em dado. <strong>Este é o teto do que um mortal
+  alcança</strong>, e as duas cobram do conjurador.</p>
+
+  <table>
+    <tr><th>Magia</th><th>PA</th><th>Escola</th><th>Efeito</th></tr>
+    <tr><td><strong>Morte Verdadeira</strong></td><td>6</td><td>Necromancia</td>
+        <td><strong>Contato direto.</strong> O alvo <strong>morre</strong>. Sem rolagem, sem
+        resistência, sem Postura, sem teste de vida — e não há <strong>O Salvador</strong> que
+        traga de volta o que morreu assim. A dificuldade inteira da magia é <strong>encostar</strong>: ela
+        gasta o seu turno e exige que você esteja ao alcance de um braço da coisa que você quer
+        matar</td></tr>
+    <tr><td><strong>Tempo Desejado</strong></td><td>6</td><td>Transmutação</td>
+        <td>O tempo <strong>para</strong>. Você anda, ataca, lê, rouba, sai — e nada reage.
+        <strong>Dura enquanto você não precisar respirar</strong>, e o preço está na tabela
+        abaixo</td></tr>
+  </table>
+
+  <h5>O preço de Tempo Desejado</h5>
+  <table>
+    <tr><th>Turno parado</th><th>O que acontece com você</th></tr>
+    <tr><td>1 e 2</td><td>Nada. É o fôlego de qualquer um</td></tr>
+    <tr><td>3 e 4</td><td>A visão <strong>embaça</strong>: todas as suas rolagens saem com
+        <strong>Fardo</strong> enquanto o tempo estiver parado</td></tr>
+    <tr><td>5 e 6</td><td>Você <strong>perde a audição</strong>, e ela só volta no descanso longo.
+        Num mundo sem som porque o tempo parou, você não percebe na hora</td></tr>
+    <tr><td>7 em diante</td><td>A cada turno, teste de <strong>Vontade CD 15</strong>, subindo 2
+        por turno. Falhou: <strong>ENSANDECIDO permanente</strong>, tratável só com magia
+        que ainda não escrevemos</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Por que Tempo Desejado é a melhor magia do livro</span>
+    <p>Ela não tem número de dano, não tem área, não tem alvo. O que ela tem é
+    <strong>uma pergunta feita ao jogador todo turno: mais um?</strong> E a resposta certa muda
+    conforme o que ele já gastou, o que ainda falta fazer, e o quanto ele confia na sorte.</p>
+    <p>É a única magia do sistema em que <strong>o mestre não rola nada e o jogador se derrota
+    sozinho</strong>. E o detalhe que faz ela doer: você não percebe a surdez chegando, porque
+    num mundo com o tempo parado <strong>não havia som nenhum para perder</strong>.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Uma decisão que ainda precisa de você</span>
+    <p><strong>Morte Verdadeira contra ÚNICO e Lendas.</strong> Como magia de vilão ela é ótima:
+    o mestre encosta e alguém morre, e a mesa aprende a nunca deixar aquele NPC chegar perto.
+    O problema é o espelho — se um jogador algum dia puser a mão nela, ela mata o Rei Oco no
+    toque. A trava mais simples é <strong>contra ÚNICO, só funciona se o alvo já estiver
+    INCAPACITADO</strong>, e aí encostar num deus continua sendo o objetivo de uma campanha
+    inteira sem virar um atalho.</p>
+  </div>
+</section>
+
+<!-- NECROMANCIA -->
+<section id="g5">
+  <h3 class="ch">Magia externa</h3>
+  <h2 class="t">Necromancia</h2>
+
+  <div class="box warn">
+    <span class="lbl">Proibida em todos os reinos civilizados</span>
+    <p>Punida com <strong>morte ou exílio perpétuo</strong>, e não por superstição: manipular
+    almas enfraquece o Véu e abre fendas para o Aeternum. Um personagem que aprende isto tem um
+    <strong>segredo de campanha</strong>, não uma escola. E aprender exige encontrar um
+    necromante, o que já é crime antes de a primeira aula começar.</p>
+  </div>
+
+  <p class="lead">A escola do <strong>Necromante</strong>. Ela faz três coisas e só três:
+  <strong>envenena, ergue corpos e chama do outro lado</strong>. Não tem fogo, não tem escudo e
+  não tem cura — o que ela tem é tempo, porque tudo o que ela mata continua trabalhando.</p>
+
+  <table>
+    <tr><th>Magia</th><th>Ciclo</th><th>PA</th><th>Efeito</th></tr>
+    <tr><td><strong>Toque Envenenado</strong></td><td>1</td><td>2</td>
+        <td>Toque. <strong>1d6</strong> necrótico e o alvo rola contra
+        <strong>ENVENENADO</strong>. O primeiro feitiço que qualquer necromante aprende, e o que
+        mais mata sem chamar atenção</td></tr>
+    <tr><td><strong>Sangria</strong></td><td>2</td><td>2</td>
+        <td>10 m, alvo. <strong>2d4</strong> necrótico e <strong>SANGRANDO</strong>. Você
+        <strong>recupera metade do dano causado</strong> em Postura — a única cura da escola, e
+        ela vem do sangue de outro</td></tr>
+    <tr><td>Erguer Morto</td><td>2</td><td>3</td>
+        <td>Um cadáver vira um <strong>Zumbi</strong> sob suas ordens, permanente até ser
+        destruído. Cada Zumbi ativo <strong>ocupa 1 espaço de magia</strong> seu, o tempo todo</td></tr>
+    <tr><td>Colher Fragmento</td><td>3</td><td>2</td>
+        <td>De alguém morto há menos de um dia, você arranca <strong>uma memória</strong> e a
+        vê inteira. A alma perde aquela memória para sempre, mesmo depois de dissolvida</td></tr>
+    <tr><td><strong>Nuvem de Moscas</strong></td><td>3</td><td>3</td>
+        <td><span class="etq env">ENVOLVENTE</span> 10 m, <strong>12 quadrados</strong>, 3 turnos.
+        <strong>2d6</strong> por turno para quem ficar dentro, e todos rolam contra
+        <strong>CEGADO</strong>. As moscas saem de onde não havia mosca nenhuma, e é isso que
+        denuncia um necromante numa cidade</td></tr>
+    <tr><td><strong>Parede de Ossos</strong></td><td>3</td><td>3</td>
+        <td>10 m. Uma muralha de <strong>6 quadrados de largura e 3 metros de altura</strong>,
+        feita do que estiver enterrado ali. Bloqueia passagem e linha de tiro. Quem encosta sofre
+        <strong>1d6</strong> perfurante. <strong>Num cemitério ela é de graça</strong>; num salão
+        de pedra ela não sai</td></tr>
+    <tr><td>Costurar</td><td>4</td><td>—</td>
+        <td>Junta cadáveres num <strong>Retalho</strong>. Leva um descanso longo e três corpos,
+        e é assim que a maioria dos necromantes é descoberta: pelo cheiro</td></tr>
+    <tr><td><strong>Explodir Corpos</strong></td><td>4</td><td>4</td>
+        <td><span class="etq env">ENVOLVENTE</span> 10 m. Escolha <strong>até três cadáveres ou
+        Necrosos</strong> à vista — inclusive os <strong>seus</strong>. Cada um estoura em
+        <strong>4d6</strong> nos <strong>8 quadrados adjacentes</strong> a ele. É a razão de o
+        necromante nunca lamentar perder um Zumbi, e a razão de nunca se lutar perto dos mortos
+        dele</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Por que a Necromancia é forte de um jeito diferente</span>
+    <p>Nenhuma destas magias vence um turno. <strong>Elas vencem o quarto turno</strong>: o veneno
+    continua, as moscas continuam, o Zumbi continua, a parede continua no lugar. Um necromante
+    que sobreviveu aos dois primeiros turnos <strong>já ganhou</strong>, e um grupo que não o
+    matou rápido vai lutar contra o próprio companheiro caído.</p>
+    <p>E repare no encaixe cruel de <strong>Explodir Corpos</strong> com <strong>Erguer
+    Morto</strong>: cada Zumbi ocupa 1 espaço seu o tempo todo — até você precisar do espaço, e
+    aí ele vira 4d6. <strong>O necromante não tem aliados, tem munição.</strong></p>
+  </div>
+</section>
+
+<!-- CAVALEIRO -->
+<section id="k1">
+  <h3 class="ch">Magia interna</h3>
+  <h2 class="t">Técnicas de Cavaleiro</h2>
+
+  <p class="lead">A mana circula pelos Meridianos e <strong>nunca sai do corpo</strong>. Tudo
+  aqui acontece dentro de você, e é a única magia do mundo que <strong>pode custar 1 PA</strong>.
+  Também é a única que pode custar 6.</p>
+
+  <p><strong>Cavaleiro não tem truque.</strong> Não existe Ciclo 0 interno de graça: cada
+  técnica custa espaço e mana. Em compensação, nenhuma delas pode ser bloqueada por
+  <strong>MUDO</strong>, porque não há palavra nem gesto para calar.</p>
+
+  <div class="box">
+    <span class="lbl">No Cavaleiro, nem o PA nem o espaço vêm do Ciclo</span>
+    <p>Aqui está a diferença que importa. A magia do Mago tem tudo amarrado ao Ciclo: espaço é
+    Ciclo + 1, PA é a tabela, mana <strong>dobra a cada Ciclo</strong>, e não há escolha. A técnica interna só amarra a
+    <strong>mana</strong>. <strong>PA e espaço são livres, cada um de 1 a 6</strong>, e medem
+    coisas diferentes:</p>
+    <p><strong>PA</strong> é quanto do <em>turno</em> a técnica toma. <strong>Espaço</strong> é
+    quanto dos seus <em>canais</em> ela segura. Por isso Estancar custa só 1 PA e ainda assim
+    2 espaços — fechar uma hemorragia é um gesto rápido que precisa de mão larga. E Coração Firme
+    custa 2 PA mas <strong>4 espaços</strong>, porque ela fica aberta três turnos segurando o
+    medo do lado de fora.</p>
+    <p>É isso que faz o Cavaleiro jogar diferente do Mago. O Mago escolhe <em>qual</em> magia.
+    O Cavaleiro escolhe <strong>quanto do turno vender e quantos canais deixar presos</strong>.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">O espaço é o que impede a pilha de buffs</span>
+    <p>São cinco técnicas de 1 PA. Sem limite de espaço, um Cavaleiro de nível 1 com 3 PA
+    empilharia três delas no primeiro turno e viraria outra coisa. <strong>Com espaço, ele
+    tem 2</strong>: dá para Endurecer e Punho de Ferro, e acabou.</p>
+    <p>A pilha completa das cinco custa <strong>6 espaços e 5 PA</strong>, e por isso ela
+    <strong>só fica possível no nível 12</strong>, quando você tem exatamente 6 espaços e 4 PA
+    mais 1 guardado. Nesse turno você não ataca ninguém, não anda um metro e sai dele um
+    monstro. É um dos melhores turnos do sistema justamente porque custou tudo.</p>
+  </div>
+
+  <h4>Guardião</h4>
+  <p>Endurecer, segurar e cobrar de quem passou. <strong>Nove técnicas</strong> — falta uma de
+  Ciclo 5 para fechar as dez. <span class="tag prov">a escrever</span></p>
+
+  <table>
+    <tr><th>Técnica</th><th>Ciclo</th><th>PA</th><th>Esp.</th><th>Efeito</th></tr>
+    <tr><td>Endurecer</td><td>1</td><td>1</td><td>1</td>
+        <td><strong>+2 de Defesa</strong> e <strong>+1 de Vigor</strong> por 2 turnos</td></tr>
+    <tr><td><strong>Passo do Colosso</strong></td><td>1</td><td>1</td><td>2</td>
+        <td>Ignora <strong>terreno difícil</strong> durante o seu turno, e você fica
+        <strong>imune a ser empurrado ou puxado</strong> por efeito externo</td></tr>
+    <tr><td><strong>Reforço</strong><br><em>menor · maior · superior</em></td><td>2</td><td>2</td><td>3</td>
+        <td><strong>+1 de Defesa no Grau Ascendente</strong>, <strong>+2 no Soberano</strong>,
+        <strong>+3 no Absoluto</strong>. Cresce com o Grau, não com o Ciclo</td></tr>
+    <tr><td><strong>Muralha Viva</strong></td><td>2</td><td>2</td><td>2</td>
+        <td><strong>Reação.</strong> Custa <strong>0 PA agora</strong> e <strong>desconta 1 PA do
+        seu próximo turno</strong>. Você intercepta um ataque físico dirigido a um aliado
+        adjacente: o ataque passa a ter <strong>você como alvo obrigatório</strong></td></tr>
+    <tr><td>Pele de Aço</td><td>3</td><td>3</td><td>3</td>
+        <td>Todo dano <strong>cortante e perfurante pela metade</strong></td></tr>
+    <tr><td><strong>Golpe de Sentinela</strong></td><td>3</td><td>2</td><td>3</td>
+        <td>Prontidão absoluta por <strong>2 turnos</strong>. Sempre que um inimigo ao seu alcance
+        corpo a corpo <strong>atacar um aliado</strong>, você desfere um ataque básico imediato
+        contra ele — <strong>sem custo de PA e sem limite de vezes por turno</strong></td></tr>
+    <tr><td>Postura Inquebrável</td><td>4</td><td>5</td><td>5</td>
+        <td>Por 2 turnos, a sua <strong>Postura não desce abaixo de 1</strong>, e você recebe
+        bônus para resistir a <strong>condições físicas</strong></td></tr>
+    <tr><td><strong>Choque de Escudo</strong></td><td>4</td><td>4</td><td>4</td>
+        <td>Golpe corpo a corpo massivo com o escudo. Causa <strong>dano igual ao bônus de Defesa
+        do escudo mais a sua Força</strong> <span class="tag prov">leitura a confirmar</span>,
+        <strong>empurra 2 metros</strong>, e o alvo testa <strong>Força</strong> contra
+        <strong>ATORDOADO</strong> por 1 turno e contra <strong>CAÍDO</strong></td></tr>
+    <tr><td>Área de Contra-ataque</td><td>5</td><td>5</td><td>6</td>
+        <td><strong>Depois de receber dano</strong>, você ataca de graça, sem gastar PA, qualquer
+        criatura dentro do <strong>3 por 3</strong> ao seu redor</td></tr>
+  </table>
+
+  <h4>Duelista</h4>
+  <p>Uma lâmina, e cada técnica é uma forma de usá-la mais vezes ou de não ser tocado enquanto
+  usa.</p>
+
+  <table>
+    <tr><th>Técnica</th><th>Ciclo</th><th>PA</th><th>Esp.</th><th>Efeito</th></tr>
+    <tr><td>Velocidade</td><td>1</td><td>1</td><td>1</td>
+        <td><strong>+3 metros de deslocamento por PA</strong> gasto em movimento</td></tr>
+    <tr><td><strong>Desviar</strong></td><td>1</td><td>1</td><td>2</td>
+        <td><strong>Reação.</strong> <strong>+2 na Esquiva</strong> contra um único ataque
+        dirigido a você</td></tr>
+    <tr><td>Salto de Cinco Passos</td><td>2</td><td>2</td><td>2</td>
+        <td>Salta <strong>12 metros</strong> em qualquer direção, instantaneamente</td></tr>
+    <tr><td><strong>Estocada Precisa</strong></td><td>2</td><td>2</td><td>3</td>
+        <td>Durante o seu turno, os seus ataques causam <strong>CRÍTICO em 19 ou 20
+        naturais</strong></td></tr>
+    <tr><td><strong>Passo Fantasma</strong></td><td>3</td><td>3</td><td>3</td>
+        <td>O seu movimento neste turno <strong>não provoca Reações inimigas</strong>. Além
+        disso, você ganha <strong>+1 PA imediato</strong></td></tr>
+    <tr><td><strong>Desarmar</strong></td><td>3</td><td>2</td><td>3</td>
+        <td>Ataque dirigido. Se acertar, causa <strong>dano normal</strong> e o alvo testa
+        <strong>Destreza</strong> ou <strong>derruba a arma</strong> que estiver segurando</td></tr>
+    <tr><td>Melhoria Temporária</td><td>4</td><td>3</td><td>5</td>
+        <td><strong>+2 de dano</strong> e <strong>+1 em toda rolagem de Força, Vigor ou
+        Vontade</strong></td></tr>
+    <tr><td>Corte do Fio</td><td>4</td><td>4</td><td>4</td>
+        <td><strong>Dano dobrado</strong>, e a Defesa do alvo <strong>ignora equipamento</strong>:
+        vale só 10 + Vontade</td></tr>
+    <tr><td><strong>Dança das Lâminas</strong></td><td>5</td><td>5</td><td>5</td>
+        <td><strong>Três ataques em até três alvos diferentes</strong> que estejam dentro do seu
+        alcance de movimento, caminhando entre eles. <strong>Todos com Favor</strong></td></tr>
+    <tr><td>Fio Único</td><td>5</td><td>6</td><td>6</td>
+        <td>Um ataque <strong>sem rolagem</strong>: conta como <strong>20 natural</strong>,
+        Crítico perfeito</td></tr>
+  </table>
+
+  <h4>Porradeiro</h4>
+  <p>Bater mais vezes, bater mais forte, e não deixar o alvo sair.</p>
+
+  <table>
+    <tr><th>Técnica</th><th>Ciclo</th><th>PA</th><th>Esp.</th><th>Efeito</th></tr>
+    <tr><td>Punho de Ferro</td><td>1</td><td>1</td><td>1</td>
+        <td><strong>+2 de dano</strong> com qualquer arma corpo a corpo</td></tr>
+    <tr><td><strong>Arranque</strong></td><td>1</td><td>1</td><td>2</td>
+        <td><strong>+1d4 de dano</strong> se o ataque vier logo depois de você percorrer
+        <strong>pelo menos 3 metros em linha reta</strong> até o alvo</td></tr>
+    <tr><td><strong>Ataque Concentrado</strong></td><td>2</td><td>2</td><td>3</td>
+        <td><strong>+1 de dano por Ciclo que você domina</strong></td></tr>
+    <tr><td><strong>Quebrar Base</strong></td><td>2</td><td>2</td><td>3</td>
+        <td>Ataque nas pernas. Se acertar, além do dano o alvo testa <strong>Força</strong> contra
+        <strong>CAÍDO</strong></td></tr>
+    <tr><td>Grito de Guerra</td><td>3</td><td>3</td><td>3</td>
+        <td>Inimigos a <strong>10 metros</strong> testam contra <strong>CONFUSO</strong></td></tr>
+    <tr><td><strong>Adrenalina</strong></td><td>3</td><td>3</td><td>4</td>
+        <td>Por 3 turnos você <strong>ignora todas as penalidades de Ferimento</strong> e ganha
+        <strong>+10 de Postura temporária</strong></td></tr>
+    <tr><td>Sopro de Ferro</td><td>4</td><td>4</td><td>4</td>
+        <td>Ataca <strong>todos os adjacentes</strong> ao seu redor, resolvido com
+        <strong>uma única rolagem de acerto</strong> para todos os alvos</td></tr>
+    <tr><td><strong>Agarrão Brutal</strong></td><td>4</td><td>4</td><td>4</td>
+        <td>O alvo testa <strong>Força</strong>. Se falhar, fica <strong>PRESO a você</strong> e
+        sofre <strong>1d6 contundente automático</strong> no início de cada turno até
+        conseguir se soltar</td></tr>
+    <tr><td>Meridianos Abertos</td><td>5</td><td>6</td><td>6</td>
+        <td><strong>+2 PA e +2 de dano por 3 turnos.</strong> Quando acaba, você sofre
+        <strong>2d6</strong> e ganha <strong>1 Ferimento Leve</strong></td></tr>
+    <tr><td><strong>Terremoto Pessoal</strong></td><td>5</td><td>5</td><td>6</td>
+        <td>Você golpeia o chão. Todos numa área <strong>4 por 4 ao seu redor</strong> testam
+        <strong>Destreza</strong> contra <strong>CAÍDO</strong> e sofrem <strong>3d6
+        contundente</strong></td></tr>
+  </table>
+
+  <h4>Mercenário</h4>
+  <p>Ver primeiro, atirar primeiro, e não estar mais lá quando responderem.</p>
+
+  <table>
+    <tr><th>Técnica</th><th>Ciclo</th><th>PA</th><th>Esp.</th><th>Efeito</th></tr>
+    <tr><td>Passo Silencioso</td><td>1</td><td>1</td><td>1</td>
+        <td>Furtividade com <strong>Favor</strong>, e você não emite som algum</td></tr>
+    <tr><td><strong>Marca do Contrato</strong></td><td>1</td><td>1</td><td>2</td>
+        <td>Marca um inimigo no seu campo de visão: <strong>+1 de dano</strong> em todo ataque
+        contra ele <strong>até o fim do combate</strong></td></tr>
+    <tr><td>Olho de Falcão</td><td>2</td><td>2</td><td>2</td>
+        <td>Enxerga com clareza a <strong>300 metros</strong> e na escuridão total</td></tr>
+    <tr><td>Certeiro</td><td>2</td><td>2</td><td>3</td>
+        <td><strong>+3 na jogada para atingir</strong> em ataques à distância</td></tr>
+    <tr><td><strong>Fuga Tática</strong></td><td>2</td><td>2</td><td>2</td>
+        <td>Recua <strong>4 metros</strong> instantaneamente, ignorando terreno difícil e
+        <strong>sem provocar Reações</strong></td></tr>
+    <tr><td><strong>Emboscada</strong></td><td>3</td><td>3</td><td>4</td>
+        <td>O seu <strong>primeiro ataque enquanto estiver escondido</strong> sai com
+        <strong>Favor</strong> e você <strong>rola os dados de dano da arma duas vezes</strong></td></tr>
+    <tr><td><strong>Tiro Incapacitante</strong></td><td>3</td><td>3</td><td>3</td>
+        <td>Ataque à distância. Se acertar, o <strong>deslocamento do alvo cai pela metade</strong>
+        e ele testa <strong>Força</strong> contra <strong>SANGRANDO</strong></td></tr>
+    <tr><td><strong>Pó Cegante</strong></td><td>4</td><td>3</td><td>4</td>
+        <td>Fumaça e pó num <strong>cone de 4 quadrados</strong> à sua frente. Todos na área testam
+        <strong>Destreza</strong> contra <strong>CEGADO</strong></td></tr>
+    <tr><td>Imbuir Arma</td><td>4</td><td>2</td><td>4</td>
+        <td><strong>+1d4 de dano elemental</strong> — fogo, gelo, raio ou ácido — pelo
+        <strong>combate inteiro</strong></td></tr>
+    <tr><td><strong>Assassinar</strong></td><td>5</td><td>6</td><td>6</td>
+        <td>Ataque corpo a corpo letal. Se o alvo estiver <strong>DESPREVENIDO</strong> ou não
+        tiver notado a sua presença, o <strong>dano final da arma é multiplicado por 4</strong></td></tr>
+  </table>
+
+  <h4>Druida</h4>
+  <p>O corpo cede, muda de propriedade e volta. As dez de baixo são o que ele faz
+  <em>sem</em> totem — a transformação é a assinatura da classe, não uma técnica.</p>
+
+  <table>
+    <tr><th>Técnica</th><th>Ciclo</th><th>PA</th><th>Esp.</th><th>Efeito</th></tr>
+    <tr><td>Estancar</td><td>1</td><td>1</td><td>2</td>
+        <td>Remove <strong>SANGRANDO</strong> e <strong>ENVENENADO</strong> de você mesmo</td></tr>
+    <tr><td><strong>Faro Primitivo</strong></td><td>1</td><td>1</td><td>1</td>
+        <td>Por 3 turnos você <strong>detecta automaticamente pelo cheiro</strong> a localização de
+        criaturas <strong>invisíveis ou furtivas</strong> a até 10 metros</td></tr>
+    <tr><td>Fôlego de Pedra</td><td>2</td><td>2</td><td>2</td>
+        <td>Você <strong>não precisa respirar</strong> e fica <strong>imune a
+        ENVENENADO</strong></td></tr>
+    <tr><td>Garra</td><td>2</td><td>2</td><td>3</td>
+        <td>As mãos viram armas <strong>Curtas: 1d6 cortante</strong></td></tr>
+    <tr><td>Coração Firme</td><td>3</td><td>2</td><td>4</td>
+        <td>Imune a <strong>ENSANDECIDO</strong>, <strong>CONFUSO</strong> e
+        <strong>AMEDRONTADO</strong></td></tr>
+    <tr><td><strong>Sangue Ácido</strong></td><td>3</td><td>2</td><td>3</td>
+        <td>Por 3 turnos, qualquer criatura que causar dano <strong>corpo a corpo</strong> em você
+        sofre na hora <strong>1d4 de dano ácido</strong></td></tr>
+    <tr><td>Meridiano Reverso</td><td>4</td><td>2</td><td>6</td>
+        <td><strong>Metade de todo o dano que você receber neste turno volta</strong>
+        automaticamente para quem bateu</td></tr>
+    <tr><td><strong>Regeneração Celular</strong></td><td>4</td><td>4</td><td>5</td>
+        <td>O corpo força a cicatrização: você recupera <strong>2d6 de Postura</strong> no início
+        do seu turno pelos <strong>próximos 2 turnos</strong>. <strong>É a única técnica interna
+        que devolve Postura em todo o sistema</strong></td></tr>
+    <tr><td><strong>Forma Feral</strong></td><td>5</td><td>5</td><td>6</td>
+        <td>Por 3 turnos o seu <strong>deslocamento dobra</strong>, os ataques desarmados viram
+        <strong>2d6 cortante</strong> e você fica <strong>imune a CAÍDO</strong></td></tr>
+    <tr><td><strong>Carapaça de Ferro</strong></td><td>5</td><td>5</td><td>5</td>
+        <td>Por 1 turno a sua pele vira casca sólida: você <strong>ignora por completo o próximo
+        ataque ou magia</strong> dirigido a você, sofrendo <strong>zero de dano</strong></td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Dez por classe, e agora emprestar é escolha e não necessidade</span>
+    <p>São <strong>49 técnicas</strong>, <strong>dez por classe</strong> menos uma de Ciclo 5 do
+    Guardião. Como você leva <strong>2 por Ciclo</strong>, cada classe tem <strong>exatamente duas
+    próprias em cada Ciclo</strong> — ou seja, dá para montar um Cavaleiro inteiro sem tocar na
+    lista de ninguém.</p>
+    <p>Isso é o oposto do que a lista antiga fazia, e é uma decisão de verdade: antes, com 25
+    técnicas, <strong>metade do kit era emprestado por falta de opção</strong>. Agora emprestar
+    custa <strong>+1 espaço e −2 na CD</strong> e só vale quando você quer mesmo a coisa do outro
+    — o Duelista pegando <em>Ataque Concentrado</em>, o Guardião pegando <em>Adrenalina</em>.
+    <strong>A penalidade de classe virou preço de opção em vez de imposto obrigatório.</strong></p>
+    <table>
+      <tr><th>Classe</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>Total</th></tr>
+      <tr><td>Guardião</td><td>2</td><td>2</td><td>2</td><td>2</td><td><strong>1</strong></td><td>9</td></tr>
+      <tr><td>Duelista</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>10</td></tr>
+      <tr><td>Porradeiro</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>10</td></tr>
+      <tr><td>Mercenário</td><td>2</td><td><strong>3</strong></td><td>2</td><td>2</td><td><strong>1</strong></td><td>10</td></tr>
+      <tr><td>Druida</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>10</td></tr>
+    </table>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Reforço parou de crescer e Ataque Concentrado não</span>
+    <p>O <strong>Reforço</strong> agora escala por <strong>Grau</strong>: +1 Ascendente, +2
+    Soberano, +3 Absoluto. Como o Grau Soberano cobre do nível 12 ao 20 e o Absoluto está acima do
+    nível 25, na prática <strong>ele vale +2 na campanha inteira</strong>. Isso resolve o problema
+    que ele tinha: na versão anterior chegava a +7 de Defesa contra um teto de ataque de +8.</p>
+    <p><strong>Só que o Ataque Concentrado continua "+1 por Ciclo".</strong> No Ciclo 7 são
+    <strong>+7 de dano por golpe</strong>, por 4 de mana, para sempre. E ele multiplica pelo número
+    de golpes da classe:</p>
+    <table>
+      <tr><th>Classe no nível 20</th><th>Golpes por turno</th><th>Ataque Concentrado rende</th></tr>
+      <tr><td>Duelista <em>(Três Tempos)</em></td><td>4 + o segundo de graça</td>
+          <td><strong>+35 por turno</strong></td></tr>
+      <tr><td>Porradeiro <em>(manoplas)</em></td><td>2 a 3</td><td>+14 a +21</td></tr>
+      <tr><td>Guardião <em>(martelo)</em></td><td>1</td><td><strong>+7</strong></td></tr>
+    </table>
+    <p>São <strong>duas técnicas irmãs de Ciclo 2 com escalas diferentes</strong>. Se o Reforço
+    virou Grau, o Ataque Concentrado deveria virar também: <strong>+1 / +2 / +3</strong>.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">Três coisas que furam regra escrita, e você decide se ficam</span>
+    <p><strong>Um. Regeneração Celular devolve Postura.</strong> Este livro diz, em três lugares,
+    que <em>nenhuma técnica interna cura</em> — que a mana do Cavaleiro é pesada demais para tecer
+    carne. Ela devolve <strong>2d6 por turno, 14 no total</strong>, por 4 PA e 16 de mana. Ou a
+    regra cai, ou a técnica vira Postura <em>temporária</em>, como faz a
+    <em>Adrenalina</em>.</p>
+    <p><strong>Dois. Assassinar multiplica por 4.</strong> O sistema tem <strong>três graus de
+    dano</strong>: Normal, Dobrado (só os dados) e Massivo (dados e acréscimos). O ×4 é um quarto
+    grau que não existe em lugar nenhum. Com adaga e Destreza +5 são <strong>30 de dano</strong>,
+    o dobro do que o Dano Massivo entregaria — e com <em>Emboscada</em> antes, <strong>40</strong>.
+    Sugiro escrevê-la como <strong>Dano Massivo</strong>, que já é "o maior dano do jogo".</p>
+    <p><strong>Três. Golpe de Sentinela não tem limite.</strong> Por 2 PA e 8 de mana, o Guardião
+    ataca de graça <strong>toda vez</strong> que qualquer inimigo ao alcance dele atacar um aliado,
+    por dois turnos. Cercado por quatro, são <strong>quatro ataques grátis por rodada</strong> —
+    no nível 12, com espada, <strong>38 de dano por rodada sem gastar um PA</strong>, o dobro do
+    turno normal dele. A <em>Área de Contra-ataque</em>, que é de Ciclo 5 e custa 5 PA, dá
+    <em>um</em>. Uma vez por turno resolve.</p>
+  </div>
+
+  <div class="box note">
+    <span class="lbl">Por que quase nenhuma cura</span>
+    <p>A mana interna <strong>é pesada demais para tecer carne</strong>. Ela endurece, acelera
+    e reforça. Curar exige a delicadeza da magia externa, e o Cavaleiro não tem externa nenhuma —
+    <strong>ele depende de um Santo ou de um frasco</strong>, e o mundo inteiro sabe disso.</p>
+    <p><strong>A única exceção é a Regeneração Celular do Druida</strong>, e ela é coerente com a
+    classe: o Druida é o único Cavaleiro que <em>troca de corpo</em> em vez de reforçar o que tem.
+    Se alguém ia forçar carne a fechar, era ele. Todas as outras 48 técnicas continuam sem curar
+    um ponto — e nenhuma fecha Ferimento, nem essa.</p>
+  </div>
+</section>
+
+<!-- ALQUIMIA -->
+<section id="a1">
+  <h3 class="ch">Sem mana nenhuma</h3>
+  <h2 class="t">Alquimia dos Adaptativos</h2>
+
+  <p class="lead">A alquimia não exige afinidade com a Trama. Não depende de Datian, de
+  Meridianos nem de Ciclo. O campo dela é outro: sangue, resina, cinza, sal, osso, cristal,
+  veneno, seiva e fogo lento. E depende de uma coisa que magia nenhuma exige —
+  <strong>vidro</strong>.</p>
+
+  <table>
+    <tr><th>Regra</th><th>Valor</th></tr>
+    <tr><td>Quem prepara</td><td>Só o <strong>Alquimista</strong>. Qualquer um pode
+        <strong>usar</strong> uma dose pronta, inclusive um mago sem mana</td></tr>
+    <tr><td>Quantas doses</td><td><strong>2 × o seu nível</strong>, preparadas num descanso
+        longo, divididas entre as fórmulas que você quiser</td></tr>
+    <tr><td><strong>Frascos</strong></td><td><strong>1 frasco vazio por dose.</strong> Sem vidro
+        não existe dose, mesmo com todos os ingredientes na mochila</td></tr>
+    <tr><td>Custo de uso</td><td><strong>2 PA no mínimo</strong>, subindo com a complexidade da
+        fórmula. Está escrito em cada uma</td></tr>
+    <tr><td>Receitas conhecidas</td><td><strong>2 por Caderno</strong>, escolhidas quando o
+        Caderno abre</td></tr>
+    <tr><td>Atrito</td><td><strong>Nenhum.</strong> Poção não gera Veio, não pode ser forçada, e
+        <strong>funciona em zona morta</strong></td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="lbl">2 PA, porque o corpo precisa digerir</span>
+    <p>Beber não é apertar um botão. O corpo tem que <strong>digerir</strong> o que entrou, e o
+    que entrou é sal, resina e sangue de bicho. Por isso <strong>nenhuma alquimia custa menos de
+    2 PA</strong>, e as complicadas custam 3 ou 4. As arremessadas custam os mesmos 2 porque
+    destampar, mirar e não se molhar também leva tempo.</p>
+    <p>Isso muda a alquimia de categoria, e para melhor. <strong>Poção não é reação, é
+    preparação.</strong> Você não bebe o Elixir de Força quando o troll aparece — você bebe no
+    turno antes, ou no corredor, olhando a porta fechada. O Alquimista que joga bem é o que
+    <strong>gasta o turno em que nada acontece</strong>, e a mesa demora um pouco para aprender
+    isso.</p>
+  </div>
+
+  <div class="box">
+    <span class="lbl">O Caderno, e por que ele não é um Ciclo</span>
+    <p>O Adaptativo não tem Ciclo, porque não tem mana para escalonar. O que ele tem é
+    <strong>Caderno</strong>: páginas de receita, ganhas nos <strong>mesmos níveis</strong> em que
+    um mago ganha Ciclo. <strong>2 receitas novas por Caderno.</strong></p>
+    <table>
+      <tr><th>Caderno</th><th>No nível</th><th>Receitas acumuladas</th><th>Complexidade</th></tr>
+      <tr><td>1</td><td>1</td><td>2</td><td>2 PA</td></tr>
+      <tr><td>2</td><td>2</td><td>4</td><td>2 a 3 PA</td></tr>
+      <tr><td>3</td><td>4</td><td>6</td><td>2 a 3 PA</td></tr>
+      <tr><td>4</td><td>8</td><td>8</td><td>3 a 4 PA</td></tr>
+      <tr><td>5</td><td>12</td><td><strong>10</strong></td><td>4 a 5 PA</td></tr>
+      <tr><td>6 e 7</td><td>16 e 20</td><td>12 e 14</td><td>a escrever</td></tr>
+    </table>
+    <p>E aqui está a diferença que importa: <strong>o Caderno é um objeto, e um Ciclo não é</strong>.
+    Ciclo é o que você virou e ninguém tira. Caderno é papel: molha, queima, é roubado, e
+    <strong>pode ser copiado</strong>. Um alquimista vende página, e é assim que a classe entra na
+    economia do mundo sem precisar de nenhuma regra nova — do mesmo jeito que o Transmutador vive
+    de reescrever grimório.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="lbl">É por isso que a alquimia importa tanto</span>
+    <p>Numa <strong>zona morta</strong> nenhum descanso devolve mana e nenhum Veio some.
+    O mago vira um civil assustado e o cavaleiro vira um lutador comum. <strong>O Alquimista
+    não muda nada</strong>, porque o frasco já estava pronto antes de entrar. É a única forma de
+    poder que a corrupção do mundo não alcança — e, do Caderno 5 em diante, a única que
+    <strong>fabrica</strong> zona morta.</p>
+  </div>
+
+  <h4>Vidro: a fraqueza que nenhuma outra classe tem</h4>
+
+  <table>
+    <tr><th>Situação</th><th>O que acontece</th></tr>
+    <tr><td>Dose bebida</td><td>O frasco <strong>sobrevive</strong>. Você recolhe e reusa no
+        próximo descanso longo</td></tr>
+    <tr><td>Dose arremessada</td><td>O frasco <strong>se quebra e acabou</strong>. Óleo, fumaça e
+        bomba consomem vidro para sempre</td></tr>
+    <tr><td>Crítico <strong>contundente</strong> em você</td>
+        <td><strong>1d4 frascos cheios se quebram</strong> e as doses vão com eles. Um martelo
+        acertando um Alquimista destrói mais que Postura</td></tr>
+    <tr><td>Queda de 3 m ou mais</td><td>Teste de Destreza CD 12. Falhou, quebra
+        <strong>1d4</strong></td></tr>
+    <tr><td>Sem frascos</td><td>Você é um sujeito que sabe fazer bombas e não tem onde
+        guardá-las</td></tr>
+  </table>
+
+  <p>É a única classe do sistema com <strong>uma fraqueza logística</strong>, e ela é boa de
+  jogar: cria motivo para proteger o Alquimista, motivo para saquear vidro, e um limite natural
+  às bombas grandes sem precisar de nenhuma regra de "uma vez por dia". <strong>O preço do vidro
+  fica no Livro de Equipamentos</strong>, e vai ser o preço mais importante daquele livro.</p>
+
+  <h4>Cadernos 1 a 3</h4>
+
+  <table>
+    <tr><th>Fórmula</th><th>Cad.</th><th>PA</th><th>Uso</th><th>Efeito</th></tr>
+    <tr><td>Antídoto</td><td>1</td><td>2</td><td>bebida</td>
+        <td>Remove <strong>ENVENENADO</strong> e <strong>SANGRANDO</strong></td></tr>
+    <tr><td>Elixir de Força</td><td>1</td><td>2</td><td>bebida, 3 turnos</td>
+        <td><strong>+2 de dano</strong> com qualquer arma</td></tr>
+    <tr><td><strong>Óleo Incendiário</strong></td><td>1</td><td>2</td><td>arremesso, 9 m, 4 quadrados</td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>2d4 ígneo</strong> e
+        <strong>QUEIMANDO</strong>. É a resposta ao troll, à teia do Arach'Narûl e a quase toda
+        a seção Floras. <strong>Um grupo sem óleo não deveria entrar numa floresta</strong></td></tr>
+    <tr><td>Fumaça Cegante</td><td>1</td><td>2</td><td>arremesso, 9 m, 8 quadrados</td>
+        <td>Sem dano. Todos na área testam contra <strong>CEGADO</strong>, inclusive os seus.
+        É a fórmula que mais resolve fugas</td></tr>
+    <tr><td><strong>Bálsamo</strong></td><td>2</td><td><strong>3</strong></td><td>bebida ou aplicada</td>
+        <td>Recupera <strong>2d8 de Postura</strong>. <strong>A única cura que um grupo sem
+        Santo vai ver</strong>, e funciona em você mesmo. Os 3 PA são a razão de você bebê-la
+        antes de precisar</td></tr>
+    <tr><td><strong>Elixir de Agilidade</strong></td><td>2</td><td>2</td><td>bebida, 3 turnos</td>
+        <td><strong>+2 de Esquiva.</strong> É a <strong>única fonte de Esquiva do sistema
+        inteiro</strong>: nenhum equipamento faz isso</td></tr>
+    <tr><td>Tônico de Foco</td><td>2</td><td>2</td><td>bebida, imediato</td>
+        <td>A <strong>próxima rolagem</strong> sai com <strong>Favor</strong>. Estreita a mente
+        até tudo o mais desaparecer, e por isso a Percepção sai com Fardo no turno seguinte</td></tr>
+    <tr><td>Veneno de Lâmina</td><td>2</td><td><strong>3</strong></td><td>passado na arma, 3 turnos</td>
+        <td>Todo acerto impõe <strong>ENVENENADO</strong>. Ilegal em duelo, e usada em
+        praticamente todos eles</td></tr>
+    <tr><td><strong>Suspensão de Morte Falsa</strong></td><td>2</td><td>2</td>
+        <td>bebida, até 1 hora</td>
+        <td>O coração para e o corpo esfria. Você assume <strong>INCAPACITADO por vontade
+        própria</strong> e fica <strong>indistinguível de um cadáver</strong> — para o olho, para
+        o Faro, para a Medicina e para magia de vida. <strong>A contagem de morte não corre</strong>
+        <span class="tag prov">acrescentei</span>, e você acorda quando quiser, sofrendo
+        <strong>1d6</strong> pelo tranco cardíaco. Quem te achar deitado, porém, te achou
+        <strong>INCAPACITADO</strong> — e um Crítico contra quem está no chão é
+        <strong>Ferimento Aleijante</strong></td></tr>
+    <tr><td>Pó de Prata</td><td>3</td><td>2</td><td>passado na arma, 3 turnos</td>
+        <td>A arma <strong>fere INTANGÍVEL</strong> e impede a regeneração do licantropo. Caro,
+        e todo mundo sabe que é caro</td></tr>
+    <tr><td>Elixir de Aceleração</td><td>3</td><td><strong>3</strong></td><td>bebida</td>
+        <td><strong>A partir do próximo turno</strong>, e não deste: <strong>+2 PA por
+        turno</strong> por 2 turnos. A segunda dose no mesmo dia causa <strong>1d6</strong> e não
+        funciona. É a prova de que poção é preparação: bebida no turno errado, ela é só 3 PA
+        jogados fora</td></tr>
+    <tr><td>Soro da Vigília</td><td>3</td><td>—</td><td>bebida, fora de combate</td>
+        <td>Ignora <strong>um descanso longo</strong> sem penalidade nenhuma.
+        <strong>Vicia:</strong> a partir da terceira dose seguida, dormir de verdade exige um
+        teste de Fortitude ou você não dorme</td></tr>
+  </table>
+
+  <h4>Poções de efeito pessoal</h4>
+  <p>Todas são <strong>bebidas</strong> e custam <strong>2 PA</strong>, salvo quando a linha
+  disser outra coisa. <strong>Nenhuma causa dano</strong> — as poções pessoais mudam
+  <em>você</em>, e é o Alquimista quem digere em 1 PA.</p>
+
+  <table>
+    <tr><th>Fórmula</th><th>Cad.</th><th>Dura</th><th>Efeito</th></tr>
+    <tr><td><strong>Olho de Gato</strong></td><td>1</td><td>10 turnos</td>
+        <td>Você enxerga perfeitamente em <strong>escuridão comum a até 12 metros</strong>.
+        Não vale contra escuridão mágica</td></tr>
+    <tr><td><strong>Passos de Pluma</strong></td><td>1</td><td>5 turnos</td>
+        <td>Os seus passos <strong>não fazem som nenhum</strong> contra o chão. Cascalho,
+        madeira velha, folha seca — nada</td></tr>
+    <tr><td><strong>Sangue Quente</strong></td><td>1</td><td>imediato</td>
+        <td>Suplemento físico instantâneo. <strong>Favor no próximo teste de Força bruta</strong>.
+        Uma porta, uma grade, um corpo caído em cima de alguém</td></tr>
+    <tr><td><strong>Casca Endurecida</strong></td><td>1</td><td>1 minuto</td>
+        <td>A epiderme endurece e <strong>absorve 1d4 de dano</strong> do próximo ataque físico
+        que você sofrer. Barata, e todo mundo carrega três</td></tr>
+    <tr><td><strong>Aderência Perfeita</strong></td><td>2</td><td>10 turnos</td>
+        <td>As suas mãos <strong>não escorregam</strong>. Favor para não ser desarmado, e para
+        segurar peso que não deveria ser segurado</td></tr>
+    <tr><td><strong>Fôlego Falso</strong></td><td>2</td><td>5 turnos</td>
+        <td>O sangue oxigena sozinho. Você aguenta <strong>debaixo d'água ou em gás tóxico</strong>
+        sem respirar</td></tr>
+    <tr><td><strong>Voz Soberana</strong></td><td>2</td><td>5 turnos</td>
+        <td>A sua voz sai <strong>três vezes mais alta</strong>, grave, ecoando como a de um
+        lorde. Quem ouve testa contra <strong>AMEDRONTADO</strong>,
+        <strong>CD 12 + o seu Carisma</strong>. Excelente para capanga, inútil para capitão</td></tr>
+    <tr><td><strong>Mente Desperta</strong></td><td>3</td><td>10 turnos</td>
+        <td><strong>Imune a efeito mental</strong> — MUDO, ENSANDECIDO, CONFUSO, medo, ilusão que
+        dependa de acreditar. É a resposta engarrafada ao Ilusionista</td></tr>
+    <tr><td><strong>Olho do Mercador</strong></td><td>3</td><td>toque</td>
+        <td>Revela na hora se um objeto comum é de fabricação <strong>barata, média ou de
+        luxo</strong>. <strong>Não entende o mercado</strong> — não diz preço, não diz procura —,
+        mas impede aventureiro de comprar bijuteria achando que é ouro</td></tr>
+  </table>
+
+  <h4>Óleos de arma</h4>
+  <p>Passados na lâmina por <strong>2 PA</strong>. <strong>Duram 3 turnos</strong>, salvo quando
+  a linha disser outra coisa, e valem para a sua arma ou para a de um aliado ao alcance.</p>
+
+  <table>
+    <tr><th>Óleo</th><th>Cad.</th><th>O que faz</th></tr>
+    <tr><td><strong>Geleia Incendiária</strong></td><td>1</td>
+        <td><strong>+1d6 ígneo</strong> por acerto</td></tr>
+    <tr><td><strong>Resina de Geada Profunda</strong></td><td>1</td>
+        <td><strong>+1d6 gélido</strong> por acerto</td></tr>
+    <tr><td><strong>Bile de Verme Confinada</strong></td><td>1</td>
+        <td><strong>+1d6 ácido</strong> por acerto</td></tr>
+    <tr><td><strong>Óleo de Tempestade Engarrafada</strong></td><td>2</td>
+        <td><strong>+1d6 elétrico</strong> por acerto</td></tr>
+    <tr><td><strong>Extrato de Manto-Verde</strong></td><td>2</td>
+        <td>Neurotoxina. Todo acerto impõe <strong>ENVENENADO</strong></td></tr>
+    <tr><td><strong>Sangue de Basilisco Fervido</strong></td><td>3</td>
+        <td>Óleo espesso. Todo acerto impõe <strong>PRESO</strong> — a carne endurece onde a
+        lâmina passou</td></tr>
+    <tr><td><strong>Sangue de Górgona Diluído</strong></td><td>3</td>
+        <td>O <strong>primeiro golpe que causar dano</strong> injeta uma toxina paralisante:
+        <strong>ATORDOADO</strong> sem teste. Um uso, e o óleo acabou</td></tr>
+    <tr><td><strong>Bálsamo Serrilhado</strong></td><td>3</td>
+        <td>Microfarpas invisíveis na borda. Os cortes <strong>não fecham</strong>: o alvo
+        <strong>não regenera</strong> enquanto durar. É a resposta ao troll e ao licantropo, e
+        não precisa de prata</td></tr>
+    <tr><td><strong>Extrato de Necrose</strong></td><td><strong>3</strong></td>
+        <td>Todo acerto impõe <strong>SANGRANDO</strong>, e o sangue sai <strong>negro</strong>.
+        Enquanto a criatura sangrar por essa arma, <strong>toda cura que ela receber</strong> —
+        magia, habilidade ou poção — <strong>é revertida em dano mágico na Postura</strong>.
+        É a arma para abater um <strong>Santo</strong>, ou qualquer coisa que se feche mais
+        rápido do que você abre</td></tr>
+    <tr><td><strong>Graxa Fantasma</strong></td><td>4</td>
+        <td>A arma <strong>ignora armadura de metal e escudo por completo</strong> — a Defesa do
+        alvo conta só <strong>10 + Vontade</strong>. Três turnos disso resolve um Guardião</td></tr>
+    <tr><td><strong>Seiva de Retorno</strong></td><td>2</td>
+        <td>Pintada numa arma de <strong>arremesso</strong>. Depois de lançada, ela
+        <strong>volta para a sua mão no fim do turno</strong>. Uma machadinha com Seiva é uma
+        machadinha que nunca se perde</td></tr>
+    <tr><td><strong>Extrato de Teia-Aranha</strong></td><td>2</td>
+        <td>Pintado numa <strong>flecha</strong>. O dano vai a <strong>zero</strong> e ela
+        explode numa rede grossa: o alvo testa contra <strong>PRESO</strong> ou
+        <strong>CAÍDO</strong>, à sua escolha. <strong>É como se captura alguém vivo</strong></td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">Os óleos são o que fazem o grupo não precisar da arma certa</span>
+    <p>Metade das Fraquezas do bestiário é "traga o tipo de dano certo": prata para o licantropo,
+    fogo para o troll, contundente para o esqueleto, gélido para a formiga. Carregar cinco armas
+    é impossível; <strong>carregar cinco frascos, não</strong>.</p>
+    <p>É por isso que o <strong>Alquimista</strong> muda o que o grupo consegue enfrentar sem
+    mudar uma única ficha, e por que <strong>Bálsamo Serrilhado</strong> é a fórmula mais valiosa
+    da lista: ela dá, por 2 PA, o que só a prata dava — e prata é cara e some.</p>
+  </div>
+
+  <h4>Caderno 4</h4>
+
+  <table>
+    <tr><th>Fórmula</th><th>PA</th><th>Uso</th><th>Efeito</th></tr>
+    <tr><td><strong>Fogo Grego</strong></td><td>4</td><td>arremesso, 12 m, 12 quadrados</td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>4d6 ígneo</strong> e
+        <strong>QUEIMANDO</strong> em todos. O chão continua pegando fogo por
+        <strong>3 turnos</strong>, e quem atravessar sofre 1d6. Não distingue amigo de inimigo,
+        e não apaga com água</td></tr>
+    <tr><td><strong>Pó de Ferrugem Atroz</strong></td><td>3</td>
+        <td>arremesso, 9 m, <strong>8 quadrados</strong></td>
+        <td><strong>Nenhum dano biológico.</strong> Uma névoa alaranjada que come metal. Inimigos
+        na área com <strong>armadura metálica perdem 2 de Defesa em definitivo</strong> — só
+        volta <strong>reforjando na cidade</strong>. E arma mundana de metal usada dentro da área
+        sai corroída: <strong>Fardo</strong> em todo ataque com ela até ser consertada.
+        <strong>É o pesadelo da linha de frente</strong>, e o primeiro efeito do sistema que
+        estraga equipamento para valer</td></tr>
+    <tr><td><strong>Elixir de Pele Morta</strong></td><td>3</td><td>bebida, 3 turnos</td>
+        <td>Dano <strong>cortante e perfurante pela metade</strong> e imune a
+        <strong>SANGRANDO</strong>. A carne fica insensível: <strong>Percepção com
+        Fardo</strong>, e você não sente o segundo ferimento chegando</td></tr>
+    <tr><td><strong>Sais de Ressurgir</strong></td><td>4</td><td>toque</td>
+        <td>Encerra o <strong>INCAPACITADO</strong> de um aliado e devolve
+        <strong>2d8 de Postura</strong>, zerando a contagem de morte. Ele acorda com um
+        <strong>Ferimento Leve</strong>, porque acordar assim custa. Faz o trabalho de Medicina
+        CD 15 <strong>sem rolar dado</strong>, e é por isso que um frasco vale uma vida</td></tr>
+  </table>
+
+  <h4>Caderno 5</h4>
+
+  <table>
+    <tr><th>Fórmula</th><th>PA</th><th>Uso</th><th>Efeito</th></tr>
+    <tr><td><strong>Bomba de Vácuo</strong></td><td>5</td><td>arremesso, 15 m, 20 quadrados</td>
+        <td><span class="etq env">ENVOLVENTE</span> <strong>5d6 contundente</strong>, e todos na
+        área ficam <strong>MUDO</strong> e <strong>SURDO</strong> por 2 turnos. O ar é arrancado
+        do lugar. É a <strong>Chuva de Ácido</strong> de quem não tem uma gota de mana</td></tr>
+    <tr><td><strong>Elixir do Titã</strong></td><td>4</td><td>bebida, 3 turnos</td>
+        <td>Você conta como <strong>um tamanho acima</strong>: <strong>+4 de dano</strong>,
+        alcance corpo a corpo de <strong>4 metros</strong> e <strong>−2 de Esquiva</strong>.
+        Quando acaba, <strong>2d6</strong> e <strong>ATORDOADO</strong> por 1 turno. O corpo
+        cobra o empréstimo na hora</td></tr>
+    <tr><td><strong>Frasco de Zona Morta</strong></td><td>5</td><td>arremesso, 9 m, 8 quadrados, 3 turnos</td>
+        <td><strong>Ninguém conjura nada na área</strong> — nem magia externa, nem técnica
+        interna, nem truque — e nenhuma mana recupera ali dentro. Vale para os seus.
+        <strong>É a arma de um plebeu contra um Magi Soberano</strong>, e a razão de a Academia
+        Virelen caçar alquimistas em vez de contratá-los</td></tr>
+  </table>
+
+  <div class="box note">
+    <span class="lbl">O Frasco de Zona Morta é um gancho de campanha, não só uma fórmula</span>
+    <p>Um homem sem afinidade nenhuma, com sal e vidro, apaga a magia de um Soberano por três
+    turnos. Se isso existe e é reproduzível, então <strong>a Academia tem um motivo político para
+    perseguir a alquimia</strong> que nada tem a ver com segurança pública — e o Alquimista deixa
+    de ser o suporte do grupo para ser a pessoa mais perigosa da sala. Vale decidir na mesa se a
+    receita é conhecida, proibida ou lenda.</p>
+  </div>
+
+  <div class="box">
+    <span class="lbl">Uma coisa que precisa de você</span>
+    <p><strong>O Néctar da Penumbra saiu da lista.</strong> Sangue diluído do Deus do Véu,
+    criado pelos <strong>Alquimistas do Abismo</strong>: permite ouvir as ordens psíquicas do
+    outro lado e cria <strong>dependência absoluta e mutação</strong>. Isso não é fórmula de
+    personagem, é gancho de campanha, e enquanto estava na tabela parecia uma escolha de nível 12.
+    Se você quiser que um jogador possa aprender, ele vira <strong>Caderno 6</strong> e precisa de
+    regra de mutação — que ainda não existe.</p>
+  </div>
+</section>
+
+<!-- FALTA -->
+<section id="falta">
+  <h3 class="ch">Documento de trabalho</h3>
+  <h2 class="t">O que vem depois</h2>
+
+  <table>
+    <tr><th>Bloco</th><th>Estado</th></tr>
+    <tr><td>Custos, alcance, área e a escala por Ciclo</td><td>escrito</td></tr>
+    <tr><td><strong>16 truques</strong> · <strong>97 magias externas</strong> ·
+        <strong>49 técnicas internas</strong> · <strong>40 fórmulas</strong></td><td>escrito</td></tr>
+    <tr><td><strong>Ciclos 6 a 10</strong>, com teleporte, Comandar, Meteoro, Morte Verdadeira e
+        Tempo Desejado</td><td>escrito</td></tr>
+    <tr><td>Ciclos 8 a 10 são <strong>magia de NPC e de vilão</strong></td><td>decidido</td></tr>
+    <tr><td>Repertório: <strong>2 por Ciclo</strong>, 2 por Caderno, <strong>+2 com
+        grimório</strong></td><td>escrito</td></tr>
+    <tr><td><strong>Mais magias em todo Ciclo</strong> — as listas são amostras declaradas
+        abertas, e o Ciclo 1 de Ashkaroth tem centenas</td><td>sempre</td></tr>
+    <tr><td><strong>Mais grimórios nomeados</strong>, para o mestre ter o que distribuir</td>
+        <td>a escrever</td></tr>
+    <tr><td>Preço da página e teto de Ciclo na reescrita</td><td>escrito, a confirmar</td></tr>
+    <tr><td>A <strong>classe Transmutador</strong> — a única que reescreve o próprio grimório</td>
+        <td><strong>a desenvolver</strong></td></tr>
+    <tr><td>Preço do <strong>frasco vazio</strong>, e quanto vidro caberia numa mochila</td>
+        <td>Livro de Equipamentos</td></tr>
+    <tr><td>Mais magias nos Ciclos 6 a 10 — hoje há uma ou duas por Ciclo</td><td>a escrever</td></tr>
+    <tr><td><strong>Oito técnicas de Cavaleiro</strong> para fechar os buracos de Ciclo por
+        classe — Mercenário nos Ciclos 3 e 5, Duelista no 3</td><td><strong>a escrever</strong></td></tr>
+    <tr><td>Revisar <strong>quem é dona de cada magia e de cada técnica</strong> — a coluna
+        Classe hoje é chute meu</td><td><strong>a definir com você</strong></td></tr>
+    <tr><td>Magia divina, se o Deus escolhido for dar magia própria</td><td>a decidir</td></tr>
+    <tr><td>Preço das fórmulas e das doses, junto com a economia</td><td>Livro de Equipamentos</td></tr>
+  </table>
+
+  <div class="box">
+    <span class="lbl">Duas coisas que precisam de você</span>
+    <p><strong>Quantas magias um mago conhece.</strong> A proposta é <strong>2 por Ciclo que
+    ele domina</strong>, mais 2 no total se carregar grimório. <span class="tag">resolvido no
+    Capítulo 4</span><br>
+    <strong>Como se aprende uma magia nova.</strong> Ou por nível, ou por mestre, ou por
+    pergaminho encontrado. As três juntas costumam ser demais.</p>
+  </div>
+
+  <footer>
+    <p><strong>Sistema Trama</strong> · Livro de Magia e Alquimia · <strong>versão 1.1</strong>,
+    documento de trabalho. A escala de dano foi calibrada pelos três exemplos que você deu:
+    Granada Rúnica, Bola de Fogo e Flash Rúnico.</p>
+    <p><strong>Mudou na 1.1:</strong> <strong>magia tem dono</strong> — cada magia e cada
+    técnica pertence a uma classe, e usar a de outra custa <strong>+1 espaço e −2 na CD</strong>.
+    As técnicas de Cavaleiro foram divididas entre <strong>Guardião, Duelista, Mercenário,
+    Porradeiro e Druida</strong>.</p>
+    <p><strong>Mudou na 1.0:</strong> ficou decidido que os <strong>Ciclos 8 a 10 são magia de
+    NPC e de vilão</strong>, o que liberta o design daquela seção. Entraram
+    <strong>Amarração</strong> e <strong>Medo</strong> no Ciclo 2, <strong>Sacrifício à
+    Morte</strong> com a ficha do <strong>Filho de Nyreth</strong> no Ciclo 8, e quatro técnicas de
+    Cavaleiro: <strong>Reforço</strong> e <strong>Ataque Concentrado</strong>, que crescem
+    <strong>+1 por Ciclo</strong> e por isso nunca ficam velhas, mais <strong>Certeiro</strong> e
+    <strong>Melhoria Temporária</strong>.</p>
+    <p><strong>Mudou na 0.9:</strong> a escala foi <strong>até o Ciclo 10</strong>, com uma
+    seção nova de <strong>Alta Magia</strong>. O <strong>PA das magias deixou de ser rígido</strong>
+    — está escrito em cada uma, de 2 a 6, e o Ciclo só dá o valor típico. <strong>Truque agora
+    custa 1 ou 2 espaços</strong>, e Telecinese Menor é o primeiro de 2. Entraram
+    <strong>Convocar Anjo</strong> com ficha completa, e duas técnicas de Cavaleiro:
+    <strong>Imbuir Arma</strong> e <strong>Área de Contra-ataque</strong>.</p>
+    <p><strong>Mudou na 0.8:</strong> reescrever um grimório <strong>é possível e é um serviço
+    pago</strong> — o personagem não escreve nele, um Transmutador escreve, e o preço sobe com o
+    Ciclo da página. <strong>Teto: nunca acima do seu próprio Ciclo</strong>, e abaixo quanto
+    quiser. É isso que faz um grimório achado com magia alta valer mais do que qualquer um
+    comprado.</p>
+    <p><strong>Mudou na 0.7:</strong> o grimório é <strong>um objeto de conteúdo fixo</strong> —
+    traz duas magias específicas e só lança as que estiverem <strong>dentro do seu Ciclo</strong>;
+    o resto é tinta até o Ciclo abrir. Nada se lança acima do próprio Ciclo, em nenhuma
+    circunstância. Entraram quatro grimórios nomeados como exemplo de loot, e as listas de magia
+    por Ciclo <strong>foram ampliadas e declaradas abertas</strong>.</p>
+    <p><strong>Mudou na 0.4:</strong> entrou o <strong>Capítulo 4, Repertório</strong> —
+    Mago e Cavaleiro escolhem <strong>2 por Ciclo</strong>, o grimório soma <strong>+2 no
+    total</strong>, e o
+    Adaptativo aprende <strong>2 receitas por Caderno</strong>. A alquimia foi refeita: toda dose
+    exige um <strong>frasco</strong>, usar custa <strong>2 PA no mínimo</strong> pela digestão, e
+    entraram 6 fórmulas nos Cadernos 4 e 5. O Cavaleiro ganhou 4 técnicas nos Ciclos 4 e 5 para
+    que escolher 2 fosse escolha de verdade.</p>
+    <p><strong>Mudou na 0.3:</strong> o espaço passou a ser <strong>Ciclo + 1, teto de 6</strong>,
+    tanto no que você tem quanto no que a magia custa — nível 1 começa com 2 espaços e ganha 1 por
+    Ciclo. Magia de Mago custa de <strong>2 a 6 espaços</strong>. Técnica de Cavaleiro tem
+    <strong>PA e espaço livres, de 1 a 6</strong>, e só a mana segue o Ciclo. O truque continua
+    sendo o único de 1 espaço e 1 PA, e ocupa espaço mesmo sem gastar mana.</p>
+    <p style="color:var(--gold)"><em>"Onde o mago dobra a realidade, o alquimista dobra os
+    limites do corpo. Num mundo em que a magia é rara, a poção é o milagre engarrafado."</em></p>
+  </footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>
