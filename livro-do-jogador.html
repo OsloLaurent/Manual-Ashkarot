@@ -4427,18 +4427,63 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <li>Quando um <strong>ataque ou uma magia te acerta</strong>, o Ímpeto <strong>zera</strong>. O dano por rodada (SANGRANDO, ENVENENADO, QUEIMANDO) não zera. No fim da luta, ele zera também.</li>
 </ul>
 <h4>Técnicas</h4>
-<p>O Ímpeto se gasta em <strong>Técnicas</strong>: os golpes, os truques sujos e os macetes que só quem viveu a briga aprende.</p>
+<p>O Ímpeto alimenta as <strong>Técnicas</strong>: os golpes, os truques sujos e os macetes que só quem viveu a briga aprende. Há dois tipos.</p>
 <ul>
-<li><strong>Quantas você sabe.</strong> Você começa com <strong>1 Técnica</strong> no nível 1 e aprende <strong>mais 1 a cada nível</strong>. A escolha é <strong>para sempre</strong>: o que você aprendeu fica.</li>
+<li><strong>Passiva.</strong> Está sempre ligada: não gasta Ímpeto nem PA, e fica mais forte quanto mais Ímpeto você tem. Ela olha o Ímpeto que você tinha quando o ataque chegou; ele zera depois, como sempre.</li>
+<li><strong>Ativa.</strong> Se usa no seu turno, <strong>uma por turno</strong>. Custa o Ímpeto dela (<strong>Básica 1</strong>, <strong>Média 2</strong>, <strong>Forte 3</strong>) e <strong>1 PA para ativar</strong>. Se a Técnica tem dano, soma também <strong>o PA do ataque</strong>, que é o da arma, e conta no Atq dela.</li>
+</ul>
+<p>As regras de todas:</p>
+<ul>
+<li><strong>Quantas você sabe.</strong> Você começa com <strong>1 Técnica</strong> no nível 1 e aprende <strong>mais 1 a cada nível</strong>, ativa ou passiva. A escolha é <strong>para sempre</strong>: o que você aprendeu fica.</li>
 <li><strong>Quais você pode aprender.</strong> Só as Técnicas cujas Essências exigidas você tem, contando a Essência <strong>de verdade</strong>, sem bônus temporário e sem o Peso da armadura. Essência alta não dá mais Técnicas: só abre mais opções.</li>
-<li><strong>Usar.</strong> No seu turno, <strong>uma Técnica por turno</strong>. A <strong>Básica</strong> custa <strong>1</strong> de Ímpeto, a <strong>Média 2</strong> e a <strong>Forte 3</strong>.</li>
-<li><strong>PA.</strong> A Técnica só de efeito custa <strong>1 PA</strong>. A Técnica com dano <strong>é o próprio ataque</strong>, custa <strong>o PA da arma</strong> e conta no Atq dela.</li>
 <li><strong>Acerto.</strong> A Técnica com dano acerta com a Capacidade da arma (Luta ou Pontaria) contra a Defesa. A de efeito rola a Capacidade que diz, contra a <strong>rolagem passiva</strong> com que o alvo resiste. Se a Técnica tem dano e condição, a condição usa <strong>a mesma rolagem</strong>.</li>
-<li><strong>Sem arma.</strong> A Técnica de dano feita sem arma custa <strong>1 PA</strong>, acerta com <strong>Luta</strong> e causa <strong>só a Essência da Técnica</strong> (a primeira que ela exige) de dano contundente. Numa Forte, o Massivo <strong>dobra a Essência</strong>.</li>
+<li><strong>Sem arma.</strong> A Técnica de dano feita sem arma usa o soco: <strong>1 PA</strong> de golpe, além do de ativar. Acerta com <strong>Luta</strong> e causa <strong>só a Essência da Técnica</strong> (a primeira que ela exige) de dano contundente. Numa Forte, o Massivo <strong>dobra a Essência</strong>.</li>
 <li><strong>Uma Técnica é o golpe.</strong> Ela não soma com um Talento que também muda o ataque, como o Rachar o Mundo, a Zona de Guerra ou o Golpe Baixo.</li>
 <li><strong>As Fortes</strong> causam <strong>dano Massivo</strong> e um efeito, e só podem ser usadas na <strong>condição</strong> que dizem.</li>
 </ul>
-<p><strong>Básicas · 1 de Ímpeto</strong></p>
+<p><strong>Passivas · sempre ligadas</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Exige</th>
+<th>Com 1 de Ímpeto</th>
+<th>Com 2</th>
+<th>Com 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Engolir a Dor</strong></td>
+<td>Vontade 2</td>
+<td>Quando um ataque ou uma magia te acerta, o Ímpeto <strong>cai 1</strong> em vez de zerar</td>
+<td>o mesmo</td>
+<td>o mesmo</td>
+</tr>
+<tr>
+<td><strong>Pele Grossa</strong></td>
+<td>Vigor 4</td>
+<td>O ataque que te acerta causa <strong>−1</strong> de dano</td>
+<td><strong>−2</strong></td>
+<td><strong>−4</strong></td>
+</tr>
+<tr>
+<td><strong>Sangue no Olho</strong></td>
+<td>Vontade 4</td>
+<td>Cada ataque que <strong>erra</strong> você te dá <strong>1 de Ímpeto</strong>, com qualquer Ímpeto</td>
+<td>o mesmo</td>
+<td>o mesmo</td>
+</tr>
+<tr>
+<td><strong>Dente Cerrado</strong></td>
+<td>Vigor 3, Vontade 2</td>
+<td>ATORDOADO, CEGADO, SURDO, AMEDRONTADO ou CONFUSO que você sofrer dura <strong>1 rodada a menos</strong></td>
+<td><strong>1 rodada a menos</strong></td>
+<td>você <strong>não pega</strong> a condição</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Básicas ativas · 1 de Ímpeto</strong></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -4460,7 +4505,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <tr>
 <td><strong>Cabeçada</strong></td>
 <td>Vigor 2</td>
-<td>1</td>
+<td>1 + 1</td>
 <td>Luta, contra a Defesa</td>
 <td>Desarmado: dano igual ao seu <strong>Vigor</strong>, e o alvo <strong>perde o PA guardado</strong></td>
 </tr>
@@ -4500,22 +4545,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <td>Um aliado a até 9 m que te ouve ganha <strong>Postura temporária igual ao seu Carisma</strong>, até o fim da luta. Não soma com outro Animar</td>
 </tr>
 <tr>
-<td><strong>Engolir a Dor</strong></td>
-<td>Vontade 2</td>
-<td>1</td>
-<td>sem rolagem</td>
-<td>Até o seu próximo turno, os ataques que te acertam <strong>não zeram o seu Ímpeto</strong></td>
-</tr>
-<tr>
 <td><strong>Arremesso Improvisado</strong></td>
 <td>Destreza 1, Intuição 1</td>
-<td>1</td>
+<td>1 + 1</td>
 <td>Pontaria, contra a Defesa</td>
 <td>Você joga o que estiver à mão (caneca, pedra, banco) num alvo a até 6 m: dano igual à sua <strong>Destreza</strong> (mínimo 1), contundente</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Médias · 2 de Ímpeto</strong></p>
+<p><strong>Médias ativas · 2 de Ímpeto</strong></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -4530,21 +4568,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <tr>
 <td><strong>Golpe Pesado</strong></td>
 <td>Força 4</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Luta, contra a Defesa</td>
 <td>Arma de Força: <strong>dano normal + a sua Força mais uma vez</strong>, e o alvo é <strong>empurrado 1 quadrado</strong></td>
 </tr>
 <tr>
-<td><strong>Pele Grossa</strong></td>
-<td>Vigor 4</td>
-<td>1</td>
-<td>sem rolagem</td>
-<td>Até o seu próximo turno, o próximo golpe que te acertar causa <strong>só o dado</strong>, sem os bônus fixos</td>
-</tr>
-<tr>
 <td><strong>Tiro Certeiro</strong></td>
 <td>Destreza 4</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Pontaria, contra a Defesa</td>
 <td>Arma de distância: <strong>dano normal</strong>, ignora a <strong>cobertura parcial</strong>, e o alcance <strong>dobra</strong> neste tiro</td>
 </tr>
@@ -4577,25 +4608,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <td>Um alvo a até 9 m que te ouve fica <strong>CONFUSO</strong> e <strong>perde o PA guardado</strong></td>
 </tr>
 <tr>
-<td><strong>Sangue no Olho</strong></td>
-<td>Vontade 4</td>
-<td>1</td>
-<td>sem rolagem</td>
-<td>Até o seu próximo turno, cada ataque que <strong>errar</strong> você te dá <strong>1 de Ímpeto</strong>, e o primeiro que te acertar <strong>não zera</strong> o Ímpeto</td>
-</tr>
-<tr>
 <td><strong>Joelhada</strong></td>
 <td>Força 3, Vigor 2</td>
 <td>1</td>
 <td>Atletismo, contra a Fortitude passiva</td>
 <td>Um alvo ao seu lado fica <strong>ATORDOADO</strong> e <strong>CAÍDO</strong></td>
-</tr>
-<tr>
-<td><strong>Dente Cerrado</strong></td>
-<td>Vigor 3, Vontade 2</td>
-<td>1</td>
-<td>sem rolagem</td>
-<td>Você se livra de <strong>uma condição</strong> (ATORDOADO, CEGADO, SURDO, AMEDRONTADO ou CONFUSO) e recupera <strong>o seu dado de Recuperação</strong> de Postura</td>
 </tr>
 <tr>
 <td><strong>Cara Feia</strong></td>
@@ -4620,7 +4637,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 </tr>
 </tbody>
 </table></div>
-<p><strong>Fortes · 3 de Ímpeto</strong></p>
+<p><strong>Fortes ativas · 3 de Ímpeto</strong></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -4635,49 +4652,49 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <tr>
 <td><strong>Tiro na Junta</strong></td>
 <td>Destreza 5</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Arma de distância, contra um alvo a <strong>mais de 6 m</strong></td>
 <td>Dano Massivo, e o alvo fica <strong>PRESO</strong></td>
 </tr>
 <tr>
 <td><strong>Ainda de Pé</strong></td>
 <td>Vigor 5, Força 3</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Com a sua Postura na <strong>metade ou menos</strong></td>
 <td>Dano Massivo, e o alvo fica <strong>CAÍDO</strong></td>
 </tr>
 <tr>
 <td><strong>Golpe de Misericórdia</strong></td>
 <td>Força 5, Destreza 3</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Contra um alvo com a Postura em <strong>um quarto ou menos</strong></td>
 <td>Dano Massivo, e o alvo fica <strong>SANGRANDO</strong></td>
 </tr>
 <tr>
 <td><strong>Faca no Escuro</strong></td>
 <td>Destreza 4, Intuição 4</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Arma Curta, de Punho ou desarmado, contra um alvo <strong>CEGADO</strong>, ou com você na <strong>escuridão total</strong></td>
 <td>Dano Massivo, e o alvo fica <strong>SANGRANDO</strong></td>
 </tr>
 <tr>
 <td><strong>Quebrar o Moral</strong></td>
 <td>Carisma 5, Vontade 3</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Contra o inimigo que <strong>deixou um aliado INCAPACITADO</strong> nesta luta</td>
 <td>Dano Massivo. Ele e os capangas dele a até 9 m ficam <strong>AMEDRONTADOS</strong> (a mesma rolagem contra o Mental passivo de cada um)</td>
 </tr>
 <tr>
 <td><strong>Ponto Fraco</strong></td>
 <td>Conhecimento 5, Destreza 3</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Contra um alvo que <strong>você acertou no seu turno anterior</strong></td>
 <td>Dano Massivo, que <strong>ignora a Redução de Dano, o ENDURECIDO e o Couro Grosso</strong></td>
 </tr>
 <tr>
 <td><strong>Abrir a Ferida</strong></td>
 <td>Natureza 5, Conhecimento 3</td>
-<td>da arma</td>
+<td>1 + arma</td>
 <td>Contra um alvo <strong>SANGRANDO</strong></td>
 <td>Dano Massivo, e o SANGRANDO ganha <strong>mais um acúmulo</strong> (até 3)</td>
 </tr>
@@ -6092,7 +6109,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <li><strong>Manobras</strong> (1 PA): Agarrar, Empurrar, Derrubar = d20 + Atletismo contra a Defesa. Ajudar = Favor para um aliado ao seu lado.</li>
 <li><strong>Preparo</strong> (1 PA): +2 no próximo acerto. <strong>Flanqueio:</strong> dois aliados em lados opostos atacam com Favor.</li>
 <li><strong>Soco ou chute</strong> (1 PA): d20 + Luta contra a Defesa, dano igual à Força (mínimo 1), contundente.</li>
-<li><strong>Ímpeto (Povo):</strong> +1 por acerto e no início do turno sem ter sofrido dano, até 3; zera quando um ataque ou magia te acerta. Técnica Básica 1, Média 2, Forte 3; uma por turno.</li>
+<li><strong>Ímpeto (Povo):</strong> +1 por acerto e no início do turno sem ter sofrido dano, até 3; zera quando um ataque ou magia te acerta. <strong>Passivas</strong> sempre ligadas, crescem com o Ímpeto. <strong>Ativas</strong>, uma por turno: Ímpeto (Básica 1, Média 2, Forte 3) + 1 PA, mais o PA do ataque se tiver dano.</li>
 <li><strong>Contra quem voa:</strong> corpo a corpo com Fardo. Magia e Distância, normal.</li>
 <li><strong>Cobertura:</strong> parcial = Fardo contra Distância e magias miradas (não contra área); total = não pode ser alvo delas. Atacar de trás da total te deixa só com a parcial.</li>
 <li><strong>Terreno elevado:</strong> Favor contra quem está embaixo. <strong>Penumbra/fumaça:</strong> Fardo à Distância e em Percepção; <strong>escuro total:</strong> Fardo em todo ataque. Apagar tocha: 1 PA.</li>
