@@ -856,7 +856,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <td><strong>Povo</strong></td>
 <td>Nenhuma mana e nenhuma adaptação. Gente comum que resolve o problema com ferramenta, navalha, disciplina ou punhado de areia</td>
 <td>Fadiga</td>
-<td>Engenheiro, Barbeiro, Vagabundo, Militar, Bárbaro, <strong>Exorcista</strong></td>
+<td>Engenheiro, Médico, Vagabundo, Militar, Bárbaro, <strong>Exorcista</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -908,7 +908,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 </tr>
 <tr>
 <td>5</td>
-<td>Ladino, Alquimista, Santo, Barbeiro, Exorcista</td>
+<td>Ladino, Alquimista, Santo, Médico, Exorcista</td>
 <td>65</td>
 </tr>
 <tr>
@@ -2855,6 +2855,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <td>Arremesso 6</td>
 </tr>
 <tr>
+<td>Cutelo</td>
+<td>Curta</td>
+<td>1</td>
+<td>1</td>
+<td>1d6 cort.</td>
+<td>Luta</td>
+<td>Traiçoeira</td>
+</tr>
+<tr>
 <td>Mangual</td>
 <td>Curta</td>
 <td>2</td>
@@ -2961,6 +2970,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <td>1d10 perf.</td>
 <td>Pontaria</td>
 <td>Alcance, Duas Mãos, Investida, Penetrante</td>
+</tr>
+<tr>
+<td>Bastão longo</td>
+<td>Grande</td>
+<td>2</td>
+<td>1</td>
+<td>1d8 cont.</td>
+<td>Luta</td>
+<td>Alcance, Duas Mãos, Derrubar</td>
 </tr>
 <tr>
 <td>Machado de Guerra</td>
@@ -3714,8 +3732,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <td>10 pratas</td>
 </tr>
 <tr>
-<td>Estojo de barbeiro</td>
-<td>Barbeiro</td>
+<td>Estojo médico</td>
+<td>Médico</td>
 <td>10 pratas</td>
 </tr>
 <tr>
@@ -5473,7 +5491,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <tbody>
 <tr>
 <td><strong>Modificador de Classe</strong></td>
-<td>Militar e Bárbaro 9, Engenheiro e Vagabundo 6, Barbeiro e Exorcista 5</td>
+<td>Militar e Bárbaro 9, Engenheiro e Vagabundo 6, Médico e Exorcista 5</td>
 </tr>
 <tr>
 <td><strong>Poderes</strong></td>
@@ -5573,8 +5591,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 </tbody>
 </table></div>
 <p><strong>Kit inicial:</strong> uma arma de Distância, ferramentas, um cristal Pequeno e roupas de viagem.</p>
-<h4>Barbeiro</h4>
-<p>Ele corta cabelo, arranca dente, costura ferida e amputa perna, e a barbearia dele é onde a cidade vai conversar, cantar e saber das notícias. Sem fé, sem mana e sem corpo adaptado, o Barbeiro mantém o grupo de pé de dois jeitos: <strong>com a mão</strong>, conserta o que o dano deixou, e <strong>com a voz</strong>, segura quem ainda não caiu. É a única classe que fecha Ferimentos no meio da luta.</p>
+<h4>Médico</h4>
+<p>Onde o Santo reza e o Paladino protege, o Médico costura. Sem mana e sem alquimia, ele mantém o grupo de pé com as mãos e com a voz: trata o que o dano deixou, serra o que não tem mais jeito e não deixa ninguém desistir. É a única classe do Povo que fecha Ferimentos no meio da luta. Usa a <strong>Natureza</strong> na mão que trata e o <strong>Carisma</strong> na voz que segura o paciente.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -5589,7 +5607,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 </tr>
 <tr>
 <td><strong>Aptidão</strong></td>
-<td>Curta</td>
+<td>Curta e Distância</td>
 </tr>
 </tbody>
 </table></div>
@@ -5604,33 +5622,32 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>Mão de Barbeiro</strong></td>
-<td><strong>1 PA</strong>: você trata um aliado ao seu lado com o seu estojo, sem gastar kit. Você rola <strong>d20 + Medicina</strong> contra o Limiar do kit na luta (14, 18 ou 22, conforme o Ferimento). Se alcançar, o aliado recupera <strong>o dado de Recuperação dele + o seu Carisma</strong> de Postura, e perde AMEDRONTADO e CONFUSO enquanto você conversa. Você trata <strong>Natureza + Carisma</strong> vezes por descanso curto. Além disso, <strong>Natureza vezes por descanso longo</strong>, o tratamento também desce o <strong>Ferimento</strong> um grau</td>
+<td><strong>Mão de Médico</strong></td>
+<td><strong>1 PA</strong>, uma vez por turno: você trata você mesmo ou um aliado ao seu lado como um kit de primeiros socorros (capítulo 12), <strong>sem rolagem e sem gastar kit</strong>. <strong>Uma vez por descanso curto</strong>, o tratamento também desce um Ferimento <strong>um grau</strong></td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Cantoria de Trabalho</strong></td>
-<td>1 PA para começar a cantar, e 1 PA por turno para manter. Aliados a até <strong>Carisma em quadrados</strong> têm <strong>Favor nas resistências e nos ataques</strong></td>
+<td><strong>Voz Confortante</strong></td>
+<td><strong>1 PA</strong>, uma vez por turno: um aliado que te ouve, a até <strong>Carisma × 2 quadrados</strong>, perde AMEDRONTADO e CONFUSO e ganha <strong>Carisma × Ciclo</strong> de Postura temporária</td>
 </tr>
 <tr>
 <td>8</td>
 <td><strong>Ninguém Morre na Minha Mesa</strong></td>
-<td>Por 1 PA, sem rolagem, você estabiliza um aliado INCAPACITADO ao seu lado, e ele volta com Postura igual ao <strong>dado de Recuperação dele + o seu Carisma</strong>, CAÍDO, e <strong>a contagem de morte termina</strong></td>
+<td><strong>1 PA</strong>, sem rolagem: um aliado INCAPACITADO ao seu lado volta com Postura igual ao <strong>dado de Recuperação dele + o seu Carisma</strong>, CAÍDO, e <strong>a contagem de morte termina</strong></td>
 </tr>
 <tr>
 <td>12</td>
-<td><strong>Conselho Afiado</strong></td>
-<td>Enquanto a Cantoria está ativa, você também grita conselhos: aliados na área somam o seu <strong>Carisma</strong> ao dano, sem custo a mais</td>
+<td><strong>Anatomia</strong></td>
+<td>Uma vez por turno, o seu ataque soma a sua <strong>Natureza</strong> ao dano</td>
 </tr>
 <tr>
 <td>20</td>
-<td><strong>Figaro!</strong></td>
-<td>Uma vez por descanso longo, por 2 PA: todo aliado na área da Cantoria desce <strong>um grau</strong> em cada Ferimento e recupera <strong>2d10 + Carisma</strong> de Postura</td>
+<td><strong>Hospital de Campanha</strong></td>
+<td>Um descanso curto de um aliado sob os seus cuidados conta como <strong>descanso longo</strong> para ele, em qualquer lugar, mesmo onde não daria para descansar</td>
 </tr>
 </tbody>
 </table></div>
-<p>Fora da luta, o Barbeiro sabe de tudo o que acontece na cidade: quem deve, quem traiu, quem chegou ontem.</p>
-<p><strong>Kit inicial:</strong> uma navalha, um estojo de barbeiro e roupas de viagem.</p>
+<p><strong>Kit inicial:</strong> um cutelo ou uma arma de Distância, uma serra de ossos, um estojo médico, dois kits de primeiros socorros e roupas de viagem.</p>
 <h4>Vagabundo</h4>
 <p>Honra é palavra inventada por quem tem armadura para não levar facada nas costas. O Vagabundo é o sobrevivente de rua e de estrada: não tem o treino do Militar nem a invenção do Engenheiro, tem <strong>o instinto mais afiado do mundo</strong> e nenhum escrúpulo sobre como usá-lo. Ele joga sujo em dois tempos: primeiro estraga o inimigo, depois colhe.</p>
 <div class="tw"><table>
