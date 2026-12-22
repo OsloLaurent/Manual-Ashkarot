@@ -2592,8 +2592,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <h4>Como se consegue</h4>
 <ul>
 <li><strong>Comprando.</strong> O grupo escolhe o lugar, compra o terreno e constrói, pelo preço do porte.</li>
-<li><strong>Por um feito.</strong> A recompensa de um nobre, uma herança, uma ruína tomada de monstros. Nesse caso o grupo paga só a reforma: <strong>metade</strong> do preço do porte.</li>
-<li><strong>Quando.</strong> Em geral perto do <strong>nível 5</strong>, quando o dinheiro começa a sobrar. Quem decide é o mestre, e o melhor Refúgio é o que nasce de uma aventura.</li>
+<li><strong>Por um feito.</strong> A recompensa de um nobre, uma herança, uma ruína tomada de monstros. Nesse caso o grupo paga só a reforma: <strong>metade</strong> do preço do porte. O tributo da terra também cai pela <strong>metade</strong>.</li>
+<li><strong>Quando.</strong> A partir do <strong>nível 6</strong>, quando o dinheiro começa a sobrar. Quem decide é o mestre, e o melhor Refúgio é o que nasce de uma aventura.</li>
 </ul>
 <h4>O porte</h4>
 <div class="tw"><table>
@@ -2601,34 +2601,44 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <tr>
 <th>Porte</th>
 <th>Cômodos</th>
+<th>Lojas</th>
 <th>Preço</th>
 <th>Manutenção por mês</th>
+<th>Tributo por mês</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Casa</strong></td>
 <td>4</td>
+<td>nenhuma</td>
 <td>10 ouros</td>
 <td>50 pratas</td>
+<td>10 pratas</td>
 </tr>
 <tr>
 <td><strong>Casarão</strong></td>
 <td>6</td>
+<td>1</td>
 <td>40 ouros</td>
 <td>2 ouros</td>
+<td>50 pratas</td>
 </tr>
 <tr>
 <td><strong>Solar</strong></td>
 <td>9</td>
+<td>2</td>
 <td>120 ouros</td>
-<td>6 ouros</td>
+<td>8 ouros</td>
+<td>2 ouros</td>
 </tr>
 <tr>
 <td><strong>Fortaleza</strong></td>
 <td>12</td>
+<td>3</td>
 <td>400 ouros</td>
 <td>20 ouros</td>
+<td>5 ouros</td>
 </tr>
 </tbody>
 </table></div>
@@ -2636,6 +2646,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 <li><strong>Os quartos e a cozinha</strong> vêm com a Casa e <strong>não ocupam cômodo</strong>. Ali, o <strong>descanso longo sempre conta</strong>, e a comida comum é de graça.</li>
 <li><strong>Crescer</strong> de um porte para o outro custa a <strong>diferença de preço</strong>, e leva <strong>um mês</strong> de obra por porte.</li>
 <li><strong>A manutenção</strong> paga o telhado, a lenha, a guarda do portão. Mês sem pagar, um cômodo <strong>para de funcionar</strong>, à escolha do mestre, até a dívida ser paga.</li>
+</ul>
+<h4>O tributo da terra</h4>
+<p>A terra tem dono, e o nobre dela cobra todo mês.</p>
+<ul>
+<li><strong>Mês sem pagar:</strong> −1 de Reputação com o nobre (capítulo 5).</li>
+<li><strong>Reputação negativa com o nobre:</strong> cada ponto multiplica o tributo por 1,5. Com <strong>−1</strong>, ×1,5; com <strong>−2</strong>, ×2,25.</li>
+<li><strong>Com −2 e ainda devendo:</strong> o nobre pode tentar tomar o Refúgio à força. O mestre decide quando, e quem ele manda.</li>
 </ul>
 <h4>Os cômodos</h4>
 <p>Cada cômodo dá ao grupo uma vantagem, sempre ligada a uma regra que já existe. Construir leva <strong>duas semanas</strong>.</p>
@@ -2710,112 +2727,81 @@ footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--soft);font-
 </tr>
 </tbody>
 </table></div>
-<h4>Pôr para render</h4>
-<p>Um cômodo também pode <strong>trabalhar para fora</strong>: a forja vende armas, a cozinha vira taverna, o laboratório vira boticário. Para isso, o grupo contrata quem trabalhe ali e monta a loja.</p>
-<ul>
-<li><strong>Custa</strong> o preço do cômodo <strong>outra vez</strong>, para o estoque e as ferramentas, mais o <strong>salário</strong> de quem trabalha.</li>
-<li><strong>Leva um mês</strong> para a freguesia aparecer. Depois disso, o cômodo dá a <strong>renda por mês</strong> da tabela.</li>
-<li><strong>O cômodo continua servindo ao grupo</strong>, mas a forja ocupada com encomendas faz as melhorias do grupo levarem o dobro do tempo.</li>
-</ul>
+<h4>As lojas</h4>
+<p>Um cômodo pode virar <strong>loja</strong> e trabalhar para fora. O porte diz quantas lojas cabem e quanto cada uma rende, já descontado o salário de quem trabalha nela.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Cômodo</th>
-<th>Vira</th>
-<th>Salário por mês</th>
-<th>Renda por mês</th>
+<th>Porte</th>
+<th>Lojas</th>
+<th>Cada loja rende por mês</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Cozinha boa</td>
-<td>taverna</td>
-<td>1 ouro</td>
-<td>3 ouros</td>
-</tr>
-<tr>
-<td>Forja</td>
-<td>ferraria</td>
-<td>2 ouros</td>
-<td>6 ouros</td>
-</tr>
-<tr>
-<td>Laboratório</td>
-<td>boticário</td>
-<td>2 ouros</td>
-<td>5 ouros</td>
-</tr>
-<tr>
-<td>Enfermaria</td>
-<td>casa de cura</td>
-<td>1 ouro</td>
-<td>3 ouros</td>
-</tr>
-<tr>
-<td>Biblioteca</td>
-<td>copistas e aulas</td>
-<td>1 ouro</td>
-<td>2 ouros</td>
-</tr>
-<tr>
-<td>Salão de treino</td>
-<td>escola de armas</td>
-<td>1 ouro</td>
-<td>3 ouros</td>
-</tr>
-<tr>
-<td>Estábulo</td>
-<td>aluguel de montarias</td>
-<td>50 pratas</td>
-<td>2 ouros</td>
-</tr>
-<tr>
-<td>Torre do Mago</td>
-<td>serviços arcanos</td>
-<td>2 ouros</td>
-<td>6 ouros</td>
-</tr>
-<tr>
-<td>Capela</td>
-<td>doações</td>
+<td><strong>Casa</strong></td>
+<td>nenhuma</td>
 <td>—</td>
-<td>1 ouro</td>
+</tr>
+<tr>
+<td><strong>Casarão</strong></td>
+<td>1</td>
+<td>3 ouros</td>
+</tr>
+<tr>
+<td><strong>Solar</strong></td>
+<td>2</td>
+<td>6 ouros</td>
+</tr>
+<tr>
+<td><strong>Fortaleza</strong></td>
+<td>3</td>
+<td>10 ouros</td>
 </tr>
 </tbody>
 </table></div>
-<p>A renda da tabela é a de uma <strong>cidade</strong>. Num <strong>ermo ou povoado</strong>, vale <strong>metade</strong>; numa <strong>capital</strong>, o <strong>dobro</strong>. A <strong>Reputação</strong> do grupo com o lugar muda o resto: com <strong>−1</strong>, metade; com <strong>−2</strong>, ninguém compra.</p>
-<div class="box">
-<p><strong>O Refúgio que se paga.</strong> Uma ferraria custa 5 ouros para construir e mais 5 para montar a loja, e rende 4 ouros por mês depois do salário. Em três meses ela paga a si mesma; depois disso, paga a manutenção do Refúgio inteiro e ainda sobra. É assim que um grupo de aventureiros vira, aos poucos, gente com quem a cidade precisa negociar.</p>
-</div>
+<ul>
+<li><strong>Cômodos que viram loja:</strong> Cozinha boa (taverna), Forja (ferraria), Laboratório (boticário), Enfermaria (casa de cura), Biblioteca (copistas e aulas), Salão de treino (escola de armas), Estábulo (aluguel de montarias), Torre do Mago (serviços arcanos) e Capela (doações).</li>
+<li><strong>Custa</strong> o preço do cômodo <strong>outra vez</strong>, para o estoque e as ferramentas.</li>
+<li><strong>Leva um mês</strong> para a freguesia aparecer. Depois disso, a loja rende.</li>
+<li><strong>O cômodo continua servindo ao grupo</strong>, mas a forja ocupada com encomendas faz as melhorias do grupo levarem o dobro do tempo.</li>
+<li><strong>O lugar:</strong> em ermo ou povoado, a loja rende <strong>metade</strong>.</li>
+<li><strong>A Reputação com o lugar:</strong> com <strong>−1</strong>, a loja rende metade; com <strong>−2</strong>, ninguém compra. Cada ponto <strong>positivo</strong> aumenta em <strong>0,5x</strong> o lucro líquido do mês, o que sobra depois da manutenção e do tributo.</li>
+</ul>
 <h4>O lugar importa</h4>
 <ul>
 <li><strong>A lei do reino vale dentro dos muros.</strong> Uma Torre do Mago em Stahlgard é sentença de morte, e uma capela também. Em Maldrin, a Igreja vai querer saber o que se estuda na biblioteca (capítulo 8).</li>
 <li><strong>A Reputação</strong> com a cidade decide o que os vizinhos fazem: trazer pão, trazer filhos para a escola de armas, ou trazer a guarda.</li>
 </ul>
 <h4>O Refúgio cresce em volta</h4>
-<p>Um Refúgio que dá trabalho atrai gente. Quem trabalha na forja precisa de casa, quem mora perto precisa de pão, quem vende pão precisa de estrada. <strong>A cada três cômodos rendendo</strong>, a região em volta sobe um passo:</p>
+<p>Um Refúgio que dá trabalho atrai gente. Quem trabalha na forja precisa de casa, quem mora perto precisa de pão, quem vende pão precisa de estrada. Cada passo pede duas coisas: o <strong>porte</strong> da tabela, e que o grupo <strong>ajude o lugar a crescer</strong> (abrir a estrada, limpar a região, trazer gente). O mestre decide quando a ajuda bastou.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Passo</th>
+<th>Porte</th>
 <th>O que muda</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Ermo</strong></td>
+<td>Casa</td>
 <td>Só o Refúgio, e a estrada até ele</td>
 </tr>
 <tr>
 <td><strong>Povoado</strong></td>
+<td>Casarão</td>
 <td>Algumas famílias em volta. Compra-se o que uma aldeia tem (capítulo 8)</td>
 </tr>
 <tr>
 <td><strong>Vila</strong></td>
-<td>Mercado, um templo, uma guarda. A renda vale a de uma cidade</td>
+<td>Solar</td>
+<td>Mercado, um templo, uma guarda. A loja rende o valor inteiro</td>
 </tr>
 <tr>
 <td><strong>Cidade</strong></td>
+<td>Fortaleza</td>
 <td>O Refúgio é o centro de uma cidade que não existia. Compra-se o que uma cidade tem, e o grupo é quem a cidade procura quando algo dá errado</td>
 </tr>
 </tbody>
